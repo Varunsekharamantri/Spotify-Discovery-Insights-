@@ -348,8 +348,8 @@
     display: none;
     position: fixed;
     top: 0; left: 0; right: 0; bottom: 0;
-    background: rgba(0,0,0,0.8);
-    backdrop-filter: blur(4px);
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(6px);
     z-index: 9999;
     justify-content: center;
     align-items: center;
@@ -357,28 +357,68 @@
     <div style="
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 40px;
-      max-width: 420px;
-      text-align: center;
+      border-radius: 18px;
+      width: 90%;
+      max-width: 480px;
+      overflow: hidden;
+      position: relative;
     ">
-      <div id="scrapeStatus" style="display:none">
-        <div style="font-size:48px;margin-bottom:20px">✓</div>
-        <div style="font-size:18px;font-weight:700;color:#fff;margin-bottom:12px">Fresh Scrape Completed!</div>
-        <div style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:20px" id="scrapeResult"></div>
-        <button onclick="document.getElementById('freshScrapeModal').style.display='none';location.reload()" style="
-          width:100%;
-          padding:12px;
-          background:var(--accent);
-          border:none;
-          border-radius:10px;
-          color:#000;
-          font-weight:700;
-          cursor:pointer;
-        ">Continue to Analysis</button>
+      <!-- Close button -->
+      <button id="scrapeModalClose" onclick="document.getElementById('freshScrapeModal').style.display='none'" style="
+        position: absolute;
+        top: 16px; right: 16px;
+        width: 36px; height: 36px;
+        border-radius: 8px;
+        background: rgba(255,255,255,0.1);
+        border: 1px solid rgba(255,255,255,0.15);
+        color: #fff;
+        font-size: 20px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all .2s;
+        z-index: 1;
+      " onmouseover="this.style.background='rgba(255,255,255,0.15)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'">×</button>
+
+      <!-- Initial prompt -->
+      <div id="scrapePrompt" style="padding: 40px 32px; text-align: center;">
+        <div style="font-size: 28px; margin-bottom: 16px">🔄</div>
+        <div style="font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 12px">Run Fresh Scrape?</div>
+        <div style="font-size: 14px; color: var(--muted); line-height: 1.6; margin-bottom: 32px;">
+          Scrape all 5 data sources freshly (App Store, Play Store, Reddit, Forum, Twitter) and run real-time analysis on the new corpus. This takes approximately <strong>2 minutes</strong>.
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <button onclick="startFreshScrape()" style="
+            padding: 12px 16px;
+            background: var(--accent);
+            border: none;
+            border-radius: 10px;
+            color: #000;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .2s;
+          " onmouseover="this.style.opacity=0.9" onmouseout="this.style.opacity=1">
+            ✓ Okay, let's do it
+          </button>
+          <button onclick="document.getElementById('freshScrapeModal').style.display='none'" style="
+            padding: 12px 16px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 10px;
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .2s;
+          " onmouseover="this.style.background='rgba(255,255,255,0.15)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'">
+            Continue with old data
+          </button>
+        </div>
       </div>
-      <div id="scrapeProgress" style="display:flex;flex-direction:column;gap:20px">
-        <div style="font-size:16px;font-weight:700;color:#fff">Fresh Scrape in Progress</div>
+
+      <!-- Progress -->
+      <div id="scrapeProgress" style="display:none; padding: 40px 32px; text-align: center;">
+        <div style="font-size:16px;font-weight:700;color:#fff;margin-bottom:24px">Fresh Scrape in Progress</div>
         <div style="
           width:60px;
           height:60px;
@@ -386,16 +426,33 @@
           border-top-color:var(--accent);
           border-radius:50%;
           animation:spin 1s linear infinite;
-          margin:0 auto;
+          margin:0 auto 24px;
         "></div>
-        <div style="font-size:13px;color:var(--muted)">Running all 5 scrapers…<br><strong>This takes ~2 minutes</strong></div>
-        <div id="scrapeStats" style="font-size:12px;color:var(--muted);text-align:left;background:rgba(0,0,0,0.3);padding:12px;border-radius:8px">
-          <div>🍎 App Store: scanning…</div>
-          <div>▶️ Play Store: scanning…</div>
-          <div>🔴 Reddit: scanning…</div>
-          <div>💬 Forum: scanning…</div>
-          <div>🐦 Twitter: scanning…</div>
+        <div style="font-size:13px;color:var(--muted);margin-bottom:24px">Running all 5 scrapers…<br><strong>~2 minutes remaining</strong></div>
+        <div id="scrapeStats" style="font-size:12px;color:var(--muted);text-align:left;background:rgba(0,0,0,0.3);padding:16px;border-radius:10px;space-y:8px">
+          <div style="margin-bottom:8px">🍎 App Store: <span style="color:var(--accent)">scanning…</span></div>
+          <div style="margin-bottom:8px">▶️ Play Store: <span style="color:var(--accent)">scanning…</span></div>
+          <div style="margin-bottom:8px">🔴 Reddit: <span style="color:var(--accent)">scanning…</span></div>
+          <div style="margin-bottom:8px">💬 Forum: <span style="color:var(--accent)">scanning…</span></div>
+          <div>🐦 Twitter: <span style="color:var(--accent)">scanning…</span></div>
         </div>
+      </div>
+
+      <!-- Completion -->
+      <div id="scrapeStatus" style="display:none; padding: 40px 32px; text-align: center;">
+        <div style="font-size:48px;margin-bottom:16px">✓</div>
+        <div style="font-size:18px;font-weight:700;color:#fff;margin-bottom:12px">Fresh Scrape Completed!</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:28px" id="scrapeResult"></div>
+        <button onclick="location.reload()" style="
+          width:100%;
+          padding:12px 16px;
+          background:var(--accent);
+          border:none;
+          border-radius:10px;
+          color:#000;
+          font-weight:700;
+          cursor:pointer;
+        ">View Fresh Analysis</button>
       </div>
     </div>
   </div>
@@ -785,16 +842,30 @@
     });
   });
 
-  // ── Fresh Scrape button ───────────────────────────
-  document.getElementById("fresh-scrape-btn").addEventListener("click", async () => {
+  // ── Fresh Scrape workflow ─────────────────────────
+  function resetDashboardStats() {
+    document.getElementById("kpi-tagged").textContent = "—";
+    document.getElementById("kpi-cohort").textContent = "—";
+    document.getElementById("kpi-share").textContent = "—%";
+    document.getElementById("frust-bars").innerHTML = "";
+    document.getElementById("seg-legend").innerHTML = "";
+    document.getElementById("r-body").innerHTML = "<p style='color:var(--muted);font-size:13px;text-align:center'>Analyzing fresh data…</p>";
+  }
+
+  async function startFreshScrape() {
     const modal = document.getElementById("freshScrapeModal");
+    const prompt = document.getElementById("scrapePrompt");
     const progress = document.getElementById("scrapeProgress");
     const status = document.getElementById("scrapeStatus");
 
-    // Show modal with progress
-    modal.style.display = "flex";
-    progress.style.display = "flex";
+    // Reset dashboard stats
+    resetDashboardStats();
+
+    // Show progress
+    prompt.style.display = "none";
+    progress.style.display = "block";
     status.style.display = "none";
+    document.getElementById("scrapeModalClose").style.display = "none"; // Hide close button during scrape
 
     try {
       // Start the scrape
@@ -808,7 +879,8 @@
 
       // Show completion
       progress.style.display = "none";
-      status.style.display = "flex";
+      status.style.display = "block";
+      document.getElementById("scrapeModalClose").style.display = "flex";
 
       const sources = scrapeData.sources_summary || {};
       const sourcesList = Object.entries(sources)
@@ -820,7 +892,7 @@
 
       document.getElementById("scrapeResult").innerHTML = `
         <strong style="color:var(--accent)">${scrapeData.new_corpus_count} fresh reviews collected</strong><br>
-        <div style="font-size:12px;margin-top:12px">
+        <div style="font-size:12px;margin-top:12px;text-align:left">
           ${sourcesList}
         </div>
         <div style="font-size:11px;color:var(--muted);margin-top:12px">
@@ -830,12 +902,27 @@
 
     } catch (e) {
       progress.style.display = "none";
-      status.style.display = "flex";
+      status.style.display = "block";
+      document.getElementById("scrapeModalClose").style.display = "flex";
       document.getElementById("scrapeResult").innerHTML = `
         <strong style="color:var(--red)">Scrape Failed</strong><br>
-        ${e.message}
+        <div style="font-size:12px;margin-top:8px;color:var(--muted)">${e.message}</div>
       `;
     }
+  }
+
+  document.getElementById("fresh-scrape-btn").addEventListener("click", () => {
+    const modal = document.getElementById("freshScrapeModal");
+    const prompt = document.getElementById("scrapePrompt");
+    const progress = document.getElementById("scrapeProgress");
+    const status = document.getElementById("scrapeStatus");
+
+    // Show initial prompt
+    modal.style.display = "flex";
+    prompt.style.display = "block";
+    progress.style.display = "none";
+    status.style.display = "none";
+    document.getElementById("scrapeModalClose").style.display = "flex";
   });
 
   // ── Copy button ───────────────────────────────────
