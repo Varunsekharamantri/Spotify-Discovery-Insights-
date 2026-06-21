@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
 
   <style>
     :root {
@@ -402,14 +403,34 @@
 
     <!-- Insight panel -->
     <div class="insight-panel">
-      <div class="tab-bar">
-        <button class="tab active" data-type="discovery_barriers">Discovery Barriers</button>
-        <button class="tab" data-type="recommendation_frustrations">Recommendation Pains</button>
-        <button class="tab" data-type="listening_behaviors">Listening Behaviors</button>
-        <button class="tab" data-type="repeat_listening">Repeat Listening</button>
-        <button class="tab" data-type="user_segments">User Segments</button>
-        <button class="tab" data-type="unmet_needs">Unmet Needs</button>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:0 20px;margin-bottom:14px;gap:12px">
+        <div class="tab-bar" style="flex:1;margin:0;border:none;padding:0">
+          <button class="tab active" data-type="discovery_barriers">Discovery Barriers</button>
+          <button class="tab" data-type="recommendation_frustrations">Recommendation Pains</button>
+          <button class="tab" data-type="listening_behaviors">Listening Behaviors</button>
+          <button class="tab" data-type="repeat_listening">Repeat Listening</button>
+          <button class="tab" data-type="user_segments">User Segments</button>
+          <button class="tab" data-type="unmet_needs">Unmet Needs</button>
+        </div>
+        <button id="fresh-scrape-btn" style="
+          flex-shrink:0;
+          padding:8px 14px;
+          background:rgba(29,185,84,0.15);
+          border:1px solid rgba(29,185,84,0.4);
+          border-radius:8px;
+          color:var(--accent);
+          font-size:11px;
+          font-weight:700;
+          letter-spacing:.5px;
+          cursor:pointer;
+          white-space:nowrap;
+          transition:all .2s;
+        " onmouseover="this.style.background='rgba(29,185,84,0.25)'"
+           onmouseout="this.style.background='rgba(29,185,84,0.15)'">
+          🔄 FRESH SCRAPE
+        </button>
       </div>
+      <div class="tab-bar" style="border-top:1px solid var(--border)"></div>
 
       <div class="panel-body">
         <!-- skeleton -->
@@ -454,11 +475,16 @@
       <div id="frust-bars"></div>
     </div>
 
-    <!-- Segments -->
+    <!-- Segments Pie Chart -->
     <div class="side-card">
       <div class="side-card-title">User Segments</div>
       <div class="side-card-sub">% of AI-categorized corpus</div>
-      <div class="seg-list" id="seg-list"></div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="position:relative;height:140px;width:100%">
+          <canvas id="segmentPieChart"></canvas>
+        </div>
+        <div id="seg-legend" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px"></div>
+      </div>
     </div>
 
     <!-- Verbatims -->
@@ -584,13 +610,61 @@
     `).join("");
   }
 
+  let segmentChartInstance = null;
+
   function renderSegments(segs) {
-    const el = document.getElementById("seg-list");
     const sorted = Object.entries(segs).sort((a,b) => b[1] - a[1]).slice(0, 5);
-    el.innerHTML = sorted.map(([k, v]) => `
-      <div class="seg-row">
-        <span class="seg-name">${labelMap[k] || k.replace(/_/g," ")}</span>
-        <span class="seg-pct">${v}%</span>
+    const labels = sorted.map(([k]) => labelMap[k] || k.replace(/_/g," "));
+    const data = sorted.map(([,v]) => v);
+    const colors = [
+      "rgba(29,185,84,0.8)",   // Spotify green
+      "rgba(77,163,255,0.8)",  // Blue
+      "rgba(255,101,52,0.8)",  // Orange
+      "rgba(167,139,250,0.8)", // Purple
+      "rgba(34,197,94,0.8)"    // Green
+    ];
+
+    // Destroy old chart if exists
+    if (segmentChartInstance) segmentChartInstance.destroy();
+
+    // Render pie chart
+    const ctx = document.getElementById("segmentPieChart").getContext("2d");
+    segmentChartInstance = new Chart(ctx, {
+      type: "doughnut",
+      data: {
+        labels: labels,
+        datasets: [{
+          data: data,
+          backgroundColor: colors.slice(0, labels.length),
+          borderColor: "rgba(20,22,31,1)",
+          borderWidth: 2
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            display: false
+          },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => `${ctx.label}: ${ctx.parsed}%`
+            }
+          }
+        }
+      }
+    });
+
+    // Render legend with colored dots
+    const legendEl = document.getElementById("seg-legend");
+    legendEl.innerHTML = sorted.map(([k, v], i) => `
+      <div style="display:flex;align-items:center;gap:6px">
+        <div style="width:10px;height:10px;border-radius:50%;background:${colors[i]};flex-shrink:0"></div>
+        <div>
+          <div style="font-weight:600;color:#E2E8F0">${labelMap[k] || k.replace(/_/g," ")}</div>
+          <div style="color:var(--muted);font-size:11px">${v}%</div>
+        </div>
       </div>
     `).join("");
   }
@@ -648,6 +722,47 @@
     });
   });
 
+  // ── Fresh Scrape button ───────────────────────────
+  document.getElementById("fresh-scrape-btn").addEventListener("click", async () => {
+    const btn = document.getElementById("fresh-scrape-btn");
+    const originalText = btn.textContent;
+    btn.textContent = "⏳ Scraping & analyzing...";
+    btn.disabled = true;
+
+    try {
+      const res = await fetch("/api/scrape-fresh-and-analyze", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query_type: "discovery_barriers" })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || "Failed");
+
+      // Mark as fresh data
+      data.is_fresh = true;
+      currentData = data;
+      render(data);
+
+      // Show a toast notification
+      const toast = document.createElement("div");
+      toast.style.cssText = `
+        position: fixed; bottom: 20px; right: 20px;
+        background: rgba(29,185,84,0.2); border: 1px solid rgba(29,185,84,0.5);
+        color: var(--accent); padding: 12px 16px; border-radius: 8px;
+        font-size: 12px; z-index: 9999; font-weight: 600;
+      `;
+      toast.textContent = `✓ Fresh data: ${data.fresh_reviews_count} reviews scraped in ${data.scrape_latency_ms}ms`;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 4000);
+
+    } catch (e) {
+      alert("Fresh scrape failed: " + e.message);
+    } finally {
+      btn.textContent = originalText;
+      btn.disabled = false;
+    }
+  });
+
   // ── Copy button ───────────────────────────────────
   document.getElementById("copy-btn").addEventListener("click", () => {
     if (!currentData?.markdown_report) return;
@@ -655,7 +770,7 @@
       const btn = document.getElementById("copy-btn");
       btn.textContent = "Copied!";
       setTimeout(() => {
-        btn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Copy`;
+        btn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012 2v1"/></svg>Copy`;
       }, 2000);
     });
   });

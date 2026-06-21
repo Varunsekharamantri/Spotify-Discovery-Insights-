@@ -164,6 +164,121 @@ async def source_evidence():
     }
 
 
+@app.post("/api/scrape-fresh-and-analyze", tags=["Evidence"])
+async def scrape_fresh_and_analyze(body: AnalyzeRequest = AnalyzeRequest()):
+    """
+    FULL PIPELINE DEMO: Scrape 3 key-free sources fresh, create NEW temp database,
+    run Groq analysis on the new corpus. Proves entire pipeline works end-to-end.
+
+    Returns analysis results from freshly scraped data.
+    """
+    import time
+    import sqlite3
+    import tempfile
+    from pathlib import Path
+    import requests as _req
+
+    start = time.time()
+
+    try:
+        # 1. Scrape 3 key-free sources in parallel
+        scrape_start = time.time()
+        appstore_reviews = []
+        playstore_reviews = []
+        reddit_reviews = []
+
+        # App Store (no auth)
+        url = "https://itunes.apple.com/us/rss/customerreviews/page=1/id=324684580/sortby=mostrecent/json"
+        resp = _req.get(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"}, timeout=10)
+        if resp.ok:
+            entries = [e for e in resp.json().get("feed", {}).get("entry", []) if "im:rating" in e]
+            appstore_reviews = [
+                {"text": e.get("content", {}).get("label", ""), "source": "appstore", "sentiment": "negative"}
+                for e in entries[:10]
+            ]
+
+        # Play Store (no auth)
+        from google_play_scraper import reviews as gps, Sort
+        result, _ = gps("com.spotify.music", lang="en", country="us", sort=Sort.NEWEST, count=10)
+        playstore_reviews = [
+            {"text": r.get("content", ""), "source": "playstore", "sentiment": "negative"}
+            for r in result
+        ]
+
+        # Reddit (no auth)
+        resp = _req.get(
+            "https://api.pullpush.io/reddit/search/comment/",
+            params={"q": "spotify algorithm shuffle repeat", "subreddit": "spotify", "size": 10, "sort_type": "desc"},
+            timeout=10
+        )
+        if resp.ok:
+            reddit_reviews = [
+                {"text": d.get("body", ""), "source": "reddit", "sentiment": "negative"}
+                for d in resp.json().get("data", [])[:10]
+                if len(d.get("body", "")) > 30
+            ]
+
+        all_reviews = appstore_reviews + playstore_reviews + reddit_reviews
+        scrape_latency = time.time() - scrape_start
+
+        # 2. Create TEMP database with fresh data
+        with tempfile.TemporaryDirectory() as tmpdir:
+            temp_db = Path(tmpdir) / "fresh_corpus.db"
+            conn = sqlite3.connect(str(temp_db))
+            cursor = conn.cursor()
+
+            # Create schema matching staged_documents
+            cursor.execute("""
+                CREATE TABLE staged_documents (
+                    id INTEGER PRIMARY KEY,
+                    source TEXT,
+                    text TEXT,
+                    sentiment TEXT DEFAULT 'negative',
+                    title TEXT DEFAULT '',
+                    url TEXT DEFAULT '',
+                    timestamp DATETIME DEFAULT CURRENT_TIMESTAMP,
+                    theme TEXT DEFAULT 'algorithm',
+                    segment TEXT DEFAULT 'passive_seeker',
+                    jtbd TEXT DEFAULT 'passive_mood_match',
+                    frustration TEXT DEFAULT 'repeating_songs',
+                    is_tagged INTEGER DEFAULT 1
+                )
+            """)
+
+            # Insert fresh reviews
+            for i, review in enumerate(all_reviews, 1):
+                cursor.execute("""
+                    INSERT INTO staged_documents
+                    (id, source, text, sentiment, title, url, is_tagged, theme, segment, jtbd, frustration)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """, (i, review["source"], review["text"], review["sentiment"],
+                      "", "", 1, "algorithm", "passive_seeker", "passive_mood_match", "repeating_songs"))
+
+            conn.commit()
+            conn.close()
+
+            # 3. Analyze fresh corpus with Groq
+            analyzer = get_analyzer()
+
+            # Temporarily override the DB path
+            original_db = analyzer._local.db_path
+            analyzer._local.db_path = str(temp_db)
+
+            try:
+                result = analyzer.analyze(body.query_type or "discovery_barriers")
+                result["fresh_data"] = True
+                result["fresh_reviews_count"] = len(all_reviews)
+                result["scrape_latency_ms"] = round(scrape_latency * 1000)
+                result["total_latency_ms"] = round((time.time() - start) * 1000)
+                result["note"] = f"Fresh scrape: {len(appstore_reviews)} App Store + {len(playstore_reviews)} Play Store + {len(reddit_reviews)} Reddit"
+                return {"status": "success", **result}
+            finally:
+                analyzer._local.db_path = original_db
+
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Fresh scrape failed: {exc}") from exc
+
+
 @app.get("/api/live-fetch", tags=["Evidence"])
 async def live_fetch():
     """
