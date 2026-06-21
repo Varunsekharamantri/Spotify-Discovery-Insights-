@@ -702,22 +702,42 @@
       const res = await fetch("/api/live-fetch");
       const data = await res.json();
 
-      result.innerHTML = `
-        <div style="background:rgba(29,185,84,0.06);border:1px solid rgba(29,185,84,0.2);border-radius:10px;padding:12px">
-          <div style="font-size:11px;font-weight:700;color:var(--accent);letter-spacing:.5px;margin-bottom:8px">
-            ✓ LIVE · ${data.fetched} REVIEWS FETCHED IN ${data.latency_ms}ms
-          </div>
-          ${data.reviews.map(r => `
-            <div style="border-top:1px solid rgba(255,255,255,0.05);padding:8px 0">
-              <div style="display:flex;justify-content:space-between;margin-bottom:3px">
-                <span style="font-size:11px;font-weight:600;color:#E2E8F0">${escHtml(r.title || "Untitled")}</span>
-                <span style="font-size:11px;color:#FFD700">${"★".repeat(Math.min(parseInt(r.rating)||0,5))}</span>
-              </div>
-              <div style="font-size:11px;color:var(--muted);line-height:1.4;font-style:italic">
-                "${escHtml((r.text||"").slice(0,100))}${r.text?.length > 100 ? "…" : ""}"
-              </div>
+      const srcColors = { appstore:"#4DA3FF", playstore:"#10B981", reddit:"#FF6534" };
+
+      const sourceSections = Object.entries(data.sources || {}).map(([src, s]) => {
+        const color = srcColors[src] || "#888";
+        const reviews = (s.reviews || []).slice(0,2).map(r => `
+          <div style="border-top:1px solid rgba(255,255,255,0.05);padding:7px 0">
+            <div style="display:flex;justify-content:space-between;margin-bottom:2px">
+              <span style="font-size:11px;font-weight:600;color:#E2E8F0">${escHtml((r.title||"").slice(0,35))}</span>
+              ${r.rating !== "—" ? `<span style="font-size:10px;color:#FFD700">${"★".repeat(Math.min(parseInt(r.rating)||0,5))}</span>` : ""}
             </div>
-          `).join("")}
+            <div style="font-size:11px;color:var(--muted);line-height:1.4;font-style:italic">
+              "${escHtml((r.text||"").slice(0,90))}${(r.text||"").length>90?"…":""}"
+            </div>
+          </div>
+        `).join("");
+
+        return `
+          <div style="margin-bottom:12px;border:1px solid rgba(255,255,255,0.07);border-radius:8px;overflow:hidden">
+            <div style="background:rgba(255,255,255,0.04);padding:7px 10px;display:flex;align-items:center;gap:6px">
+              <div style="width:6px;height:6px;border-radius:50%;background:${color}"></div>
+              <span style="font-size:11px;font-weight:700;color:#fff">${s.label}</span>
+              ${s.error ? `<span style="font-size:10px;color:var(--red);margin-left:auto">failed</span>` : `<span style="font-size:10px;color:var(--muted);margin-left:auto">${s.reviews.length} fetched live</span>`}
+            </div>
+            <div style="padding:0 10px">
+              ${s.error ? `<p style="font-size:11px;color:var(--red);padding:8px 0">${s.error}</p>` : reviews}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      result.innerHTML = `
+        <div style="background:rgba(29,185,84,0.05);border:1px solid rgba(29,185,84,0.2);border-radius:10px;padding:12px">
+          <div style="font-size:11px;font-weight:700;color:var(--accent);letter-spacing:.5px;margin-bottom:10px">
+            ✓ LIVE · ${data.total_fetched} REVIEWS FROM 3 SOURCES · ${data.latency_ms}ms
+          </div>
+          ${sourceSections}
         </div>
       `;
     } catch(e) {

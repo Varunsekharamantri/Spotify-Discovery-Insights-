@@ -167,51 +167,90 @@ async def source_evidence():
 @app.get("/api/live-fetch", tags=["Evidence"])
 async def live_fetch():
     """
-    Runs a LIVE mini-scrape from the Apple App Store right now (no API key needed).
-    Fetches the 5 most recent Spotify reviews to prove the ingestion pipeline is real.
+    Runs a LIVE parallel mini-scrape from 3 key-free sources right now:
+      - Apple App Store  (Apple iTunes RSS — no auth)
+      - Google Play Store (google-play-scraper — no auth)
+      - Reddit           (PullPush archive API — no auth)
+    Returns 3 fresh reviews per source to prove the ingestion pipeline is real.
     """
     import time
     import requests as _requests
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+
     start = time.time()
+    results: dict = {}
 
-    url = (
-        "https://itunes.apple.com/us/rss/customerreviews"
-        "/page=1/id=324684580/sortby=mostrecent/json"
-    )
-    headers = {"User-Agent": "Mozilla/5.0", "Accept": "application/json"}
+    def fetch_appstore() -> list[dict]:
+        url = (
+            "https://itunes.apple.com/us/rss/customerreviews"
+            "/page=1/id=324684580/sortby=mostrecent/json"
+        )
+        r = _requests.get(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"}, timeout=10)
+        r.raise_for_status()
+        entries = [e for e in r.json().get("feed", {}).get("entry", []) if "im:rating" in e][:3]
+        return [
+            {
+                "title":  e.get("title", {}).get("label", ""),
+                "text":   e.get("content", {}).get("label", ""),
+                "rating": e.get("im:rating", {}).get("label", ""),
+            }
+            for e in entries
+        ]
 
-    try:
-        resp = _requests.get(url, headers=headers, timeout=10)
-        resp.raise_for_status()
-        feed = resp.json().get("feed", {})
-        entries = feed.get("entry", [])
-        # entry[0] is the app metadata, reviews start at index 1
-        review_entries = [e for e in entries if "im:rating" in e][:5]
+    def fetch_playstore() -> list[dict]:
+        from google_play_scraper import reviews as gps, Sort
+        result, _ = gps("com.spotify.music", lang="en", country="us", sort=Sort.NEWEST, count=3)
+        return [
+            {
+                "title":  r.get("userName", "User"),
+                "text":   r.get("content", ""),
+                "rating": str(r.get("score", "")),
+            }
+            for r in result
+        ]
 
-        reviews = []
-        for e in review_entries:
-            reviews.append({
-                "title":   e.get("title", {}).get("label", ""),
-                "text":    e.get("content", {}).get("label", ""),
-                "rating":  e.get("im:rating", {}).get("label", ""),
-                "author":  e.get("author", {}).get("name", {}).get("label", ""),
-                "date":    e.get("updated", {}).get("label", ""),
-            })
+    def fetch_reddit() -> list[dict]:
+        r = _requests.get(
+            "https://api.pullpush.io/reddit/search/comment/",
+            params={"q": "spotify algorithm shuffle repeat", "subreddit": "spotify", "size": 3, "sort_type": "desc"},
+            headers={"User-Agent": "SpotifyDiscoveryBot/1.0"},
+            timeout=10,
+        )
+        r.raise_for_status()
+        return [
+            {"title": "Reddit comment", "text": d.get("body", ""), "rating": "—"}
+            for d in r.json().get("data", [])[:3]
+            if len(d.get("body", "")) > 30
+        ]
 
-        return {
-            "status":       "success",
-            "source":       "Apple App Store (live)",
-            "fetched":      len(reviews),
-            "latency_ms":   round((time.time() - start) * 1000),
-            "reviews":      reviews,
-            "note": (
-                "These are real-time reviews fetched directly from Apple's public API. "
-                "The full ingestion pipeline collected 521 App Store + 1,334 Play Store "
-                "+ 1,398 Reddit + 913 Forum + 59 Twitter reviews."
-            ),
-        }
-    except Exception as exc:
-        raise HTTPException(status_code=502, detail=f"Live fetch failed: {exc}") from exc
+    fetchers = {
+        "appstore":  ("🍎 Apple App Store",   fetch_appstore),
+        "playstore": ("▶️  Google Play Store", fetch_playstore),
+        "reddit":    ("🔴 Reddit",             fetch_reddit),
+    }
+
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        futures = {pool.submit(fn): (src, label) for src, (label, fn) in fetchers.items()}
+        for future in as_completed(futures):
+            src, label = futures[future]
+            try:
+                reviews_list = future.result()
+                results[src] = {"label": label, "reviews": reviews_list, "error": None}
+            except Exception as exc:
+                results[src] = {"label": label, "reviews": [], "error": str(exc)}
+
+    total_fetched = sum(len(v["reviews"]) for v in results.values())
+
+    return {
+        "status":     "success",
+        "total_fetched": total_fetched,
+        "latency_ms": round((time.time() - start) * 1000),
+        "sources":    results,
+        "note": (
+            f"Live fetch from 3 key-free sources in {round((time.time()-start)*1000)}ms. "
+            "Full corpus: 521 App Store + 1,334 Play Store + 1,398 Reddit + 913 Forum + 59 Twitter."
+        ),
+    }
 
 
 @app.get("/api/query-types", tags=["Analysis"])
