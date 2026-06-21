@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spotify Discovery Engine — AI Review Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #07080A;
+      --panel: #0E1015;
+      --card: #14161F;
+      --card-hover: #1B1E29;
+      --accent: #1DB954;
+      --accent-dim: rgba(29,185,84,0.12);
+      --text: #F3F4F6;
+      --muted: #8F95A5;
+      --border: #1E2230;
+      --red: #EF4444;
+      --green: #10B981;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Inter", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* ── Header ────────────────────────────────── */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(14,16,21,0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 40px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .brand svg { width: 28px; height: 28px; fill: var(--accent); }
+    .brand-name {
+      font-family: "Outfit", sans-serif;
+      font-size: 18px; font-weight: 700;
+      color: #FFF;
+    }
+    .brand-name span { color: var(--accent); }
+
+    .corpus-pill {
+      background: var(--accent-dim);
+      border: 1px solid rgba(29,185,84,0.25);
+      color: var(--accent);
+      font-size: 12px; font-weight: 600;
+      padding: 5px 14px; border-radius: 99px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--accent);
+      animation: blink 2.4s infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:.3} 50%{opacity:1} }
+
+    /* ── Layout ─────────────────────────────────── */
+    .layout {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 28px 40px;
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 1100px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+    }
+
+    /* ── KPI Strip ──────────────────────────────── */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .kpi {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+    .kpi-label {
+      font-size: 11px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 1px;
+      color: var(--muted);
+    }
+    .kpi-value {
+      font-family: "Outfit", sans-serif;
+      font-size: 28px; font-weight: 800;
+      color: #FFF;
+      margin: 6px 0 2px;
+    }
+    .kpi-sub { font-size: 11px; color: var(--muted); }
+
+    /* ── Main Insight Panel ─────────────────────── */
+    .insight-panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    /* Tab bar */
+    .tab-bar {
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+      border-bottom: 1px solid var(--border);
+      background: rgba(20,22,31,0.6);
+    }
+    .tab-bar::-webkit-scrollbar { display: none; }
+    .tab {
+      flex-shrink: 0;
+      background: none; border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--muted);
+      font-size: 12px; font-weight: 600;
+      padding: 14px 18px;
+      cursor: pointer;
+      white-space: nowrap;
+      text-align: center;
+      transition: color .2s, border-color .2s;
+    }
+    .tab:hover { color: #fff; }
+    .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+    /* Panel body */
+    .panel-body { padding: 32px; }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .panel-label {
+      font-size: 10px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 2px;
+      color: var(--accent); margin-bottom: 6px;
+    }
+    .panel-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 22px; font-weight: 700; color: #fff;
+      margin-bottom: 4px;
+    }
+    .panel-question {
+      font-size: 13px; color: var(--muted); font-style: italic;
+    }
+
+    .copy-btn {
+      background: var(--accent-dim);
+      border: 1px solid rgba(29,185,84,0.2);
+      border-radius: 8px;
+      color: var(--accent);
+      font-size: 12px; font-weight: 600;
+      padding: 8px 14px;
+      cursor: pointer;
+      display: flex; align-items: center; gap: 6px;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .copy-btn:hover { background: var(--accent); color: #000; border-color: var(--accent); }
+
+    /* Markdown styles */
+    .md {
+      font-size: 14.5px; line-height: 1.75; color: #CBD5E1;
+    }
+    .md h1, .md h2, .md h3 {
+      font-family: "Outfit", sans-serif; color: #fff; font-weight: 700;
+      margin: 28px 0 10px;
+    }
+    .md h1 { font-size: 20px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .md h2 { font-size: 17px; }
+    .md h3 { font-size: 15px; }
+    .md h1:first-child, .md h2:first-child, .md h3:first-child { margin-top: 0; }
+    .md p { margin-bottom: 14px; }
+    .md ul, .md ol { padding-left: 22px; margin-bottom: 16px; }
+    .md li { margin-bottom: 6px; }
+    .md strong { color: #fff; }
+    .md table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 13px; }
+    .md th {
+      text-align: left; padding: 10px 14px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      color: var(--muted); font-weight: 600;
+      text-transform: uppercase; font-size: 11px; letter-spacing: .5px;
+    }
+    .md td { padding: 10px 14px; border: 1px solid var(--border); color: #CBD5E1; }
+    .md tr:hover td { background: rgba(255,255,255,0.02); }
+    .md blockquote {
+      border-left: 3px solid var(--accent);
+      background: rgba(29,185,84,0.04);
+      margin: 18px 0; padding: 14px 20px;
+      border-radius: 0 8px 8px 0;
+      color: #94A3B8; font-style: italic;
+      font-size: 14px;
+    }
+
+    /* Skeleton */
+    .skeleton { animation: skeletonPulse 1.5s infinite; }
+    @keyframes skeletonPulse { 0%,100%{opacity:.4} 50%{opacity:.8} }
+    .skel-line {
+      height: 13px; background: rgba(255,255,255,0.05);
+      border-radius: 4px; margin-bottom: 12px;
+    }
+    .skel-line.title { height: 24px; width: 55%; margin-bottom: 20px; }
+    .skel-line.w100 { width: 100%; }
+    .skel-line.w90 { width: 90%; }
+    .skel-line.w75 { width: 75%; }
+    .skel-line.w50 { width: 50%; }
+
+    .hidden { display: none !important; }
+
+    /* ── Sidebar ─────────────────────────────────── */
+    .sidebar { display: flex; flex-direction: column; gap: 20px; }
+
+    .side-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .side-card-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 15px; font-weight: 700; color: #fff;
+      margin-bottom: 4px;
+    }
+    .side-card-sub {
+      font-size: 11px; color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    /* Frustration bars */
+    .bar-row { margin-bottom: 14px; }
+    .bar-meta {
+      display: flex; justify-content: space-between;
+      font-size: 12px; margin-bottom: 5px;
+    }
+    .bar-name { color: #D1D5DB; }
+    .bar-pct { color: var(--accent); font-weight: 600; }
+    .bar-track {
+      height: 6px; background: #151822;
+      border-radius: 99px; overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #1DB954, #19E68C);
+      border-radius: 99px;
+      width: 0;
+      transition: width .8s cubic-bezier(.2,.8,.2,1);
+    }
+
+    /* Segment tags */
+    .seg-list { display: flex; flex-direction: column; gap: 10px; }
+    .seg-row {
+      display: flex; justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 12px;
+    }
+    .seg-name { color: #D1D5DB; font-weight: 500; }
+    .seg-pct {
+      font-weight: 700; color: var(--accent);
+      background: var(--accent-dim);
+      padding: 2px 8px; border-radius: 99px;
+    }
+
+    /* Verbatims */
+    .verbatim {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0;
+      margin-bottom: 14px;
+      overflow: hidden;
+      transition: border-color .25s, box-shadow .25s;
+    }
+    .verbatim:last-child { margin-bottom: 0; }
+    .verbatim:hover {
+      border-color: rgba(29,185,84,0.35);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.35);
+    }
+    .verbatim-insight {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 14px 8px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(29,185,84,0.04);
+    }
+    .verbatim-tag {
+      font-size: 10px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 1px;
+      color: var(--accent);
+    }
+    .source-badge {
+      font-size: 10px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .5px;
+      padding: 2px 8px; border-radius: 4px;
+    }
+    .source-badge.reddit    { background: rgba(255,69,0,.15);  color: #FF6534; }
+    .source-badge.appstore  { background: rgba(0,122,255,.15); color: #4DA3FF; }
+    .source-badge.playstore { background: rgba(16,185,129,.15);color: #10B981; }
+    .source-badge.forum     { background: rgba(139,92,246,.15);color: #A78BFA; }
+    .source-badge.twitter   { background: rgba(29,161,242,.15);color: #1DA1F2; }
+    .verbatim-body {
+      padding: 14px 16px 14px 20px;
+      border-left: 3px solid var(--accent);
+      margin: 12px 14px;
+      border-radius: 0 6px 6px 0;
+      background: rgba(255,255,255,0.02);
+    }
+    .verbatim-text {
+      font-size: 13px; line-height: 1.6;
+      color: #E2E8F0; font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 24 24">
+      <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424c-.18.295-.565.387-.86.207-2.377-1.454-5.37-1.783-8.893-.978-.336.077-.67-.133-.746-.47-.077-.336.133-.67.47-.746 3.846-.88 7.143-.51 9.822 1.13.295.18.387.563.207.857zm1.225-2.72c-.226.367-.707.487-1.074.26-2.72-1.672-6.87-2.157-10.08-1.182-.413.125-.85-.107-.975-.52-.125-.413.107-.85.52-.975 3.66-1.11 8.224-.564 11.35 1.36.366.226.486.707.26 1.074zm.107-2.846C14.496 8.784 8.7 8.6 5.372 9.61c-.512.155-1.046-.135-1.2-.647-.156-.513.134-1.047.646-1.2 3.82-1.16 10.222-.95 14.28 1.46.46.274.61.874.337 1.334-.275.46-.874.61-1.335.337z"/>
+    </svg>
+    <span class="brand-name">Discovery <span>Insights</span></span>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px">
+    <div style="font-size:11px;color:var(--muted)">Powered by <strong style="color:#fff">Groq · Llama 3.3 70B</strong></div>
+    <div class="corpus-pill">
+      <div class="dot"></div>
+      <span id="corpus-label">4,225 reviews analyzed</span>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <!-- Left column -->
+  <div>
+
+    <!-- KPI strip -->
+    <div class="kpi-strip">
+      <div class="kpi">
+        <div class="kpi-label">Total Reviews</div>
+        <div class="kpi-value">4,225</div>
+        <div class="kpi-sub">App Store · Play Store · Reddit · Forums</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">AI Categorized</div>
+        <div class="kpi-value" id="kpi-tagged">—</div>
+        <div class="kpi-sub">Classified by theme, segment & JTBD</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Repeat-Listening Cohort</div>
+        <div class="kpi-value" id="kpi-cohort">—</div>
+        <div class="kpi-sub">Reviews flagged with loop / shuffle issues</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Cohort Share</div>
+        <div class="kpi-value" id="kpi-share">—%</div>
+        <div class="kpi-sub">Of AI-categorized corpus</div>
+      </div>
+    </div>
+
+    <!-- Insight panel -->
+    <div class="insight-panel">
+      <div class="tab-bar">
+        <button class="tab active" data-type="discovery_barriers">Discovery Barriers</button>
+        <button class="tab" data-type="recommendation_frustrations">Recommendation Pains</button>
+        <button class="tab" data-type="listening_behaviors">Listening Behaviors</button>
+        <button class="tab" data-type="repeat_listening">Repeat Listening</button>
+        <button class="tab" data-type="user_segments">User Segments</button>
+        <button class="tab" data-type="unmet_needs">Unmet Needs</button>
+      </div>
+
+      <div class="panel-body">
+        <!-- skeleton -->
+        <div id="skeleton" class="skeleton">
+          <div class="skel-line title"></div>
+          <div class="skel-line w100"></div>
+          <div class="skel-line w90"></div>
+          <div class="skel-line w100"></div>
+          <div class="skel-line w75"></div>
+          <div class="skel-line w100"></div>
+          <div class="skel-line w90"></div>
+          <div class="skel-line w50"></div>
+        </div>
+
+        <!-- report -->
+        <div id="report" class="hidden">
+          <div class="panel-header">
+            <div>
+              <div class="panel-label" id="r-label">Analysis</div>
+              <div class="panel-title" id="r-title">Loading…</div>
+              <div class="panel-question" id="r-question"></div>
+            </div>
+            <button class="copy-btn" id="copy-btn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copy
+            </button>
+          </div>
+          <div class="md" id="r-body"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+
+    <!-- Frustrations -->
+    <div class="side-card">
+      <div class="side-card-title">Top Frustrations</div>
+      <div class="side-card-sub" id="frust-sub">within repeat-listening cohort</div>
+      <div id="frust-bars"></div>
+    </div>
+
+    <!-- Segments -->
+    <div class="side-card">
+      <div class="side-card-title">User Segments</div>
+      <div class="side-card-sub">% of AI-categorized corpus</div>
+      <div class="seg-list" id="seg-list"></div>
+    </div>
+
+    <!-- Verbatims -->
+    <div class="side-card">
+      <div class="side-card-title">User Verbatims</div>
+      <div class="side-card-sub">Actual quotes from the corpus</div>
+      <div id="verbatims"></div>
+    </div>
+
+  </aside>
+</div>
+
+<script>
+  marked.use({ gfm: true, breaks: true });
+
+  const labelMap = {
+    repeating_songs: "Repeating Songs Loop",
+    shuffle_broken: "Broken Shuffle",
+    irrelevant_recommendations: "Irrelevant Recommendations",
+    interface_bugs: "Interface Bugs / Crashes",
+    ad_annoyance: "Intrusive Ads",
+    other: "Other",
+    passive_seeker: "Passive Seeker",
+    active_curator: "Active Curator",
+    routine_listener: "Comfort Listener",
+    trend_follower: "Trend Follower",
+    ad_supported_listener: "Ad-Supported (Free Tier)",
+  };
+
+  let currentData = null;
+
+  // ── Fetch & render ────────────────────────────────
+  async function load(type) {
+    document.getElementById("skeleton").classList.remove("hidden");
+    document.getElementById("report").classList.add("hidden");
+
+    try {
+      const res = await fetch("/api/generate-report", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query_type: type })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || "Failed");
+      currentData = data;
+      render(data);
+    } catch (e) {
+      document.getElementById("r-body").innerHTML =
+        `<p style="color:var(--red)">Error: ${e.message}</p>`;
+      document.getElementById("skeleton").classList.add("hidden");
+      document.getElementById("report").classList.remove("hidden");
+    }
+  }
+
+  function render(data) {
+    // Report body
+    document.getElementById("r-label").textContent =
+      (data.query_type || "").replace(/_/g, " ").toUpperCase();
+    document.getElementById("r-title").textContent = data.title || "";
+    document.getElementById("r-question").textContent =
+      data.research_question ? `"${data.research_question}"` : "";
+    document.getElementById("r-body").innerHTML =
+      marked.parse(data.markdown_report || "No report generated.");
+
+    // KPI cards
+    if (data.stats) {
+      const s = data.stats;
+      const tagged = s.fully_categorized_reviews || 0;
+      const cohort = s.repetitive_listening_cohort_size || 0;
+      const share = tagged > 0 ? ((cohort / tagged) * 100).toFixed(1) : "—";
+      document.getElementById("kpi-tagged").textContent = tagged.toLocaleString();
+      document.getElementById("kpi-cohort").textContent = cohort.toLocaleString();
+      document.getElementById("kpi-share").textContent = `${share}%`;
+      document.getElementById("corpus-label").textContent =
+        `${(s.total_reviews_analyzed || 4225).toLocaleString()} reviews analyzed`;
+
+      // Frustrations (cohort %)
+      const frust = s.cohort_percentages?.frustration || {};
+      renderBars(frust);
+
+      // Segments (full corpus %)
+      const segs = s.full_percentages?.segment || {};
+      renderSegments(segs);
+    }
+
+    // Verbatims
+    renderVerbatims(data.top_quotes || []);
+
+    document.getElementById("skeleton").classList.add("hidden");
+    document.getElementById("report").classList.remove("hidden");
+  }
+
+  function renderBars(frust) {
+    const el = document.getElementById("frust-bars");
+    const sorted = Object.entries(frust).sort((a,b) => b[1] - a[1]).slice(0, 4);
+    el.innerHTML = sorted.map(([k, v]) => `
+      <div class="bar-row">
+        <div class="bar-meta">
+          <span class="bar-name">${labelMap[k] || k.replace(/_/g," ")}</span>
+          <span class="bar-pct">${v}%</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:${v}%"></div>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function renderSegments(segs) {
+    const el = document.getElementById("seg-list");
+    const sorted = Object.entries(segs).sort((a,b) => b[1] - a[1]).slice(0, 5);
+    el.innerHTML = sorted.map(([k, v]) => `
+      <div class="seg-row">
+        <span class="seg-name">${labelMap[k] || k.replace(/_/g," ")}</span>
+        <span class="seg-pct">${v}%</span>
+      </div>
+    `).join("");
+  }
+
+  function renderVerbatims(quotes) {
+    const el = document.getElementById("verbatims");
+    if (!quotes || !quotes.length) {
+      el.innerHTML = `<p style="color:var(--muted);font-size:12px;text-align:center;padding:12px 0">No verbatims found.</p>`;
+      return;
+    }
+
+    // Deduplicate by normalized text
+    const seen = new Set();
+    const unique = quotes.filter(q => {
+      const k = (q.quote || "").trim().toLowerCase().replace(/\s+/g, " ");
+      if (!k || seen.has(k)) return false;
+      seen.add(k);
+      return true;
+    }).slice(0, 4);
+
+    const sourceLabel = { reddit: "Reddit", appstore: "App Store", playstore: "Play Store", forum: "Community Forum", twitter: "Twitter / X" };
+
+    el.innerHTML = unique.map(q => {
+      const src = (q.source || "").toLowerCase();
+      const theme = q.theme ? escHtml(q.theme) : "User feedback";
+      const srcLabel = sourceLabel[src] || (q.source || "Review");
+      // Ensure quote text is clean — strip leading/trailing punctuation artifacts
+      let text = (q.quote || "").trim();
+      // If text doesn't end with sentence-ending punctuation, add ellipsis
+      if (text && !/[.!?…]$/.test(text)) text += "…";
+      return `
+        <div class="verbatim">
+          <div class="verbatim-insight">
+            <span class="verbatim-tag">${theme}</span>
+            <span class="source-badge ${src}">${srcLabel}</span>
+          </div>
+          <div class="verbatim-body">
+            <div class="verbatim-text">"${escHtml(text)}"</div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function escHtml(t) {
+    return t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+
+  // ── Tab switching ─────────────────────────────────
+  document.querySelectorAll(".tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      load(btn.dataset.type);
+    });
+  });
+
+  // ── Copy button ───────────────────────────────────
+  document.getElementById("copy-btn").addEventListener("click", () => {
+    if (!currentData?.markdown_report) return;
+    navigator.clipboard.writeText(currentData.markdown_report).then(() => {
+      const btn = document.getElementById("copy-btn");
+      btn.textContent = "Copied!";
+      setTimeout(() => {
+        btn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Copy`;
+      }, 2000);
+    });
+  });
+
+  // ── Init ──────────────────────────────────────────
+  load("discovery_barriers");
+</script>
+</body>
+</html>

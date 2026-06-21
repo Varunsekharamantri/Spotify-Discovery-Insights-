@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-06-17T10:44:33.167792",
+  "results": {
+    "appstore": {
+      "scraped": 626,
+      "inserted": 521,
+      "dupes": 0,
+      "non_en": 105,
+      "time_s": 36.72332811355591
+    },
+    "playstore": {
+      "scraped": 1629,
+      "inserted": 1334,
+      "dupes": 14,
+      "non_en": 281,
+      "time_s": 19.665080070495605
+    },
+    "forum": {
+      "scraped": 0,
+      "inserted": 0,
+      "dupes": 0,
+      "non_en": 0,
+      "time_s": 6.7810633182525635
+    },
+    "twitter": {
+      "scraped": 0,
+      "inserted": 0,
+      "dupes": 0,
+      "non_en": 0,
+      "time_s": 0.0004649162292480469
+    }
+  }
+}

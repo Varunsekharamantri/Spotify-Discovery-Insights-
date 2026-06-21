@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-06-18T17:42:22.336613+00:00",
+  "results": {
+    "forum": {
+      "scraped": 334,
+      "inserted": 7,
+      "dupes": 327,
+      "non_en": 0,
+      "time_s": 184.03745913505554
+    },
+    "twitter": {
+      "scraped": 0,
+      "inserted": 0,
+      "dupes": 0,
+      "non_en": 0,
+      "time_s": 62.39297342300415
+    }
+  }
+}

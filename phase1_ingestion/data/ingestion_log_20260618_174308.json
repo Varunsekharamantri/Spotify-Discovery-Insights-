@@ -1,0 +1,26 @@
+{
+  "timestamp": "2026-06-18T17:43:08.872230+00:00",
+  "results": {
+    "reddit": {
+      "scraped": 1593,
+      "inserted": 1397,
+      "dupes": 190,
+      "non_en": 6,
+      "time_s": 461.47363233566284
+    },
+    "forum": {
+      "scraped": 985,
+      "inserted": 906,
+      "dupes": 79,
+      "non_en": 0,
+      "time_s": 517.5775504112244
+    },
+    "twitter": {
+      "scraped": 61,
+      "inserted": 59,
+      "dupes": 2,
+      "non_en": 0,
+      "time_s": 223.3009593486786
+    }
+  }
+}
