@@ -731,6 +731,7 @@
   }
 
   let segmentChartInstance = null;
+  let isFreshData = false; // Flag to track if analyzing fresh data
 
   function renderSegments(segs) {
     const sorted = Object.entries(segs).sort((a,b) => b[1] - a[1]).slice(0, 5);
@@ -898,7 +899,13 @@
         <div style="font-size:11px;color:var(--muted);margin-top:12px">
           Completed in ${Math.round(scrapeData.total_time_ms / 1000)}s
         </div>
+        <div style="font-size:11px;color:var(--accent);margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.1)">
+          💡 Verbatims shown will be from this fresh data only, category-relevant, and deduplicated
+        </div>
       `;
+
+      // Mark that we just completed a fresh scrape (for UI awareness)
+      isFreshData = true;
 
     } catch (e) {
       progress.style.display = "none";
