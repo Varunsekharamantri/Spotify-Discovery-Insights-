@@ -457,6 +457,23 @@
       <div id="verbatims"></div>
     </div>
 
+    <!-- Data Sources Evidence -->
+    <div class="side-card" id="sources-card">
+      <div class="side-card-title">Data Sources</div>
+      <div class="side-card-sub">4,225 reviews collected from 5 platforms</div>
+      <div id="source-bars" style="margin-top:14px"></div>
+      <button id="live-fetch-btn" style="
+        margin-top:16px; width:100%; padding:10px 0;
+        background: rgba(29,185,84,0.1); border: 1px solid rgba(29,185,84,0.3);
+        border-radius:10px; color:var(--accent); font-size:12px; font-weight:700;
+        cursor:pointer; letter-spacing:.5px; transition:background .2s;
+      " onmouseover="this.style.background='rgba(29,185,84,0.18)'"
+         onmouseout="this.style.background='rgba(29,185,84,0.1)'">
+        ▶ RUN LIVE APP STORE FETCH
+      </button>
+      <div id="live-fetch-result" style="margin-top:12px"></div>
+    </div>
+
   </aside>
 </div>
 
@@ -632,8 +649,88 @@
     });
   });
 
+  // ── Data Sources sidebar ──────────────────────────
+  const sourceColors = {
+    playstore: "#10B981", reddit: "#FF6534", appstore: "#4DA3FF",
+    forum: "#A78BFA", twitter: "#1DA1F2"
+  };
+
+  async function loadSources() {
+    try {
+      const res = await fetch("/api/sources");
+      const data = await res.json();
+      const total = data.total_reviews || 1;
+      const el = document.getElementById("source-bars");
+
+      el.innerHTML = data.sources.map(s => {
+        const pct = Math.round((s.count / total) * 100);
+        const color = sourceColors[s.source] || "#888";
+        return `
+          <div style="margin-bottom:12px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+              <span style="font-size:12px;font-weight:600;color:#E2E8F0">
+                ${s.icon} ${s.label}
+              </span>
+              <span style="font-size:11px;color:var(--muted);font-weight:600">${s.count.toLocaleString()} · ${pct}%</span>
+            </div>
+            <div style="height:5px;background:rgba(255,255,255,0.07);border-radius:3px;overflow:hidden">
+              <div style="height:100%;width:${pct}%;background:${color};border-radius:3px;transition:width .6s ease"></div>
+            </div>
+            ${s.sample ? `<div style="font-size:11px;color:var(--muted);font-style:italic;margin-top:5px;line-height:1.4">"${escHtml(s.sample.slice(0,90))}…"</div>` : ""}
+          </div>
+        `;
+      }).join("");
+
+      // Update sub-label with real count
+      document.querySelector("#sources-card .side-card-sub").textContent =
+        `${total.toLocaleString()} reviews collected from 5 platforms`;
+    } catch(e) {
+      document.getElementById("source-bars").innerHTML =
+        `<p style="color:var(--muted);font-size:12px">Could not load source stats.</p>`;
+    }
+  }
+
+  // ── Live Fetch button ─────────────────────────────
+  document.getElementById("live-fetch-btn").addEventListener("click", async () => {
+    const btn = document.getElementById("live-fetch-btn");
+    const result = document.getElementById("live-fetch-result");
+    btn.textContent = "⏳ Fetching from App Store…";
+    btn.disabled = true;
+    result.innerHTML = "";
+
+    try {
+      const res = await fetch("/api/live-fetch");
+      const data = await res.json();
+
+      result.innerHTML = `
+        <div style="background:rgba(29,185,84,0.06);border:1px solid rgba(29,185,84,0.2);border-radius:10px;padding:12px">
+          <div style="font-size:11px;font-weight:700;color:var(--accent);letter-spacing:.5px;margin-bottom:8px">
+            ✓ LIVE · ${data.fetched} REVIEWS FETCHED IN ${data.latency_ms}ms
+          </div>
+          ${data.reviews.map(r => `
+            <div style="border-top:1px solid rgba(255,255,255,0.05);padding:8px 0">
+              <div style="display:flex;justify-content:space-between;margin-bottom:3px">
+                <span style="font-size:11px;font-weight:600;color:#E2E8F0">${escHtml(r.title || "Untitled")}</span>
+                <span style="font-size:11px;color:#FFD700">${"★".repeat(Math.min(parseInt(r.rating)||0,5))}</span>
+              </div>
+              <div style="font-size:11px;color:var(--muted);line-height:1.4;font-style:italic">
+                "${escHtml((r.text||"").slice(0,100))}${r.text?.length > 100 ? "…" : ""}"
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    } catch(e) {
+      result.innerHTML = `<p style="color:var(--red);font-size:12px">Fetch failed: ${e.message}</p>`;
+    } finally {
+      btn.textContent = "▶ RUN LIVE APP STORE FETCH";
+      btn.disabled = false;
+    }
+  });
+
   // ── Init ──────────────────────────────────────────
   load("discovery_barriers");
+  loadSources();
 </script>
 </body>
 </html>
