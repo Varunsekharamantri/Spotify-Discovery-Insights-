@@ -787,8 +787,8 @@
 
   function renderPainPoints(pain) {
     const el = document.getElementById("pain-bars");
-    const sorted = Object.entries(pain).sort((a,b) => b[1] - a[1]).slice(0, 5);
-    el.innerHTML = sorted.map(([k, v]) => `
+    const filtered = Object.entries(pain).filter(([k]) => k !== 'none' && k !== 'other').sort((a,b) => b[1] - a[1]).slice(0, 5);
+    el.innerHTML = filtered.map(([k, v]) => `
       <div class="bar-row">
         <div class="bar-meta">
           <span class="bar-name">${labelMap[k] || k.replace(/_/g," ")}</span>
