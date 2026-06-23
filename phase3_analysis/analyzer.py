@@ -482,9 +482,6 @@ class ReviewAnalyzer:
 
         summary_lines = ["=== QUANTITATIVE CORPUS STATISTICS ==="]
 
-        cursor.execute(f"SELECT COUNT(*) FROM staged_documents {where_clause} AND frustration IN ('repeating_songs', 'shuffle_broken')", params)
-        total_frustrated = cursor.fetchone()[0]
-
         cursor.execute(f"SELECT COUNT(*) FROM staged_documents {where_clause}", params)
         total_tagged = cursor.fetchone()[0]
 
@@ -492,19 +489,12 @@ class ReviewAnalyzer:
         total_rows = cursor.fetchone()[0]
 
         summary_lines.append(f"Total reviews in corpus: {total_rows}")
-        summary_lines.append(f"Fully categorized reviews: {total_tagged}")
-        summary_lines.append(f"Cohort - Repetitive Listening Frustration (Repeating/Shuffle): {total_frustrated} reviews")
+        summary_lines.append(f"AI-Categorized reviews (fully tagged): {total_tagged}")
+        summary_lines.append(f"Percentage of corpus analyzed: {(total_tagged/max(total_rows,1)*100):.1f}%")
+        summary_lines.append(f"\n⚠️ ALL STATISTICS BELOW ARE BASED ON THE {total_tagged} AI-CATEGORIZED REVIEWS")
+        summary_lines.append(f"When citing statistics in the report, always state: 'Of the {total_tagged} AI-categorized reviews, X% (Y reviews) show [finding]'.\n")
 
-        if total_frustrated == 0:
-            base_count = max(total_tagged, 1)
-            denominator_desc = "all categorized reviews"
-            frustrated_filter = ""
-        else:
-            base_count = total_frustrated
-            denominator_desc = "repetitive listening cohort"
-            frustrated_filter = " AND frustration IN ('repeating_songs', 'shuffle_broken')"
-
-        summary_lines.append(f"Metrics below are calculated as frequency % out of the {denominator_desc}:")
+        base_count = max(total_tagged, 1)
 
         def add_distribution(title: str, field: str, use_frustrated_filter: bool):
             filter_str = frustrated_filter if use_frustrated_filter else ""
@@ -521,10 +511,10 @@ class ReviewAnalyzer:
                 pct = (cnt / base_count) * 100
                 summary_lines.append(f"- {val}: {cnt} reviews ({pct:.1f}%)")
 
-        add_distribution("Themes in Repetitive Cohort", "theme", use_frustrated_filter=True)
-        add_distribution("Frustrations in Repetitive Cohort", "frustration", use_frustrated_filter=True)
-        add_distribution("Jobs-To-Be-Done in Repetitive Cohort", "jtbd", use_frustrated_filter=True)
-        add_distribution("User Segments in Repetitive Cohort", "segment", use_frustrated_filter=True)
+        add_distribution("Themes (Full Dataset)", "theme", use_frustrated_filter=False)
+        add_distribution("Frustrations (Full Dataset)", "frustration", use_frustrated_filter=False)
+        add_distribution("Jobs-To-Be-Done (Full Dataset)", "jtbd", use_frustrated_filter=False)
+        add_distribution("User Segments (Full Dataset)", "segment", use_frustrated_filter=False)
 
         conn.close()
         return "\n".join(summary_lines)
@@ -597,13 +587,28 @@ class ReviewAnalyzer:
         frustrated_passive = cursor.fetchone()[0]
         passive_seeker_barrier_pct = round((frustrated_passive / total_passive) * 100, 1)
 
+        # Segment-specific frustration breakdown
+        segment_frustration: dict[str, str] = {}
+        for segment in ["passive_seeker", "active_curator", "routine_listener", "trend_follower", "ad_supported_listener"]:
+            cursor.execute(
+                f"SELECT frustration, COUNT(*) as cnt FROM staged_documents {where_clause} "
+                f"AND segment = ? GROUP BY frustration ORDER BY cnt DESC LIMIT 2",
+                params + [segment]
+            )
+            rows = cursor.fetchall()
+            if rows:
+                top_frustrations = ", ".join([r["frustration"].replace("_", " ").title() for r in rows if r["frustration"]])
+                segment_frustration[segment] = top_frustrations if top_frustrations else "Varied"
+            else:
+                segment_frustration[segment] = "Diverse frustrations"
+
         conn.close()
         return {
             "total_reviews_analyzed": total_rows,
             "fully_categorized_reviews": total_tagged,
             "repetitive_listening_cohort_size": total_frustrated,
             "cohort_percentages": cohort_pct,
-            "full_percentages": full_pct,
+            "full_percentages": {**full_pct, "segment_frustration": segment_frustration},
             "algo_percentages": algo_pct,
             "algo_total": total_algo,
             "passive_seeker_barrier_pct": passive_seeker_barrier_pct,
@@ -948,19 +953,29 @@ class ReviewAnalyzer:
 
     def _synthesize_with_groq(self, spec: AnalysisSpec, evidence: str) -> dict[str, Any]:
         system_instruction = (
-            "You are a Spotify Growth PM analyst. Synthesize the user feedback evidence below "
-            "into structured product insights. Rules:\n"
-            "1. Every quote you include must be verbatim and complete — never truncate.\n"
-            "2. NEVER use the same user quote more than once across the entire report.\n"
-            "3. Each section must use a DIFFERENT quote — pick the most relevant unique one.\n"
-            "4. Do NOT include quotes about other platforms (Apple Music, YouTube, Deezer, etc).\n"
-            "5. Incorporate the exact database statistics from 'QUANTITATIVE CORPUS STATISTICS'.\n"
-            "6. Do NOT include a Methodology section. Source Distribution: percentages only.\n"
+            "You are a Senior Product Insights Analyst at Spotify. Analyze user feedback to uncover "
+            "ACTIONABLE PATTERNS that inform product decisions. Rules:\n"
+            "1. Every quote must be verbatim and complete — never truncate.\n"
+            "2. NEVER reuse the same user quote more than once.\n"
+            "3. Each section uses a DIFFERENT, most-relevant quote.\n"
+            "4. Exclude quotes about competing platforms (Apple Music, YouTube, etc).\n"
+            "5. FOCUS ON REAL INSIGHTS:\n"
+            "   • Root causes (WHY users struggle, not just frequency of complaints)\n"
+            "   • User behavior patterns (How users adapt/work around problems)\n"
+            "   • Cross-cutting themes (What connects seemingly different issues)\n"
+            "   • Segment differences (Which user types are hit hardest, why)\n"
+            "6. Statistical Honesty:\n"
+            "   • Sample size first: 'Of the 3,445 AI-categorized reviews...'\n"
+            "   • Always include count AND percentage: '42% (1,445 reviews) report X'\n"
+            "   • Segment comparisons: 'Passive Seekers (63% affected) vs Active Curators (22%)'\n"
+            "7. Use precise language: 'cite', 'report', 'mention', 'experience' (not vague 'want').\n"
+            "8. Write as if presenting to a Chief Product Officer: data-backed, not opinion.\n"
+            "9. No Methodology section. One-line source attribution only.\n"
             "Output valid JSON with these exact keys:\n"
-            '- "executive_summary": array of 3 bullet strings\n'
+            '- "executive_summary": array of 3 bullet strings (each < 20 words)\n'
             '- "key_findings": array of objects with {title, detail, evidence_refs}\n'
             '- "top_quotes": array of objects with {quote, source} — each quote unique\n'
-            '- "recommended_segment": string describing the primary user segment\n'
+            '- "recommended_segment": string describing the primary user segment affected\n'
             '- "markdown_report": full narrative markdown report with ## headers\n'
             "Return ONLY valid JSON, no markdown fencing."
         )
@@ -981,7 +996,7 @@ class ReviewAnalyzer:
                 {"role": "system", "content": system_instruction},
                 {"role": "user", "content": user_content},
             ],
-            "temperature": 0.2,
+            "temperature": 0.3,
             "max_tokens": 2000,
             "response_format": {"type": "json_object"},
         }

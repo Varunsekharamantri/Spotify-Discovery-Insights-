@@ -93,7 +93,7 @@
     /* ── KPI Strip ──────────────────────────────── */
     .kpi-strip {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 14px;
       margin-bottom: 24px;
     }
@@ -507,17 +507,7 @@
       <div class="kpi">
         <div class="kpi-label">AI Categorized</div>
         <div class="kpi-value" id="kpi-tagged">—</div>
-        <div class="kpi-sub">Classified by theme, segment & JTBD</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">Repeat-Listening Cohort</div>
-        <div class="kpi-value" id="kpi-cohort">—</div>
-        <div class="kpi-sub">Reviews flagged with loop / shuffle issues</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">Cohort Share</div>
-        <div class="kpi-value" id="kpi-share">—%</div>
-        <div class="kpi-sub">Of AI-categorized corpus</div>
+        <div class="kpi-sub">Analyzed for insights</div>
       </div>
     </div>
 
@@ -588,23 +578,30 @@
   <!-- Sidebar -->
   <aside class="sidebar">
 
-    <!-- Frustrations -->
-    <div class="side-card">
-      <div class="side-card-title">Top Frustrations</div>
-      <div class="side-card-sub" id="frust-sub">within repeat-listening cohort</div>
-      <div id="frust-bars"></div>
-    </div>
-
-    <!-- Segments Pie Chart -->
+    <!-- User Segments Distribution -->
     <div class="side-card">
       <div class="side-card-title">User Segments</div>
-      <div class="side-card-sub">% of AI-categorized corpus</div>
+      <div class="side-card-sub">Distribution across all 3,445 reviews</div>
       <div style="display:flex;flex-direction:column;gap:12px">
         <div style="position:relative;height:140px;width:100%">
           <canvas id="segmentPieChart"></canvas>
         </div>
         <div id="seg-legend" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px"></div>
       </div>
+    </div>
+
+    <!-- Pain Points by Segment -->
+    <div class="side-card">
+      <div class="side-card-title">Pain Points by Segment</div>
+      <div class="side-card-sub">Which frustrations hit each user type hardest</div>
+      <div id="pain-by-segment"></div>
+    </div>
+
+    <!-- Overall Pain Points -->
+    <div class="side-card">
+      <div class="side-card-title">Top Pain Points</div>
+      <div class="side-card-sub">Most common frustrations across all users</div>
+      <div id="pain-bars"></div>
     </div>
 
     <!-- Verbatims -->
@@ -690,21 +687,19 @@
     if (data.stats) {
       const s = data.stats;
       const tagged = s.fully_categorized_reviews || 0;
-      const cohort = s.repetitive_listening_cohort_size || 0;
-      const share = tagged > 0 ? ((cohort / tagged) * 100).toFixed(1) : "—";
       document.getElementById("kpi-tagged").textContent = tagged.toLocaleString();
-      document.getElementById("kpi-cohort").textContent = cohort.toLocaleString();
-      document.getElementById("kpi-share").textContent = `${share}%`;
       document.getElementById("corpus-label").textContent =
         `${(s.total_reviews_analyzed || 4225).toLocaleString()} reviews analyzed`;
 
-      // Frustrations (cohort %)
-      const frust = s.cohort_percentages?.frustration || {};
-      renderBars(frust);
-
-      // Segments (full corpus %)
+      // Infographics (full dataset)
       const segs = s.full_percentages?.segment || {};
       renderSegments(segs);
+
+      const pain = s.full_percentages?.frustration || {};
+      renderPainPoints(pain);
+
+      const painBySegment = s.full_percentages?.segment_frustration || {};
+      renderPainBySegment(painBySegment);
     }
 
     // Verbatims
@@ -786,6 +781,40 @@
           <div style="font-weight:600;color:#E2E8F0">${labelMap[k] || k.replace(/_/g," ")}</div>
           <div style="color:var(--muted);font-size:11px">${v}%</div>
         </div>
+      </div>
+    `).join("");
+  }
+
+  function renderPainPoints(pain) {
+    const el = document.getElementById("pain-bars");
+    const sorted = Object.entries(pain).sort((a,b) => b[1] - a[1]).slice(0, 5);
+    el.innerHTML = sorted.map(([k, v]) => `
+      <div class="bar-row">
+        <div class="bar-meta">
+          <span class="bar-name">${labelMap[k] || k.replace(/_/g," ")}</span>
+          <span class="bar-pct">${v}%</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:${v}%"></div>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function renderPainBySegment(painBySegment) {
+    const el = document.getElementById("pain-by-segment");
+    if (!painBySegment || Object.keys(painBySegment).length === 0) {
+      el.innerHTML = `<p style="color:var(--muted);font-size:12px;padding:12px 0">Loading segment analysis...</p>`;
+      return;
+    }
+
+    const segmentOrder = ["passive_seeker", "active_curator", "routine_listener", "trend_follower", "ad_supported_listener"];
+    const filteredSegs = segmentOrder.filter(s => painBySegment[s]);
+
+    el.innerHTML = filteredSegs.map(seg => `
+      <div style="margin-bottom:14px;padding:10px;background:rgba(255,255,255,0.04);border-radius:8px">
+        <div style="font-weight:600;font-size:12px;color:#E2E8F0;margin-bottom:6px">${labelMap[seg] || seg.replace(/_/g," ")}</div>
+        <div style="font-size:11px;color:var(--muted)">${painBySegment[seg] || "—"}</div>
       </div>
     `).join("");
   }
