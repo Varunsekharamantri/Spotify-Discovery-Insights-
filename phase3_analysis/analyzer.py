@@ -621,6 +621,26 @@ class ReviewAnalyzer:
                 "frustrations": frustrations_list if frustrations_list else [{"name": "Diverse Issues", "count": 0, "percentage": 0}]
             }
 
+        # Barrier descriptions for context
+        barrier_descriptions = {
+            "algorithm": "Recommendations fail to diversify; stuck in comfort loop",
+            "ux": "Confusing navigation and unclear how to browse or search",
+            "pricing": "Free tier limitations block access to discovery features",
+            "audio quality": "Poor sound quality discourages exploring new content",
+            "audio_quality": "Poor sound quality discourages exploring new content",
+            "social": "Difficulty sharing/discovering via friends and social features",
+            "repeating songs": "Same songs play repeatedly despite large catalog",
+            "repeating_songs": "Same songs play repeatedly despite large catalog",
+            "shuffle broken": "Shuffle function doesn't randomize properly",
+            "shuffle_broken": "Shuffle function doesn't randomize properly",
+            "irrelevant recommendations": "Search results and suggestions don't match intent",
+            "irrelevant_recommendations": "Search results and suggestions don't match intent",
+            "interface bugs": "App crashes or behaves unexpectedly during exploration",
+            "interface_bugs": "App crashes or behaves unexpectedly during exploration",
+            "ad annoyance": "Too many ads interrupt listening and reduce engagement",
+            "ad_annoyance": "Too many ads interrupt listening and reduce engagement",
+        }
+
         # Discovery failure root causes by segment (data-driven from reviews)
         discovery_failure: dict[str, list] = {}
         for segment in ["passive_seeker", "active_curator", "routine_listener", "ad_supported_listener", "trend_follower"]:
@@ -642,10 +662,15 @@ class ReviewAnalyzer:
             theme_rows = cursor.fetchall()
             for r in theme_rows:
                 if r["theme"]:
+                    theme_key = r["theme"].lower()
                     theme_name = r["theme"].replace("_", " ").title()
                     cnt = r["cnt"]
                     pct = round((cnt / seg_size) * 100, 1)
-                    reasons.append(f"{theme_name} issues ({pct}%)")
+                    description = barrier_descriptions.get(theme_key, "")
+                    barrier_text = f"{theme_name} ({pct}%)"
+                    if description:
+                        barrier_text += f" — {description}"
+                    reasons.append(barrier_text)
 
             # Add top frustrations if available
             cursor.execute(
@@ -656,12 +681,17 @@ class ReviewAnalyzer:
             frust_rows = cursor.fetchall()
             for r in frust_rows:
                 if r["frustration"]:
+                    frust_key = r["frustration"].lower()
                     frust_name = r["frustration"].replace("_", " ").title()
                     cnt = r["cnt"]
                     pct = round((cnt / seg_size) * 100, 1)
                     # Only add if not already in reasons
-                    if not any(frust_name.lower() in reason.lower() for reason in reasons):
-                        reasons.append(f"{frust_name} ({pct}%)")
+                    if not any(frust_key in reason.lower() for reason in reasons):
+                        description = barrier_descriptions.get(frust_key, "")
+                        barrier_text = f"{frust_name} ({pct}%)"
+                        if description:
+                            barrier_text += f" — {description}"
+                        reasons.append(barrier_text)
 
             discovery_failure[segment] = reasons if reasons else ["No specific barriers identified"]
 
