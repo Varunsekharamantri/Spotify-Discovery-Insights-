@@ -597,6 +597,13 @@
       <div id="pain-by-segment"></div>
     </div>
 
+    <!-- Discovery Failure Root Causes -->
+    <div class="side-card">
+      <div class="side-card-title">Why Discovery Fails</div>
+      <div class="side-card-sub">Root causes of repeat listening by segment</div>
+      <div id="discovery-failure"></div>
+    </div>
+
     <!-- Overall Pain Points -->
     <div class="side-card">
       <div class="side-card-title">Top Pain Points</div>
@@ -700,6 +707,9 @@
 
       const painBySegment = s.full_percentages?.segment_frustration || {};
       renderPainBySegment(painBySegment);
+
+      const discoveryFailure = s.full_percentages?.discovery_failure_by_segment || {};
+      renderDiscoveryFailure(discoveryFailure);
     }
 
     // Verbatims
@@ -836,6 +846,37 @@
               </div>
             </div>
           `).join('')}
+        </div>
+      `;
+    }).join("");
+  }
+
+  function renderDiscoveryFailure(discoveryData) {
+    const el = document.getElementById("discovery-failure");
+    if (!discoveryData || Object.keys(discoveryData).length === 0) {
+      el.innerHTML = `<p style="color:var(--muted);font-size:12px;padding:12px 0">Loading analysis...</p>`;
+      return;
+    }
+
+    const segmentOrder = ["passive_seeker", "active_curator", "routine_listener", "ad_supported_listener", "trend_follower"];
+    const filteredSegs = segmentOrder.filter(s => discoveryData[s]);
+
+    el.innerHTML = filteredSegs.map(seg => {
+      const reasons = discoveryData[seg];
+      if (!reasons || !Array.isArray(reasons)) return '';
+
+      const segName = labelMap[seg] || seg.replace(/_/g, " ");
+
+      return `
+        <div style="margin-bottom:14px;padding:10px;background:rgba(255,255,255,0.04);border-radius:8px">
+          <div style="font-weight:600;font-size:12px;color:#E2E8F0;margin-bottom:8px">${segName}</div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            ${reasons.map((reason, i) => `
+              <div style="font-size:11px;color:#D1D5DB;line-height:1.4">
+                <span style="color:var(--accent);font-weight:600">•</span> ${reason}
+              </div>
+            `).join('')}
+          </div>
         </div>
       `;
     }).join("");

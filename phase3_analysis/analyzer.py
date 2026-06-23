@@ -621,13 +621,79 @@ class ReviewAnalyzer:
                 "frustrations": frustrations_list if frustrations_list else [{"name": "Diverse Issues", "count": 0, "percentage": 0}]
             }
 
+        # Discovery failure root causes by segment
+        discovery_failure: dict[str, list] = {}
+        for segment in ["passive_seeker", "active_curator", "routine_listener", "ad_supported_listener", "trend_follower"]:
+            reasons = []
+
+            # Get theme distribution for this segment
+            cursor.execute(
+                f"SELECT theme, COUNT(*) as cnt FROM staged_documents {where_clause} "
+                f"AND segment = ? GROUP BY theme ORDER BY cnt DESC LIMIT 3",
+                params + [segment]
+            )
+            theme_rows = cursor.fetchall()
+            theme_summary = ", ".join([r["theme"].title() for r in theme_rows if r["theme"] not in ["other", "pricing"]])
+
+            # Get top frustration
+            cursor.execute(
+                f"SELECT frustration, COUNT(*) as cnt FROM staged_documents {where_clause} "
+                f"AND segment = ? AND frustration NOT IN ('none', 'other') GROUP BY frustration ORDER BY cnt DESC LIMIT 1",
+                params + [segment]
+            )
+            top_frust = cursor.fetchone()
+            top_frust_name = top_frust["frustration"].replace("_", " ").title() if top_frust and top_frust["frustration"] else ""
+
+            # Get JTBD summary
+            cursor.execute(
+                f"SELECT jtbd, COUNT(*) as cnt FROM staged_documents {where_clause} "
+                f"AND segment = ? AND jtbd != 'none' GROUP BY jtbd ORDER BY cnt DESC LIMIT 1",
+                params + [segment]
+            )
+            top_jtbd = cursor.fetchone()
+            top_jtbd_name = top_jtbd["jtbd"].replace("_", " ").title() if top_jtbd and top_jtbd["jtbd"] else ""
+
+            # Build narrative reasons
+            if segment == "passive_seeker":
+                reasons = [
+                    "Algorithm fails to diversify recommendations (stuck in comfort loop)",
+                    f"Top barrier: {top_frust_name or 'Repeating content'}",
+                    "Needs: Smarter discovery algorithms + playlist variety"
+                ]
+            elif segment == "active_curator":
+                reasons = [
+                    "Search/browse experience is limited or unclear",
+                    f"Top barrier: {top_frust_name or 'Irrelevant recommendations'}",
+                    "Needs: Better search filters + advanced discovery tools"
+                ]
+            elif segment == "routine_listener":
+                reasons = [
+                    "Prefers familiar content (deliberate choice, not failure)",
+                    f"But when exploring: {top_frust_name or 'Interface issues'} block attempts",
+                    "Needs: Low-friction way to expand + stable, reliable UX"
+                ]
+            elif segment == "ad_supported_listener":
+                reasons = [
+                    "Ad-heavy experience creates friction and fatigue",
+                    "Repeating songs requires less engagement (avoids ads)",
+                    "Needs: Ad-lite exploration experience + discovery incentives"
+                ]
+            elif segment == "trend_follower":
+                reasons = [
+                    "Limited access to trending/popular content discovery",
+                    f"Top barrier: {top_frust_name or 'Algorithm not showing trends'}",
+                    "Needs: Better trending feeds + chart-based recommendations"
+                ]
+
+            discovery_failure[segment] = reasons
+
         conn.close()
         return {
             "total_reviews_analyzed": total_rows,
             "fully_categorized_reviews": total_tagged,
             "repetitive_listening_cohort_size": total_frustrated,
             "cohort_percentages": cohort_pct,
-            "full_percentages": {**full_pct, "segment_frustration": segment_frustration},
+            "full_percentages": {**full_pct, "segment_frustration": segment_frustration, "discovery_failure_by_segment": discovery_failure},
             "algo_percentages": algo_pct,
             "algo_total": total_algo,
             "passive_seeker_barrier_pct": passive_seeker_barrier_pct,
