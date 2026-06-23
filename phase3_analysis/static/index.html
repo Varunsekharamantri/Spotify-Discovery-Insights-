@@ -187,6 +187,20 @@
     }
     .copy-btn:hover { background: var(--accent); color: #000; border-color: var(--accent); }
 
+    .copy-btn-small {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 4px 6px;
+      flex-shrink: 0;
+      transition: color 0.2s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .copy-btn-small:hover {
+      color: var(--accent);
+    }
+
     /* Markdown styles */
     .md {
       font-size: 14.5px; line-height: 1.75; color: #CBD5E1;
@@ -580,8 +594,15 @@
 
     <!-- User Segments Distribution -->
     <div class="side-card">
-      <div class="side-card-title">User Segments</div>
-      <div class="side-card-sub">Distribution across all 3,445 reviews</div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div class="side-card-title">User Segments</div>
+          <div class="side-card-sub">Distribution across all 3,445 reviews</div>
+        </div>
+        <button class="copy-btn-small" onclick="copyTileContent('segments')" title="Copy data">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        </button>
+      </div>
       <div style="display:flex;flex-direction:column;gap:12px">
         <div style="position:relative;height:140px;width:100%">
           <canvas id="segmentPieChart"></canvas>
@@ -592,22 +613,43 @@
 
     <!-- Pain Points by Segment -->
     <div class="side-card">
-      <div class="side-card-title">Pain Points by Segment</div>
-      <div class="side-card-sub">Which frustrations hit each user type hardest</div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div class="side-card-title">Pain Points by Segment</div>
+          <div class="side-card-sub">Which frustrations hit each user type hardest</div>
+        </div>
+        <button class="copy-btn-small" onclick="copyTileContent('pain-by-segment')" title="Copy data">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        </button>
+      </div>
       <div id="pain-by-segment"></div>
     </div>
 
     <!-- Discovery Failure Root Causes -->
     <div class="side-card">
-      <div class="side-card-title">Why Discovery Fails</div>
-      <div class="side-card-sub">Root causes of repeat listening by segment</div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div class="side-card-title">Why Discovery Fails</div>
+          <div class="side-card-sub">Root causes of repeat listening by segment</div>
+        </div>
+        <button class="copy-btn-small" onclick="copyTileContent('discovery-failure')" title="Copy data">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        </button>
+      </div>
       <div id="discovery-failure"></div>
     </div>
 
     <!-- Overall Pain Points -->
     <div class="side-card">
-      <div class="side-card-title">Top Pain Points</div>
-      <div class="side-card-sub">Most common frustrations across all users</div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div class="side-card-title">Top Pain Points</div>
+          <div class="side-card-sub">Most common frustrations across all users</div>
+        </div>
+        <button class="copy-btn-small" onclick="copyTileContent('pain-bars')" title="Copy data">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        </button>
+      </div>
       <div id="pain-bars"></div>
     </div>
 
@@ -924,6 +966,55 @@
 
   function escHtml(t) {
     return t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+
+  // ── Copy tile content ─────────────────────────────
+  function copyTileContent(tileId) {
+    const el = document.getElementById(tileId);
+    if (!el) return;
+
+    let text = "";
+
+    if (tileId === "segments") {
+      // User Segments - extract from pie chart legend
+      const legend = document.getElementById("seg-legend");
+      if (legend) {
+        const items = legend.querySelectorAll("div:nth-child(1)");
+        items.forEach(item => {
+          const name = item.querySelector("div:first-child")?.textContent || "";
+          const pct = item.querySelector("div:last-child")?.textContent || "";
+          if (name) text += `${name.trim()}: ${pct.trim()}\n`;
+        });
+      }
+    } else if (tileId === "pain-bars") {
+      // Top Pain Points - extract bar data
+      const bars = el.querySelectorAll(".bar-row");
+      bars.forEach(bar => {
+        const name = bar.querySelector(".bar-name")?.textContent || "";
+        const pct = bar.querySelector(".bar-pct")?.textContent || "";
+        if (name) text += `${name.trim()}: ${pct.trim()}\n`;
+      });
+    } else if (tileId === "pain-by-segment" || tileId === "discovery-failure") {
+      // Extract all text content from the tile
+      const items = el.querySelectorAll("[style*='margin-bottom']");
+      items.forEach(item => {
+        const content = item.textContent?.trim();
+        if (content) text += content + "\n\n";
+      });
+      if (!text) text = el.textContent?.trim() || "";
+    }
+
+    if (text) {
+      navigator.clipboard.writeText(text).then(() => {
+        // Show feedback
+        const btn = event.target.closest("button");
+        if (btn) {
+          const orig = btn.innerHTML;
+          btn.innerHTML = "✓ Copied";
+          setTimeout(() => { btn.innerHTML = orig; }, 2000);
+        }
+      });
+    }
   }
 
   // ── Tab switching ─────────────────────────────────
