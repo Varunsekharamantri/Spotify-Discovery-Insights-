@@ -621,71 +621,49 @@ class ReviewAnalyzer:
                 "frustrations": frustrations_list if frustrations_list else [{"name": "Diverse Issues", "count": 0, "percentage": 0}]
             }
 
-        # Discovery failure root causes by segment
+        # Discovery failure root causes by segment (data-driven from reviews)
         discovery_failure: dict[str, list] = {}
         for segment in ["passive_seeker", "active_curator", "routine_listener", "ad_supported_listener", "trend_follower"]:
             reasons = []
 
-            # Get theme distribution for this segment
+            # Get segment size
+            cursor.execute(
+                f"SELECT COUNT(*) FROM staged_documents {where_clause} AND segment = ?",
+                params + [segment]
+            )
+            seg_size = cursor.fetchone()[0] or 1
+
+            # Get top 4 themes with percentages (discovery barriers are theme-based)
             cursor.execute(
                 f"SELECT theme, COUNT(*) as cnt FROM staged_documents {where_clause} "
-                f"AND segment = ? GROUP BY theme ORDER BY cnt DESC LIMIT 3",
+                f"AND segment = ? AND theme NOT IN ('other', 'none') GROUP BY theme ORDER BY cnt DESC LIMIT 4",
                 params + [segment]
             )
             theme_rows = cursor.fetchall()
-            theme_summary = ", ".join([r["theme"].title() for r in theme_rows if r["theme"] not in ["other", "pricing"]])
+            for r in theme_rows:
+                if r["theme"]:
+                    theme_name = r["theme"].replace("_", " ").title()
+                    cnt = r["cnt"]
+                    pct = round((cnt / seg_size) * 100, 1)
+                    reasons.append(f"{theme_name} issues ({pct}%)")
 
-            # Get top frustration
+            # Add top frustrations if available
             cursor.execute(
                 f"SELECT frustration, COUNT(*) as cnt FROM staged_documents {where_clause} "
-                f"AND segment = ? AND frustration NOT IN ('none', 'other') GROUP BY frustration ORDER BY cnt DESC LIMIT 1",
+                f"AND segment = ? AND frustration NOT IN ('none', 'other') GROUP BY frustration ORDER BY cnt DESC LIMIT 3",
                 params + [segment]
             )
-            top_frust = cursor.fetchone()
-            top_frust_name = top_frust["frustration"].replace("_", " ").title() if top_frust and top_frust["frustration"] else ""
+            frust_rows = cursor.fetchall()
+            for r in frust_rows:
+                if r["frustration"]:
+                    frust_name = r["frustration"].replace("_", " ").title()
+                    cnt = r["cnt"]
+                    pct = round((cnt / seg_size) * 100, 1)
+                    # Only add if not already in reasons
+                    if not any(frust_name.lower() in reason.lower() for reason in reasons):
+                        reasons.append(f"{frust_name} ({pct}%)")
 
-            # Get JTBD summary
-            cursor.execute(
-                f"SELECT jtbd, COUNT(*) as cnt FROM staged_documents {where_clause} "
-                f"AND segment = ? AND jtbd != 'none' GROUP BY jtbd ORDER BY cnt DESC LIMIT 1",
-                params + [segment]
-            )
-            top_jtbd = cursor.fetchone()
-            top_jtbd_name = top_jtbd["jtbd"].replace("_", " ").title() if top_jtbd and top_jtbd["jtbd"] else ""
-
-            # Build narrative reasons
-            if segment == "passive_seeker":
-                reasons = [
-                    "Algorithm fails to diversify recommendations (stuck in comfort loop)",
-                    f"Top barrier: {top_frust_name or 'Repeating content'}",
-                    "Needs: Smarter discovery algorithms + playlist variety"
-                ]
-            elif segment == "active_curator":
-                reasons = [
-                    "Search/browse experience is limited or unclear",
-                    f"Top barrier: {top_frust_name or 'Irrelevant recommendations'}",
-                    "Needs: Better search filters + advanced discovery tools"
-                ]
-            elif segment == "routine_listener":
-                reasons = [
-                    "Prefers familiar content (deliberate choice, not failure)",
-                    f"But when exploring: {top_frust_name or 'Interface issues'} block attempts",
-                    "Needs: Low-friction way to expand + stable, reliable UX"
-                ]
-            elif segment == "ad_supported_listener":
-                reasons = [
-                    "Ad-heavy experience creates friction and fatigue",
-                    "Repeating songs requires less engagement (avoids ads)",
-                    "Needs: Ad-lite exploration experience + discovery incentives"
-                ]
-            elif segment == "trend_follower":
-                reasons = [
-                    "Limited access to trending/popular content discovery",
-                    f"Top barrier: {top_frust_name or 'Algorithm not showing trends'}",
-                    "Needs: Better trending feeds + chart-based recommendations"
-                ]
-
-            discovery_failure[segment] = reasons
+            discovery_failure[segment] = reasons if reasons else ["No specific barriers identified"]
 
         conn.close()
         return {
