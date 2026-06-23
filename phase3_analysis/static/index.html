@@ -808,15 +808,37 @@
       return;
     }
 
-    const segmentOrder = ["passive_seeker", "active_curator", "routine_listener", "trend_follower", "ad_supported_listener"];
+    const segmentOrder = ["passive_seeker", "active_curator", "routine_listener", "ad_supported_listener", "trend_follower"];
     const filteredSegs = segmentOrder.filter(s => painBySegment[s]);
 
-    el.innerHTML = filteredSegs.map(seg => `
-      <div style="margin-bottom:14px;padding:10px;background:rgba(255,255,255,0.04);border-radius:8px">
-        <div style="font-weight:600;font-size:12px;color:#E2E8F0;margin-bottom:6px">${labelMap[seg] || seg.replace(/_/g," ")}</div>
-        <div style="font-size:11px;color:var(--muted)">${painBySegment[seg] || "—"}</div>
-      </div>
-    `).join("");
+    el.innerHTML = filteredSegs.map(seg => {
+      const data = painBySegment[seg];
+      if (!data || typeof data !== 'object' || !data.frustrations) return '';
+
+      const segName = labelMap[seg] || seg.replace(/_/g, " ");
+      const segSize = data.segment_size || 0;
+      const frustrations = data.frustrations || [];
+
+      return `
+        <div style="margin-bottom:16px;padding:12px;background:rgba(255,255,255,0.05);border-radius:8px;border-left:3px solid rgba(29,185,84,0.6)">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px">
+            <div style="font-weight:700;font-size:13px;color:#E2E8F0">${segName}</div>
+            <div style="font-size:11px;color:var(--muted)">${segSize} reviews</div>
+          </div>
+          ${frustrations.map((f, i) => `
+            <div style="margin-bottom:6px;font-size:11px">
+              <div style="display:flex;justify-content:space-between;margin-bottom:2px">
+                <span style="color:#D1D5DB">${i+1}. ${f.name}</span>
+                <span style="color:var(--accent);font-weight:600">${f.count} (${f.percentage}%)</span>
+              </div>
+              <div style="height:4px;background:rgba(255,255,255,0.1);border-radius:2px;overflow:hidden">
+                <div style="height:100%;background:rgba(29,185,84,0.7);width:${f.percentage * 2}%;border-radius:2px"></div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }).join("");
   }
 
   function renderVerbatims(quotes) {

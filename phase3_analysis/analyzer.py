@@ -587,8 +587,8 @@ class ReviewAnalyzer:
         frustrated_passive = cursor.fetchone()[0]
         passive_seeker_barrier_pct = round((frustrated_passive / total_passive) * 100, 1)
 
-        # Segment-specific frustration breakdown (detailed)
-        segment_frustration: dict[str, str] = {}
+        # Segment-specific frustration breakdown (detailed with counts and percentages)
+        segment_frustration: dict[str, dict] = {}
         for segment in ["passive_seeker", "active_curator", "routine_listener", "trend_follower", "ad_supported_listener"]:
             # Get segment size
             cursor.execute(
@@ -597,23 +597,29 @@ class ReviewAnalyzer:
             )
             seg_total = cursor.fetchone()[0] or 1
 
-            # Get top 3 frustrations with percentages
+            # Get top 5 frustrations with counts and percentages
             cursor.execute(
                 f"SELECT frustration, COUNT(*) as cnt FROM staged_documents {where_clause} "
-                f"AND segment = ? AND frustration != 'none' GROUP BY frustration ORDER BY cnt DESC LIMIT 3",
+                f"AND segment = ? AND frustration != 'none' AND frustration != 'other' GROUP BY frustration ORDER BY cnt DESC LIMIT 5",
                 params + [segment]
             )
             rows = cursor.fetchall()
+            frustrations_list = []
             if rows:
-                details = []
                 for r in rows:
                     frust_name = r["frustration"].replace("_", " ").title()
                     cnt = r["cnt"]
                     pct = round((cnt / seg_total) * 100, 1)
-                    details.append(f"{frust_name} ({pct}%)")
-                segment_frustration[segment] = " • ".join(details)
-            else:
-                segment_frustration[segment] = "No major frustrations reported"
+                    frustrations_list.append({
+                        "name": frust_name,
+                        "count": cnt,
+                        "percentage": pct
+                    })
+
+            segment_frustration[segment] = {
+                "segment_size": seg_total,
+                "frustrations": frustrations_list if frustrations_list else [{"name": "Diverse Issues", "count": 0, "percentage": 0}]
+            }
 
         conn.close()
         return {
