@@ -587,20 +587,33 @@ class ReviewAnalyzer:
         frustrated_passive = cursor.fetchone()[0]
         passive_seeker_barrier_pct = round((frustrated_passive / total_passive) * 100, 1)
 
-        # Segment-specific frustration breakdown
+        # Segment-specific frustration breakdown (detailed)
         segment_frustration: dict[str, str] = {}
         for segment in ["passive_seeker", "active_curator", "routine_listener", "trend_follower", "ad_supported_listener"]:
+            # Get segment size
+            cursor.execute(
+                f"SELECT COUNT(*) FROM staged_documents {where_clause} AND segment = ?",
+                params + [segment]
+            )
+            seg_total = cursor.fetchone()[0] or 1
+
+            # Get top 3 frustrations with percentages
             cursor.execute(
                 f"SELECT frustration, COUNT(*) as cnt FROM staged_documents {where_clause} "
-                f"AND segment = ? GROUP BY frustration ORDER BY cnt DESC LIMIT 2",
+                f"AND segment = ? AND frustration != 'none' GROUP BY frustration ORDER BY cnt DESC LIMIT 3",
                 params + [segment]
             )
             rows = cursor.fetchall()
             if rows:
-                top_frustrations = ", ".join([r["frustration"].replace("_", " ").title() for r in rows if r["frustration"]])
-                segment_frustration[segment] = top_frustrations if top_frustrations else "Varied"
+                details = []
+                for r in rows:
+                    frust_name = r["frustration"].replace("_", " ").title()
+                    cnt = r["cnt"]
+                    pct = round((cnt / seg_total) * 100, 1)
+                    details.append(f"{frust_name} ({pct}%)")
+                segment_frustration[segment] = " • ".join(details)
             else:
-                segment_frustration[segment] = "Diverse frustrations"
+                segment_frustration[segment] = "No major frustrations reported"
 
         conn.close()
         return {

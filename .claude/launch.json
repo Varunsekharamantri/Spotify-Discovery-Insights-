@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "analysis-api",
+      "runtimeExecutable": "/bin/bash",
+      "runtimeArgs": ["/Users/naveenpiridi/Downloads/NL Spotify/start_server.sh"],
+      "port": 8080
+    }
+  ]
+}
