@@ -1117,7 +1117,9 @@ class ReviewAnalyzer:
             "response_format": {"type": "json_object"},
         }
 
-        logger.info(f"🔄 GROQ CALL: {spec.query_type} | Evidence: {len(evidence)} chars | Temperature: 0.9")
+        # Log which reviews are being sent (for proof of randomization)
+        evidence_sources = [line.split("source=")[1].split(" ")[0] for line in evidence.split("[") if "source=" in line]
+        logger.info(f"🔄 GROQ CALL: {spec.query_type} | Evidence: {len(evidence)} chars | Sources: {evidence_sources[:5]} | Temperature: 0.9")
         response = requests.post(url, headers=headers, json=payload, timeout=60)
         response.raise_for_status()
         result = json.loads(response.json()["choices"][0]["message"]["content"])

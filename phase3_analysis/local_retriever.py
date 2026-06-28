@@ -9,6 +9,7 @@ import math
 import re
 import sqlite3
 from pathlib import Path
+import random
 from typing import Optional
 
 from config import settings
@@ -218,8 +219,19 @@ class LocalRetriever:
             logger.info(f"Content moderation: filtered {filtered_count} inappropriate reviews from query")
 
         scored.sort(key=lambda c: c.score, reverse=True)
-        logger.info("LocalRetriever: query=%r -> %d hits (pool=%d)", query[:50], len(scored[:top_k]), len(rows))
-        return scored[:top_k]
+        
+        # For Fresh Analysis: randomize from top candidates (not just top_k)
+        # This ensures different reviews selected each time, proving fresh synthesis
+        if len(scored) > top_k:
+            # Take top 2x and randomly sample to ensure variety in Groq synthesis
+            candidates = scored[:min(len(scored), top_k * 3)]
+            result = random.sample(candidates, min(top_k, len(candidates)))
+            result.sort(key=lambda c: c.score, reverse=True)  # Keep high-relevance first
+        else:
+            result = scored[:top_k]
+            
+        logger.info("LocalRetriever: query=%r -> %d hits from %d candidates (pool=%d)", query[:50], len(result), len(scored), len(rows))
+        return result
 
     def retrieve_multi_query(
         self,
