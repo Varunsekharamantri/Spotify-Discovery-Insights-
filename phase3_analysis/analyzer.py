@@ -15,7 +15,7 @@ from typing import Any, Protocol
 import requests
 
 from config import settings
-from local_retriever import LocalChunk, get_local_retriever
+from local_retriever import LocalChunk, _is_inappropriate, get_local_retriever
 from queries import ANALYSIS_SPECS, FULL_REPORT_ORDER, AnalysisSpec
 
 logger = logging.getLogger(__name__)
@@ -1013,6 +1013,32 @@ class ReviewAnalyzer:
         used_ids: set[int] = set()
         results: list[dict] = []
 
+        import re as _re
+
+        def _theme_keywords(where_cond: str) -> list[str]:
+            """Pull the literal keywords a theme searches for, so we can rank
+            candidates by how many they actually contain (central vs incidental)."""
+            kws = []
+            for frag in _re.findall(r"LIKE '%([^%']+)", where_cond):
+                kw = frag.replace("%27", "'").strip().lower()
+                if len(kw) >= 3 and kw not in ("song", "music", "play", "spotify"):
+                    kws.append(kw)
+            return kws
+
+        def _relevance(text: str, keywords: list[str]) -> int:
+            """Score = distinct theme keywords present (WHOLE-WORD, so 'friend' does
+            not match 'friendly'), +bonus if one appears early (central, not buried)."""
+            low = text.lower()
+            head = low[:90]
+            score = 0
+            for kw in keywords:
+                pat = r"\b" + _re.escape(kw) + r"\b"
+                if _re.search(pat, low):
+                    score += 1
+                    if _re.search(pat, head):
+                        score += 1
+            return score
+
         competitor_block = (
             " AND text NOT LIKE '%apple music%' AND text NOT LIKE '%Apple Music%'"
             " AND text NOT LIKE '%youtube%' AND text NOT LIKE '%YouTube%'"
@@ -1021,8 +1047,10 @@ class ReviewAnalyzer:
             " AND text NOT LIKE '%pandora%' AND text NOT LIKE '%Pandora%'"
             " AND text NOT LIKE '%soundcloud%' AND text NOT LIKE '%SoundCloud%'"
         )
-        # Source priority: app store reviews are reliably about Spotify
-        source_priority = "CASE WHEN source='playstore' THEN 1 WHEN source='appstore' THEN 2 WHEN source='forum' THEN 3 ELSE 4 END, RANDOM()"
+        # Source priority: app store reviews are reliably about Spotify. Deterministic
+        # tiebreak (id) keeps the baseline stable across regenerations; final pick is
+        # re-ranked by topical relevance in Python below.
+        source_priority = "CASE WHEN source='playstore' THEN 1 WHEN source='appstore' THEN 2 WHEN source='forum' THEN 3 ELSE 4 END, length(text) ASC, id ASC"
 
         for theme_label, where_cond, extra_excl in searches:
             if len(results) >= n:
@@ -1033,35 +1061,47 @@ class ReviewAnalyzer:
             )
             extra = (f" AND {extra_excl}" if extra_excl else "")
 
-            # listening_behaviors shows intent/context, not just complaints
+            # listening_behaviors shows intent/context, so positive/neutral quotes are
+            # fine. Complaint categories require NEGATIVE sentiment — never show a
+            # positive quote under a complaint theme (better to drop the theme).
             sentiment_passes = (
                 [("BETWEEN 100 AND 320", ""), ("BETWEEN 80 AND 380", "")]
                 if query_type == "listening_behaviors"
                 else [
                     ("BETWEEN 100 AND 320", "AND sentiment = 'negative'"),
                     ("BETWEEN 80 AND 380", "AND sentiment = 'negative'"),
-                    ("BETWEEN 80 AND 380", ""),
                 ]
             )
+            theme_kws = _theme_keywords(where_cond)
+            # Require a real topical match: at least one theme keyword in the opening
+            # (score>=2) so the quote is ABOUT the theme, not an incidental mention.
+            MIN_RELEVANCE = 2
+            chosen = None
             for length_range, sentiment_filter in sentiment_passes:
                 sql = (
                     f"SELECT id, source, text FROM staged_documents "
                     f"WHERE ({where_cond}) "
                     f"AND length(text) {length_range} "
                     f"{sentiment_filter}{competitor_block}{extra}{id_block} "
-                    f"ORDER BY {source_priority} LIMIT 5"
+                    f"ORDER BY {source_priority} LIMIT 25"
                 )
                 cursor.execute(sql)
-                rows = cursor.fetchall()
-                if rows:
-                    row = rows[0]
-                    used_ids.add(row["id"])
-                    results.append({
-                        "quote": row["text"].strip(),
-                        "source": row["source"],
-                        "theme": theme_label,
-                    })
+                # Drop adult/inappropriate reviews before ranking (jury-safe).
+                rows = [r for r in cursor.fetchall() if not _is_inappropriate(r["text"])]
+                if not rows:
+                    continue
+                # Pick the most topically-relevant candidate, not just the first match.
+                best = max(rows, key=lambda r: (_relevance(r["text"], theme_kws), -len(r["text"])))
+                if _relevance(best["text"], theme_kws) >= MIN_RELEVANCE:
+                    chosen = best
                     break
+            if chosen:
+                used_ids.add(chosen["id"])
+                results.append({
+                    "quote": chosen["text"].strip(),
+                    "source": chosen["source"],
+                    "theme": theme_label,
+                })
 
         conn.close()
         return results

@@ -44,11 +44,13 @@ _DOMAIN_BOOST_TERMS = {
     "genre", "genres", "artist", "artists", "mood", "vibe",
 }
 
-# Content moderation: filter out adult/explicit/inappropriate reviews
+# Content moderation: filter out adult/explicit/hateful/inappropriate reviews
 _ADULT_KEYWORDS = {
     "porn", "xxx", "sex", "nude", "naked", "explicit", "adult content",
     "nsfw", "18+", "sexual", "penetration", "masturbat", "orgas", "cum",
     "slut", "whore", "prostitut", "escort", "stripper",
+    # Hate / extremist content — not appropriate for a jury demo
+    "nazi", "racist", "racism", "genocide", "supremac", "terrorist",
 }
 
 
