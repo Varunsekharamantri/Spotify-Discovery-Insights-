@@ -555,15 +555,26 @@ class ReviewAnalyzer:
                 if r[field]:
                     cohort_pct[field][r[field]] = round((r["cnt"] / base_count) * 100, 1)
 
+        # For full percentages: frustrations are calculated from frustrated reviews only
+        cursor.execute(
+            f"SELECT COUNT(*) FROM staged_documents {where_clause} AND frustration NOT IN ('none', 'other')",
+            params
+        )
+        total_with_frustration = cursor.fetchone()[0] or 1
         denom_tagged = max(total_tagged, 1)
+
         for field in ("frustration", "segment", "theme", "jtbd", "source"):
+            # For frustration, exclude 'none' and 'other' entries
+            extra_clause = "" if field != "frustration" else " AND frustration NOT IN ('none', 'other')"
             cursor.execute(
-                f"SELECT {field}, COUNT(*) as cnt FROM staged_documents {where_clause} GROUP BY {field}",
+                f"SELECT {field}, COUNT(*) as cnt FROM staged_documents {where_clause}{extra_clause} GROUP BY {field}",
                 params
             )
             for r in cursor.fetchall():
                 if r[field]:
-                    full_pct[field][r[field]] = round((r["cnt"] / denom_tagged) * 100, 1)
+                    # For frustration field, use only reviews with frustrations; others use all tagged
+                    denom = total_with_frustration if field == "frustration" else denom_tagged
+                    full_pct[field][r[field]] = round((r["cnt"] / denom) * 100, 1)
 
         cursor.execute(f"SELECT COUNT(*) FROM staged_documents {where_clause} AND theme = 'algorithm'", params)
         total_algo = cursor.fetchone()[0] or 1
@@ -597,40 +608,38 @@ class ReviewAnalyzer:
             )
             seg_total = cursor.fetchone()[0] or 1
 
-            # Get top 5 frustrations with counts and percentages
+            # Count total reviews WITH explicit frustrations (exclude 'none' and 'other')
+            cursor.execute(
+                f"SELECT COUNT(*) as cnt FROM staged_documents {where_clause} "
+                f"AND segment = ? AND frustration NOT IN ('none', 'other')",
+                params + [segment]
+            )
+            frust_total = cursor.fetchone()[0] or 1
+
+            # Get top 5 frustrations with counts and percentages (based on frustrated reviews only)
             cursor.execute(
                 f"SELECT frustration, COUNT(*) as cnt FROM staged_documents {where_clause} "
-                f"AND segment = ? AND frustration != 'none' AND frustration != 'other' GROUP BY frustration ORDER BY cnt DESC LIMIT 5",
+                f"AND segment = ? AND frustration NOT IN ('none', 'other') GROUP BY frustration ORDER BY cnt DESC LIMIT 5",
                 params + [segment]
             )
             rows = cursor.fetchall()
             frustrations_list = []
-            total_accounted = 0
             if rows:
                 for r in rows:
                     frust_name = r["frustration"].replace("_", " ").title()
                     cnt = r["cnt"]
-                    pct = round((cnt / seg_total) * 100, 1)
+                    # Calculate percentage based on frustrated reviews only
+                    pct = round((cnt / frust_total) * 100, 1)
                     frustrations_list.append({
                         "name": frust_name,
                         "count": cnt,
                         "percentage": pct
                     })
-                    total_accounted += pct
-
-            # Add "No Explicit Frustration" for unaccounted percentage
-            # (These reviews mention other themes: positive feedback, feature requests, etc.)
-            other_pct = round(100 - total_accounted, 1)
-            if other_pct > 0:
-                frustrations_list.append({
-                    "name": "No Explicit Frustration",
-                    "count": seg_total - sum(f["count"] for f in frustrations_list),
-                    "percentage": other_pct
-                })
 
             segment_frustration[segment] = {
                 "segment_size": seg_total,
-                "frustrations": frustrations_list if frustrations_list else [{"name": "No specific frustrations", "count": 0, "percentage": 0}]
+                "frustrated_count": frust_total,
+                "frustrations": frustrations_list if frustrations_list else [{"name": "No explicit frustrations", "count": 0, "percentage": 0}]
             }
 
         # Barrier descriptions for context
@@ -712,6 +721,7 @@ class ReviewAnalyzer:
             "total_reviews_analyzed": total_rows,
             "fully_categorized_reviews": total_tagged,
             "repetitive_listening_cohort_size": total_frustrated,
+            "total_frustrated_count": total_with_frustration,
             "cohort_percentages": cohort_pct,
             "full_percentages": {**full_pct, "segment_frustration": segment_frustration, "discovery_failure_by_segment": discovery_failure},
             "algo_percentages": algo_pct,
