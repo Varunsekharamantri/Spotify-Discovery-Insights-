@@ -525,23 +525,6 @@
           <button class="tab" data-type="user_segments">User Segments</button>
           <button class="tab" data-type="unmet_needs">Unmet Needs</button>
         </div>
-        <button id="fresh-scrape-btn" style="
-          flex-shrink:0;
-          padding:8px 14px;
-          background:rgba(29,185,84,0.15);
-          border:1px solid rgba(29,185,84,0.4);
-          border-radius:8px;
-          color:var(--accent);
-          font-size:11px;
-          font-weight:700;
-          letter-spacing:.5px;
-          cursor:pointer;
-          white-space:nowrap;
-          transition:all .2s;
-        " onmouseover="this.style.background='rgba(29,185,84,0.25)'"
-           onmouseout="this.style.background='rgba(29,185,84,0.15)'">
-          🔄 FRESH SCRAPE
-        </button>
       </div>
       <div class="tab-bar" style="border-top:1px solid var(--border)"></div>
 
@@ -1089,20 +1072,6 @@
       `;
     }
   }
-
-  document.getElementById("fresh-scrape-btn").addEventListener("click", () => {
-    const modal = document.getElementById("freshScrapeModal");
-    const prompt = document.getElementById("scrapePrompt");
-    const progress = document.getElementById("scrapeProgress");
-    const status = document.getElementById("scrapeStatus");
-
-    // Show initial prompt
-    modal.style.display = "flex";
-    prompt.style.display = "block";
-    progress.style.display = "none";
-    status.style.display = "none";
-    document.getElementById("scrapeModalClose").style.display = "flex";
-  });
 
   // ── Copy button ───────────────────────────────────
   document.getElementById("copy-btn").addEventListener("click", () => {
