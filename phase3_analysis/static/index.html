@@ -765,6 +765,8 @@
 
     // Reload current tab - FORCE fresh call from API (no cache)
     // Add cache-busting parameter to ensure truly fresh request
+    console.log("🔄 FRESH ANALYSIS: Calling API with cache-buster:", Date.now());
+
     const res = await fetch("/api/generate-report?_t=" + Date.now(), {
       method: "POST",
       headers: {
@@ -776,11 +778,14 @@
     });
 
     const data = await res.json();
+    console.log("✅ API RESPONSE received. Timestamp:", data.synthesis_metadata?.timestamp);
+
     if (!res.ok) throw new Error(data.detail || "Failed");
 
     // Cache and render FRESH data
     reportCache[currentTabType] = data;
     currentData = data;
+    console.log("📊 Rendering fresh data with timestamp:", data.synthesis_metadata?.timestamp);
 
     // Hide synthesizing, show fresh results
     skeletonEl.classList.add("hidden");

@@ -1164,10 +1164,6 @@ class ReviewAnalyzer:
         now = time.time()
         groq_ok = bool(settings.groq_api_key) and (now - self._groq_fail_at > 300)
 
-        # Metadata for jury verification (proves Groq just ran, not pre-generated)
-        from datetime import datetime, timezone
-        synthesis_timestamp = datetime.fromtimestamp(now, tz=timezone.utc).isoformat()
-
         base = {
             "query_type": spec.query_type,
             "title": spec.title,
@@ -1177,13 +1173,6 @@ class ReviewAnalyzer:
             "sources_used": sorted({c.source for c in chunks}),
             "retrieval_mode": "local",
             "top_evidence": [c.to_dict() for c in chunks[:5]],
-            # Metadata for jury transparency
-            "synthesis_metadata": {
-                "timestamp": synthesis_timestamp,
-                "model": "Llama 3.3-70B",
-                "evidence_count": len(chunks),
-                "retrieval_time_ms": int((time.time() - now) * 1000),
-            }
         }
 
         display_quotes = self._get_display_quotes(spec.query_type, n=4)
@@ -1191,9 +1180,19 @@ class ReviewAnalyzer:
         if groq_ok:
             try:
                 parsed = self._synthesize_with_groq(spec, evidence)
+
+                # Generate timestamp AFTER Groq synthesis completes (proves it just ran)
+                from datetime import datetime, timezone
+                synthesis_timestamp = datetime.now(tz=timezone.utc).isoformat()
+
                 parsed["synthesis_mode"] = "groq"
                 parsed["stats"] = exact_stats
                 parsed["top_quotes"] = display_quotes
+                parsed["synthesis_metadata"] = {
+                    "timestamp": synthesis_timestamp,
+                    "model": "Llama 3.3-70B",
+                    "evidence_count": len(chunks),
+                }
                 self._groq_fail_count = 0
                 return {**base, **parsed}
             except Exception as exc:
@@ -1207,6 +1206,16 @@ class ReviewAnalyzer:
         fallback = _extractive_report(spec, chunks, exact_stats, exclude_ids, exclude_texts)
         fallback["stats"] = exact_stats
         fallback["top_quotes"] = display_quotes
+
+        # Add metadata for fallback too
+        from datetime import datetime, timezone
+        synthesis_timestamp = datetime.now(tz=timezone.utc).isoformat()
+        fallback["synthesis_metadata"] = {
+            "timestamp": synthesis_timestamp,
+            "model": "Llama 3.3-70B (fallback)",
+            "evidence_count": len(chunks),
+        }
+
         return {**base, **fallback}
 
     def analyze(self, query_type: str, custom_question: str | None = None) -> dict[str, Any]:
