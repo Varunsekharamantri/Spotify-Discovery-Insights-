@@ -764,9 +764,14 @@
     const currentTabType = activeTab ? activeTab.dataset.type : "discovery_barriers";
 
     // Reload current tab - FORCE fresh call from API (no cache)
-    const res = await fetch("/api/generate-report", {
+    // Add cache-busting parameter to ensure truly fresh request
+    const res = await fetch("/api/generate-report?_t=" + Date.now(), {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "Cache-Control": "no-cache, no-store, must-revalidate",
+        "Pragma": "no-cache"
+      },
       body: JSON.stringify({ query_type: currentTabType })
     });
 
