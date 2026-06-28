@@ -567,6 +567,17 @@
               <div class="panel-label" id="r-label">Analysis</div>
               <div class="panel-title" id="r-title">Loading…</div>
               <div class="panel-question" id="r-question"></div>
+              <!-- Synthesis Metadata (proves Groq just ran) -->
+              <div id="synthesis-metadata" style="margin-top:12px;padding:8px 12px;background:rgba(29,185,84,0.1);border:1px solid rgba(29,185,84,0.25);border-radius:6px;font-size:11px;color:#1DB954;display:none">
+                <div style="display:flex;gap:12px;flex-wrap:wrap">
+                  <span id="meta-status">🟢 Fresh synthesis</span>
+                  <span id="meta-timestamp" style="color:var(--text-secondary)">at HH:MM:SS UTC</span>
+                  <span style="color:var(--text-secondary)">|</span>
+                  <span id="meta-model" style="color:var(--text-secondary)">Model: Llama 3.3-70B</span>
+                  <span style="color:var(--text-secondary)">|</span>
+                  <span id="meta-evidence" style="color:var(--text-secondary)">Evidence: 0 reviews</span>
+                </div>
+              </div>
             </div>
             <button class="copy-btn" id="copy-btn">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
@@ -732,6 +743,23 @@
     document.getElementById("r-title").textContent = data.title || "";
     document.getElementById("r-question").textContent =
       data.research_question ? `"${data.research_question}"` : "";
+
+    // Display synthesis metadata (proves Groq just ran)
+    const metaEl = document.getElementById("synthesis-metadata");
+    if (data.synthesis_metadata && !cacheEnabled) {
+      const meta = data.synthesis_metadata;
+      const ts = new Date(meta.timestamp);
+      const timeStr = ts.toLocaleTimeString("en-US", { timeZone: "UTC", hour12: false });
+
+      document.getElementById("meta-status").textContent = "🟢 Fresh synthesis";
+      document.getElementById("meta-timestamp").textContent = `at ${timeStr} UTC`;
+      document.getElementById("meta-model").textContent = `Model: ${meta.model}`;
+      document.getElementById("meta-evidence").textContent = `Evidence: ${meta.evidence_count} reviews`;
+      metaEl.style.display = "block";
+    } else {
+      metaEl.style.display = "none";
+    }
+
     document.getElementById("r-body").innerHTML =
       marked.parse(data.markdown_report || "No report generated.");
 

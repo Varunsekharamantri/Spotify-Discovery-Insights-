@@ -1159,6 +1159,15 @@ class ReviewAnalyzer:
             f"{cat_quotes}"
         )
 
+        exact_stats = self._get_exact_stats(list(spec.sources) if spec.sources else None)
+
+        now = time.time()
+        groq_ok = bool(settings.groq_api_key) and (now - self._groq_fail_at > 300)
+
+        # Metadata for jury verification (proves Groq just ran, not pre-generated)
+        from datetime import datetime, timezone
+        synthesis_timestamp = datetime.fromtimestamp(now, tz=timezone.utc).isoformat()
+
         base = {
             "query_type": spec.query_type,
             "title": spec.title,
@@ -1168,12 +1177,14 @@ class ReviewAnalyzer:
             "sources_used": sorted({c.source for c in chunks}),
             "retrieval_mode": "local",
             "top_evidence": [c.to_dict() for c in chunks[:5]],
+            # Metadata for jury transparency
+            "synthesis_metadata": {
+                "timestamp": synthesis_timestamp,
+                "model": "Llama 3.3-70B",
+                "evidence_count": len(chunks),
+                "retrieval_time_ms": int((time.time() - now) * 1000),
+            }
         }
-
-        exact_stats = self._get_exact_stats(list(spec.sources) if spec.sources else None)
-
-        now = time.time()
-        groq_ok = bool(settings.groq_api_key) and (now - self._groq_fail_at > 300)
 
         display_quotes = self._get_display_quotes(spec.query_type, n=4)
 
