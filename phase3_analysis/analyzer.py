@@ -605,6 +605,7 @@ class ReviewAnalyzer:
             )
             rows = cursor.fetchall()
             frustrations_list = []
+            total_accounted = 0
             if rows:
                 for r in rows:
                     frust_name = r["frustration"].replace("_", " ").title()
@@ -615,10 +616,20 @@ class ReviewAnalyzer:
                         "count": cnt,
                         "percentage": pct
                     })
+                    total_accounted += pct
+
+            # Add "Other" for unaccounted percentage
+            other_pct = round(100 - total_accounted, 1)
+            if other_pct > 0:
+                frustrations_list.append({
+                    "name": "Other Issues",
+                    "count": seg_total - sum(f["count"] for f in frustrations_list),
+                    "percentage": other_pct
+                })
 
             segment_frustration[segment] = {
                 "segment_size": seg_total,
-                "frustrations": frustrations_list if frustrations_list else [{"name": "Diverse Issues", "count": 0, "percentage": 0}]
+                "frustrations": frustrations_list if frustrations_list else [{"name": "No specific frustrations", "count": 0, "percentage": 0}]
             }
 
         # Barrier descriptions for context
