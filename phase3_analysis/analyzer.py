@@ -20,6 +20,13 @@ from queries import ANALYSIS_SPECS, FULL_REPORT_ORDER, AnalysisSpec
 
 logger = logging.getLogger(__name__)
 
+# Synthesis model fallback chain (tried in order). 70B = best quality but small
+# daily free-tier budget; 8B = separate, larger daily budget and reliably available.
+GROQ_MODEL_CHAIN = [
+    {"id": "llama-3.3-70b-versatile", "label": "Llama 3.3-70B"},
+    {"id": "llama-3.1-8b-instant", "label": "Llama 3.1-8B"},
+]
+
 
 class ChunkLike(Protocol):
     chunk_id: str
@@ -35,13 +42,102 @@ class ChunkLike(Protocol):
     def to_dict(self) -> dict: ...
 
 
+def _markdown_from_parsed(spec: AnalysisSpec, parsed: dict[str, Any]) -> str:
+    """Build a markdown report from structured fields.
+
+    Smaller models (e.g. 8B) sometimes return valid JSON but omit/null the
+    markdown_report key. Reconstruct it from executive_summary + key_findings so
+    the dashboard always renders a real, model-generated narrative.
+    """
+    lines = [f"# {spec.title}", "", f"**Research question:** {spec.research_question}", ""]
+
+    exec_summary = parsed.get("executive_summary") or []
+    if exec_summary:
+        lines.append("## Executive Summary")
+        lines.append("")
+        for bullet in exec_summary:
+            lines.append(f"- {bullet}")
+        lines.append("")
+
+    findings = parsed.get("key_findings") or []
+    if findings:
+        lines.append("## Key Findings")
+        lines.append("")
+        for f in findings:
+            if isinstance(f, dict):
+                title = f.get("title", "")
+                detail = f.get("detail", "")
+                lines.append(f"### {title}")
+                lines.append("")
+                lines.append(detail)
+                lines.append("")
+            else:
+                lines.append(f"- {f}")
+        lines.append("")
+
+    quotes = parsed.get("top_quotes") or []
+    if quotes:
+        lines.append("## What Users Say")
+        lines.append("")
+        for q in quotes[:4]:
+            if isinstance(q, dict) and q.get("quote"):
+                src = q.get("source", "")
+                lines.append(f"> \"{q['quote']}\" — *{src}*")
+                lines.append("")
+
+    seg = parsed.get("recommended_segment")
+    if seg:
+        lines.append(f"**Most affected segment:** {seg}")
+        lines.append("")
+
+    return "\n".join(lines)
+
+
+def _groq_retry_after(response, attempt: int) -> float:
+    """How long to wait before retrying a 429, read from Groq's headers."""
+    def _parse_duration(val: str) -> float | None:
+        # Groq returns values like "8.5s", "1m26.4s", "229ms"
+        if not val:
+            return None
+        try:
+            total = 0.0
+            num = ""
+            i = 0
+            s = val.strip()
+            while i < len(s):
+                c = s[i]
+                if c.isdigit() or c == ".":
+                    num += c
+                    i += 1
+                elif c == "m" and i + 1 < len(s) and s[i + 1] == "s":
+                    total += float(num) / 1000.0; num = ""; i += 2
+                elif c == "m":
+                    total += float(num) * 60.0; num = ""; i += 1
+                elif c == "s":
+                    total += float(num); num = ""; i += 1
+                else:
+                    i += 1
+            if num:
+                total += float(num)
+            return total
+        except (ValueError, TypeError):
+            return None
+
+    for header in ("retry-after", "x-ratelimit-reset-tokens", "x-ratelimit-reset-requests"):
+        wait = _parse_duration(response.headers.get(header, ""))
+        if wait and wait > 0:
+            return min(wait + 1.0, 30.0)  # small buffer, hard cap so UX stays bounded
+    # No usable header — exponential backoff (3s, 6s, 12s...) capped at 30s.
+    return min(3.0 * (2 ** (attempt - 1)), 30.0)
+
+
 def _format_evidence(chunks: list[ChunkLike]) -> str:
+    # Keep evidence lean so it stays well under Groq's free-tier tokens-per-minute
+    # limit — otherwise repeated calls 429 and silently drop to extractive fallback.
     lines = []
     for i, chunk in enumerate(chunks, start=1):
-        lines.append(
-            f"[{i}] source={chunk.source} sentiment={chunk.sentiment} "
-            f"score={chunk.score:.3f}\n{chunk.text}\n"
-        )
+        text = chunk.text[:280].rsplit(" ", 1)[0] if len(chunk.text) > 280 else chunk.text
+        lines.append(f"[{i}] source={chunk.source} sentiment={chunk.sentiment}\n{text}\n")
     return "\n".join(lines)
 
 
@@ -1106,25 +1202,50 @@ class ReviewAnalyzer:
             "Authorization": f"Bearer {settings.groq_api_key}",
             "Content-Type": "application/json",
         }
-        payload = {
-            "model": "llama-3.3-70b-versatile",
-            "messages": [
-                {"role": "system", "content": system_instruction},
-                {"role": "user", "content": user_content},
-            ],
-            "temperature": 0.9,  # Higher temp = more varied synthesis
-            "max_tokens": 2000,
-            "response_format": {"type": "json_object"},
-        }
 
         # Log which reviews are being sent (for proof of randomization)
         evidence_sources = [line.split("source=")[1].split(" ")[0] for line in evidence.split("[") if "source=" in line]
         logger.info(f"🔄 GROQ CALL: {spec.query_type} | Evidence: {len(evidence)} chars | Sources: {evidence_sources[:5]} | Temperature: 0.9")
-        response = requests.post(url, headers=headers, json=payload, timeout=60)
-        response.raise_for_status()
-        result = json.loads(response.json()["choices"][0]["message"]["content"])
-        logger.info(f"✅ GROQ RESPONSE: {spec.query_type} synthesis complete | Findings: {len(result.get('key_findings', []))} items")
-        return result
+
+        # Model fallback chain. The 70B model has the best quality but a small
+        # daily token budget (100k TPD on free tier); once exhausted it 429s until
+        # midnight UTC. The 8B model has its own separate, much larger daily budget.
+        # Strategy: try 70B first; on a per-DAY 429 switch to 8B immediately (no point
+        # waiting ~40min); on a per-MINUTE 429 wait briefly for the bucket to refill
+        # and retry the same model. This guarantees a real, varied LLM synthesis on
+        # every Fresh Analysis click instead of silently serving the deterministic
+        # extractive fallback dressed up as "fresh".
+        for model in GROQ_MODEL_CHAIN:
+            payload = {
+                "model": model["id"],
+                "messages": [
+                    {"role": "system", "content": system_instruction},
+                    {"role": "user", "content": user_content},
+                ],
+                "temperature": 0.9,  # Higher temp = more varied synthesis
+                "max_tokens": 1400,
+                "response_format": {"type": "json_object"},
+            }
+            for attempt in range(1, 4):
+                response = requests.post(url, headers=headers, json=payload, timeout=60)
+                if response.status_code == 429:
+                    body = response.text.lower()
+                    wait_s = _groq_retry_after(response, attempt)
+                    # Per-day limit (or any wait longer than our cap) → switch model now.
+                    if "per day" in body or "tpd" in body or wait_s >= 30.0:
+                        logger.info(f"⏳ GROQ 429 on {model['id']} (daily limit) — switching to next model")
+                        break
+                    logger.info(f"⏳ GROQ 429 on {model['id']} (per-minute, attempt {attempt}) — waiting {wait_s:.1f}s")
+                    time.sleep(wait_s)
+                    continue
+                response.raise_for_status()
+                result = json.loads(response.json()["choices"][0]["message"]["content"])
+                result["_model_used"] = model["label"]
+                logger.info(f"✅ GROQ RESPONSE via {model['label']}: {spec.query_type} | Findings: {len(result.get('key_findings', []))} items")
+                return result
+
+        # Every model in the chain is rate-limited — let the caller fall back honestly.
+        raise RuntimeError("All Groq models rate-limited (daily token budget exhausted)")
 
     def _retrieve_for_spec(self, spec: AnalysisSpec, top_k: int = 50) -> list[ChunkLike]:
         sources = list(spec.sources) if spec.sources else None
@@ -1154,7 +1275,7 @@ class ReviewAnalyzer:
             }
 
         quant_summary = self._get_quantitative_summary(spec.query_type, list(spec.sources) if spec.sources else None)
-        cat_quotes = self._get_categorized_quotes(spec.query_type, list(spec.sources) if spec.sources else None, limit_per_cat=2)
+        cat_quotes = self._get_categorized_quotes(spec.query_type, list(spec.sources) if spec.sources else None, limit_per_cat=1)
 
         evidence = (
             f"{quant_summary}\n\n"
@@ -1167,7 +1288,7 @@ class ReviewAnalyzer:
         exact_stats = self._get_exact_stats(list(spec.sources) if spec.sources else None)
 
         now = time.time()
-        groq_ok = bool(settings.groq_api_key) and (now - self._groq_fail_at > 300)
+        groq_ok = bool(settings.groq_api_key) and (now - self._groq_fail_at > 30)
 
         base = {
             "query_type": spec.query_type,
@@ -1190,19 +1311,24 @@ class ReviewAnalyzer:
                 from datetime import datetime, timezone
                 synthesis_timestamp = datetime.now(tz=timezone.utc).isoformat()
 
+                model_used = parsed.pop("_model_used", "Llama 3.3-70B")
+                # Smaller models sometimes omit markdown_report — rebuild from fields.
+                if not parsed.get("markdown_report"):
+                    parsed["markdown_report"] = _markdown_from_parsed(spec, parsed)
                 parsed["synthesis_mode"] = "groq"
                 parsed["stats"] = exact_stats
                 parsed["top_quotes"] = display_quotes
                 parsed["synthesis_metadata"] = {
                     "timestamp": synthesis_timestamp,
-                    "model": "Llama 3.3-70B",
+                    "model": model_used,
                     "evidence_count": len(chunks),
+                    "live": True,
                 }
                 self._groq_fail_count = 0
                 return {**base, **parsed}
             except Exception as exc:
                 self._groq_fail_count += 1
-                if self._groq_fail_count >= 2:
+                if self._groq_fail_count >= 3:
                     self._groq_fail_at = now
                     logger.warning("Groq circuit breaker tripped — falling back to extractive (%s)", exc)
                 else:
@@ -1212,13 +1338,17 @@ class ReviewAnalyzer:
         fallback["stats"] = exact_stats
         fallback["top_quotes"] = display_quotes
 
-        # Add metadata for fallback too
+        # Honest metadata for the fallback: this is a deterministic extractive
+        # summary, NOT live LLM synthesis. live=False so the UI badge tells the truth
+        # when the daily Groq budget is exhausted.
         from datetime import datetime, timezone
         synthesis_timestamp = datetime.now(tz=timezone.utc).isoformat()
+        fallback["synthesis_mode"] = "extractive_fallback"
         fallback["synthesis_metadata"] = {
             "timestamp": synthesis_timestamp,
-            "model": "Llama 3.3-70B (fallback)",
+            "model": "Extractive fallback (Groq daily limit reached)",
             "evidence_count": len(chunks),
+            "live": False,
         }
 
         return {**base, **fallback}
@@ -1296,7 +1426,10 @@ class ReviewAnalyzer:
                 synthesis_focus=spec.synthesis_focus,
             )
 
-        return self.analyze_spec(spec)
+        # Cap chunks at 14 for single-tab synthesis: keeps the Groq payload small
+        # enough (~2k tokens) to succeed on repeated Fresh Analysis clicks without
+        # tripping the free-tier rate limit.
+        return self.analyze_spec(spec, top_k=14)
 
 
 _analyzer: ReviewAnalyzer | None = None

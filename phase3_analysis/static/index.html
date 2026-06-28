@@ -842,8 +842,21 @@
       const meta = data.synthesis_metadata;
       const ts = new Date(meta.timestamp);
       const timeStr = ts.toLocaleTimeString("en-US", { timeZone: "UTC", hour12: false });
+      const isLive = meta.live !== false;
 
-      document.getElementById("meta-status").textContent = "🟢 Fresh synthesis";
+      // Honest badge: green for live LLM synthesis, amber when the daily Groq
+      // budget is exhausted and we are serving the deterministic extractive summary.
+      if (isLive) {
+        metaEl.style.background = "rgba(29,185,84,0.1)";
+        metaEl.style.borderColor = "rgba(29,185,84,0.25)";
+        metaEl.style.color = "#1DB954";
+        document.getElementById("meta-status").textContent = "🟢 Live AI synthesis";
+      } else {
+        metaEl.style.background = "rgba(240,180,40,0.1)";
+        metaEl.style.borderColor = "rgba(240,180,40,0.3)";
+        metaEl.style.color = "#F0B428";
+        document.getElementById("meta-status").textContent = "🟡 Extractive summary (daily AI limit reached)";
+      }
       document.getElementById("meta-timestamp").textContent = `at ${timeStr} UTC`;
       document.getElementById("meta-model").textContent = `Model: ${meta.model}`;
       document.getElementById("meta-evidence").textContent = `Evidence: ${meta.evidence_count} reviews`;
