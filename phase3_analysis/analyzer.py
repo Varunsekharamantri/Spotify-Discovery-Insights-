@@ -1426,10 +1426,13 @@ class ReviewAnalyzer:
                 synthesis_focus=spec.synthesis_focus,
             )
 
-        # Cap chunks at 14 for single-tab synthesis: keeps the Groq payload small
-        # enough (~2k tokens) to succeed on repeated Fresh Analysis clicks without
-        # tripping the free-tier rate limit.
-        return self.analyze_spec(spec, top_k=14)
+        # Feed 25 verbatim reviews as evidence to the LLM. This is the narrative
+        # SAMPLE only — all quantitative stats are computed by SQL over the full
+        # 3,445-review corpus and also passed to the model. 25 keeps a single call
+        # (~4.3k tokens) under the 8B model's 6k tokens/min ceiling while being a
+        # credible evidence base; the retry loop handles the per-minute refill
+        # between rapid Fresh Analysis clicks.
+        return self.analyze_spec(spec, top_k=25)
 
 
 _analyzer: ReviewAnalyzer | None = None
