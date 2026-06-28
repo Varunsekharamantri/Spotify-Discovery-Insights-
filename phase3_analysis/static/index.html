@@ -723,19 +723,65 @@
   async function confirmFreshAnalysis() {
     closeFreshDialog();
 
-    // Clear all caches
+    // Clear all caches IMMEDIATELY
     reportCache = {};
 
-    // Show loading state
-    document.getElementById("skeleton").classList.remove("hidden");
-    document.getElementById("report").classList.add("hidden");
+    // Hide old cached data - show synthesizing message instead
+    const reportEl = document.getElementById("report");
+    const skeletonEl = document.getElementById("skeleton");
+
+    reportEl.classList.add("hidden");
+    skeletonEl.classList.remove("hidden");
+
+    // Show synthesizing message
+    const skeletonContent = `
+      <div style="padding:40px;text-align:center">
+        <div style="font-size:32px;margin-bottom:16px">🔄</div>
+        <div style="font-size:18px;font-weight:700;color:var(--accent);margin-bottom:8px">Synthesizing Fresh Analysis</div>
+        <div style="font-size:13px;color:var(--text-secondary);margin-bottom:20px;line-height:1.6">
+          <p>Running Groq (Llama 3.3-70B) synthesis on all tiles...</p>
+          <p style="margin-top:12px"><strong>⏱️ This may take 3-5 minutes</strong></p>
+          <p style="margin-top:12px;font-size:11px">Please wait. Fresh data will appear below.</p>
+        </div>
+        <div style="display:flex;gap:4px;justify-content:center;align-items:center;height:20px">
+          <div style="width:8px;height:8px;background:var(--accent);border-radius:50%;animation:pulse 1.4s infinite"></div>
+          <div style="width:8px;height:8px;background:var(--accent);border-radius:50%;animation:pulse 1.4s infinite 0.2s"></div>
+          <div style="width:8px;height:8px;background:var(--accent);border-radius:50%;animation:pulse 1.4s infinite 0.4s"></div>
+        </div>
+      </div>
+      <style>
+        @keyframes pulse {
+          0%, 100% { opacity: 0.3; }
+          50% { opacity: 1; }
+        }
+      </style>
+    `;
+
+    skeletonEl.innerHTML = skeletonContent;
 
     // Get current active tab
     const activeTab = document.querySelector(".tab.active");
     const currentTabType = activeTab ? activeTab.dataset.type : "discovery_barriers";
 
-    // Reload current tab (forces fresh Groq synthesis)
-    await load(currentTabType);
+    // Reload current tab - FORCE fresh call from API (no cache)
+    const res = await fetch("/api/generate-report", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ query_type: currentTabType })
+    });
+
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || "Failed");
+
+    // Cache and render FRESH data
+    reportCache[currentTabType] = data;
+    currentData = data;
+
+    // Hide synthesizing, show fresh results
+    skeletonEl.classList.add("hidden");
+    reportEl.classList.remove("hidden");
+
+    render(data);
   }
 
   // ── Fetch & render ────────────────────────────────
