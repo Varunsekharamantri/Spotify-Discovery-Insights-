@@ -536,6 +536,10 @@
           <button class="tab" data-type="listening_behaviors">Listening Behaviors</button>
           <button class="tab" data-type="unmet_needs">Unmet Needs</button>
         </div>
+        <button id="refresh-btn" style="padding:8px 14px;background:rgba(29,185,84,0.15);border:1px solid rgba(29,185,84,0.3);border-radius:6px;color:var(--accent);font-size:12px;font-weight:600;cursor:pointer;transition:background 0.2s;display:flex;align-items:center;gap:6px" title="Force fresh synthesis (clears cache)" onclick="refreshCurrentTab()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"></path></svg>
+          Refresh
+        </button>
       </div>
       <div class="tab-bar" style="border-top:1px solid var(--border)"></div>
 
@@ -705,6 +709,25 @@
       document.getElementById("skeleton").classList.add("hidden");
       document.getElementById("report").classList.remove("hidden");
     }
+  }
+
+  // Clear cache and force fresh synthesis (for jury verification)
+  function refreshCurrentTab() {
+    const activeTab = document.querySelector(".tab.active");
+    if (!activeTab) return;
+
+    const type = activeTab.dataset.type;
+    delete reportCache[type]; // Clear cache for this tab
+
+    // Visual feedback
+    const btn = document.getElementById("refresh-btn");
+    btn.style.opacity = "0.5";
+
+    // Load fresh data
+    load(type);
+
+    // Restore button
+    setTimeout(() => { btn.style.opacity = "1"; }, 3000);
   }
 
   function render(data) {

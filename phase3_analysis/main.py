@@ -17,7 +17,7 @@ from typing import Literal, Optional
 import uvicorn
 from fastapi import Depends, FastAPI, HTTPException, Header
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -608,7 +608,15 @@ async def list_query_types():
 async def analyze(body: AnalyzeRequest, _: None = Depends(verify_token)):
     try:
         result = get_analyzer().analyze(body.query_type, body.custom_question)
-        return {"status": "success", **result}
+        # Return with no-cache headers to ensure fresh synthesis for jury verification
+        return JSONResponse(
+            content={"status": "success", **result},
+            headers={
+                "Cache-Control": "no-cache, no-store, must-revalidate",
+                "Pragma": "no-cache",
+                "Expires": "0",
+            },
+        )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     except Exception as exc:
