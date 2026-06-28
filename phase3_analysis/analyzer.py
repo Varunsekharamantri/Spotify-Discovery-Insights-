@@ -1256,6 +1256,26 @@ class ReviewAnalyzer:
             sentiment=spec.sentiment,
         )
 
+    def analyze_extractive(self, query_type: str) -> dict[str, Any]:
+        """Produce the deterministic extractive report only (no live LLM call).
+
+        This is the stable, polished "previous cache" content used as the dashboard
+        baseline — identical every time and independent of Groq rate limits.
+        """
+        spec = ANALYSIS_SPECS.get(query_type)
+        if spec is None:
+            raise ValueError(f"Unknown query_type: {query_type}")
+        chunks = self._retrieve_for_spec(spec, top_k=50)
+        exact_stats = self._get_exact_stats(list(spec.sources) if spec.sources else None)
+        report = _extractive_report(spec, chunks, exact_stats)
+        report["stats"] = exact_stats
+        report["top_quotes"] = self._get_display_quotes(spec.query_type, n=4)
+        report["query_type"] = spec.query_type
+        report["title"] = spec.title
+        report["research_question"] = spec.research_question
+        report["status"] = "ok"
+        return report
+
     def analyze_spec(
         self,
         spec: AnalysisSpec,

@@ -13,7 +13,6 @@ from __future__ import annotations
 
 import json
 import logging
-import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -36,15 +35,15 @@ def main() -> None:
 
     for i, qt in enumerate(query_types, start=1):
         logger.info("[%d/%d] Generating baseline: %s", i, len(query_types), qt)
-        result = analyzer.analyze(qt)
+        # Use the deterministic extractive report — this is the stable, polished
+        # "previous cache" content (full 50-review retrieval + quantified stats),
+        # identical every load and independent of Groq rate limits.
+        result = analyzer.analyze_extractive(qt)
         # Tag as baseline so the UI badge is honest about what it's showing.
         meta = result.setdefault("synthesis_metadata", {})
         meta["baseline"] = True
         meta["generated_at"] = datetime.now(tz=timezone.utc).isoformat()
         reports[qt] = result
-        # Space calls out so the free-tier per-minute token bucket refills.
-        if i < len(query_types):
-            time.sleep(20)
 
     payload = {
         "generated_at": datetime.now(tz=timezone.utc).isoformat(),

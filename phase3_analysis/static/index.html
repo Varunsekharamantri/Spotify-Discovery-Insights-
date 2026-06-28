@@ -569,10 +569,8 @@
                 <div style="display:flex;gap:12px;flex-wrap:wrap">
                   <span id="meta-status">🟢 Fresh synthesis</span>
                   <span id="meta-timestamp" style="color:var(--text-secondary)">at HH:MM:SS UTC</span>
-                  <span style="color:var(--text-secondary)">|</span>
+                  <span id="meta-sep" style="color:var(--text-secondary)">|</span>
                   <span id="meta-model" style="color:var(--text-secondary)">Model: Llama 3.3-70B</span>
-                  <span style="color:var(--text-secondary)">|</span>
-                  <span id="meta-evidence" style="color:var(--text-secondary)">Evidence: 0 reviews</span>
                 </div>
                 <div style="margin-top:6px;font-size:10px;color:var(--text-secondary);opacity:0.85">
                   ℹ️ Narrative synthesised from a relevant review sample; all statistics are computed over the full 3,445-review corpus. Sample size scales up as LLM token limits expand.
@@ -842,10 +840,11 @@
     const metaEl = document.getElementById("synthesis-metadata");
     if (data.synthesis_metadata) {
       const meta = data.synthesis_metadata;
-      const ts = new Date(meta.timestamp);
-      const timeStr = ts.toLocaleTimeString("en-US", { timeZone: "UTC", hour12: false });
       const isBaseline = meta.baseline === true;
       const isLive = meta.live !== false;
+      const tsEl = document.getElementById("meta-timestamp");
+      const sepEl = document.getElementById("meta-sep");
+      const modelEl = document.getElementById("meta-model");
 
       // Honest badge: blue = precomputed baseline (shown on load), green = live LLM
       // synthesis (Fresh Analysis), amber = deterministic fallback (daily AI limit).
@@ -854,20 +853,30 @@
         metaEl.style.borderColor = "rgba(70,130,255,0.3)";
         metaEl.style.color = "#6FA8FF";
         document.getElementById("meta-status").textContent = "📋 Baseline analysis — click Fresh Analysis to run live";
-      } else if (isLive) {
-        metaEl.style.background = "rgba(29,185,84,0.1)";
-        metaEl.style.borderColor = "rgba(29,185,84,0.25)";
-        metaEl.style.color = "#1DB954";
-        document.getElementById("meta-status").textContent = "🟢 Live AI synthesis";
+        // Baseline is precomputed/statistical — no live model or timestamp to show.
+        tsEl.style.display = "none";
+        sepEl.style.display = "none";
+        modelEl.style.display = "none";
       } else {
-        metaEl.style.background = "rgba(240,180,40,0.1)";
-        metaEl.style.borderColor = "rgba(240,180,40,0.3)";
-        metaEl.style.color = "#F0B428";
-        document.getElementById("meta-status").textContent = "🟡 Extractive summary (daily AI limit reached)";
+        tsEl.style.display = "";
+        sepEl.style.display = "";
+        modelEl.style.display = "";
+        const ts = new Date(meta.timestamp);
+        const timeStr = ts.toLocaleTimeString("en-US", { timeZone: "UTC", hour12: false });
+        if (isLive) {
+          metaEl.style.background = "rgba(29,185,84,0.1)";
+          metaEl.style.borderColor = "rgba(29,185,84,0.25)";
+          metaEl.style.color = "#1DB954";
+          document.getElementById("meta-status").textContent = "🟢 Live AI synthesis";
+        } else {
+          metaEl.style.background = "rgba(240,180,40,0.1)";
+          metaEl.style.borderColor = "rgba(240,180,40,0.3)";
+          metaEl.style.color = "#F0B428";
+          document.getElementById("meta-status").textContent = "🟡 Extractive summary (daily AI limit reached)";
+        }
+        tsEl.textContent = `at ${timeStr} UTC`;
+        modelEl.textContent = `Model: ${meta.model}`;
       }
-      document.getElementById("meta-timestamp").textContent = `at ${timeStr} UTC`;
-      document.getElementById("meta-model").textContent = `Model: ${meta.model}`;
-      document.getElementById("meta-evidence").textContent = `Evidence: ${meta.evidence_count} reviews`;
       metaEl.style.display = "block";
     } else {
       metaEl.style.display = "none";
