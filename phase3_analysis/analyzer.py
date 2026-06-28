@@ -1117,9 +1117,12 @@ class ReviewAnalyzer:
             "response_format": {"type": "json_object"},
         }
 
+        logger.info(f"🔄 GROQ CALL: {spec.query_type} | Evidence: {len(evidence)} chars | Temperature: 0.9")
         response = requests.post(url, headers=headers, json=payload, timeout=60)
         response.raise_for_status()
-        return json.loads(response.json()["choices"][0]["message"]["content"])
+        result = json.loads(response.json()["choices"][0]["message"]["content"])
+        logger.info(f"✅ GROQ RESPONSE: {spec.query_type} synthesis complete | Findings: {len(result.get('key_findings', []))} items")
+        return result
 
     def _retrieve_for_spec(self, spec: AnalysisSpec, top_k: int = 50) -> list[ChunkLike]:
         sources = list(spec.sources) if spec.sources else None
