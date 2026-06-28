@@ -1112,7 +1112,7 @@ class ReviewAnalyzer:
                 {"role": "system", "content": system_instruction},
                 {"role": "user", "content": user_content},
             ],
-            "temperature": 0.3,
+            "temperature": 0.9,  # Higher temp = more varied synthesis
             "max_tokens": 2000,
             "response_format": {"type": "json_object"},
         }
