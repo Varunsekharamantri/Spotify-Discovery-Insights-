@@ -575,6 +575,25 @@
   <!-- Sidebar -->
   <aside class="sidebar">
 
+    <!-- User Segments Distribution (Top Right, Always Visible) -->
+    <div class="side-card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div class="side-card-title">User Segments</div>
+          <div class="side-card-sub">5 types across 3,445 reviews</div>
+        </div>
+        <button class="copy-btn-small" onclick="copyTileContent('segments')" title="Copy data">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        </button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="position:relative;height:140px;width:100%">
+          <canvas id="segmentPieChart"></canvas>
+        </div>
+        <div id="seg-legend" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px"></div>
+      </div>
+    </div>
+
     <!-- Data Sources (Credibility First) -->
     <div class="side-card" id="sources-card">
       <div class="side-card-title">✓ Data Credibility</div>
@@ -629,25 +648,6 @@
       <div class="side-card-title">User Verbatims</div>
       <div class="side-card-sub">Real quotes that prove the insights</div>
       <div id="verbatims"></div>
-    </div>
-
-    <!-- User Segments Distribution (Context: Who are these people?) -->
-    <div class="side-card">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <div>
-          <div class="side-card-title">Who These Users Are</div>
-          <div class="side-card-sub">5 segments across 3,445 reviews</div>
-        </div>
-        <button class="copy-btn-small" onclick="copyTileContent('segments')" title="Copy data">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
-        </button>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:12px">
-        <div style="position:relative;height:140px;width:100%">
-          <canvas id="segmentPieChart"></canvas>
-        </div>
-        <div id="seg-legend" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px"></div>
-      </div>
     </div>
 
   </aside>
