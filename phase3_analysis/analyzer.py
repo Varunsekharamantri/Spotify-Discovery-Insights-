@@ -662,17 +662,18 @@ class ReviewAnalyzer:
             "ad_annoyance": "Too many ads interrupt listening and reduce engagement",
         }
 
-        # Discovery failure root causes by segment (data-driven from reviews)
+        # Discovery failure root causes by segment (data-driven from reviews WITH frustrations/themes)
         discovery_failure: dict[str, list] = {}
         for segment in ["passive_seeker", "active_curator", "routine_listener", "ad_supported_listener", "trend_follower"]:
             reasons = []
 
-            # Get segment size
+            # Get count of reviews WITH themes/frustrations (for accurate percentages)
             cursor.execute(
-                f"SELECT COUNT(*) FROM staged_documents {where_clause} AND segment = ?",
+                f"SELECT COUNT(*) FROM staged_documents {where_clause} AND segment = ? "
+                f"AND (theme NOT IN ('other', 'none') OR frustration NOT IN ('other', 'none'))",
                 params + [segment]
             )
-            seg_size = cursor.fetchone()[0] or 1
+            seg_with_data = cursor.fetchone()[0] or 1
 
             # Get top 4 themes with percentages (discovery barriers are theme-based)
             cursor.execute(
@@ -686,7 +687,7 @@ class ReviewAnalyzer:
                     theme_key = r["theme"].lower()
                     theme_name = r["theme"].replace("_", " ").title()
                     cnt = r["cnt"]
-                    pct = round((cnt / seg_size) * 100, 1)
+                    pct = round((cnt / seg_with_data) * 100, 1)
                     description = barrier_descriptions.get(theme_key, "")
                     barrier_text = f"{theme_name} ({pct}%)"
                     if description:
@@ -705,7 +706,7 @@ class ReviewAnalyzer:
                     frust_key = r["frustration"].lower()
                     frust_name = r["frustration"].replace("_", " ").title()
                     cnt = r["cnt"]
-                    pct = round((cnt / seg_size) * 100, 1)
+                    pct = round((cnt / seg_with_data) * 100, 1)
                     # Only add if not already in reasons
                     if not any(frust_key in reason.lower() for reason in reasons):
                         description = barrier_descriptions.get(frust_key, "")
