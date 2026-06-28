@@ -618,11 +618,12 @@ class ReviewAnalyzer:
                     })
                     total_accounted += pct
 
-            # Add "Other" for unaccounted percentage
+            # Add "No Explicit Frustration" for unaccounted percentage
+            # (These reviews mention other themes: positive feedback, feature requests, etc.)
             other_pct = round(100 - total_accounted, 1)
             if other_pct > 0:
                 frustrations_list.append({
-                    "name": "Other Issues",
+                    "name": "No Explicit Frustration",
                     "count": seg_total - sum(f["count"] for f in frustrations_list),
                     "percentage": other_pct
                 })
