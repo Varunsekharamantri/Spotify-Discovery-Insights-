@@ -536,14 +536,11 @@
           <button class="tab" data-type="listening_behaviors">Listening Behaviors</button>
           <button class="tab" data-type="unmet_needs">Unmet Needs</button>
         </div>
-        <!-- Cache Toggle for Jury Verification -->
-        <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(255,255,255,0.05);border-radius:6px;border:1px solid rgba(255,255,255,0.1)">
-          <span style="font-size:11px;color:var(--muted)">Mode:</span>
-          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:11px;color:var(--text-secondary)">
-            <input type="checkbox" id="cache-toggle" checked onchange="toggleCacheMode()" style="cursor:pointer">
-            <span id="cache-label">Cached (Fast)</span>
-          </label>
-        </div>
+        <!-- Fresh Analysis Button -->
+        <button id="fresh-analysis-btn" style="padding:8px 14px;background:rgba(229,69,59,0.15);border:1px solid rgba(229,69,59,0.3);border-radius:6px;color:#E5453B;font-size:12px;font-weight:600;cursor:pointer;transition:background 0.2s;display:flex;align-items:center;gap:6px;white-space:nowrap" title="Clear cache and re-run Groq on all tiles" onclick="showFreshAnalysisDialog()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"></path></svg>
+          Fresh Analysis
+        </button>
       </div>
       <div class="tab-bar" style="border-top:1px solid var(--border)"></div>
 
@@ -672,6 +669,26 @@
   </aside>
 </div>
 
+<!-- Fresh Analysis Confirmation Dialog -->
+<div id="fresh-dialog" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);z-index:9999;display:flex;align-items:center;justify-content:center">
+  <div style="background:var(--surface-primary);border:1px solid var(--border);border-radius:12px;padding:24px;max-width:400px;box-shadow:0 4px 20px rgba(0,0,0,0.3)">
+    <div style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:12px">Re-run Groq Analysis</div>
+    <div style="font-size:13px;color:var(--text-secondary);margin-bottom:20px;line-height:1.5">
+      <p>This will clear the cache and re-run Groq synthesis on <strong>all tiles</strong> (Discovery Barriers, Recommendation Pains, Listening Behaviors, Unmet Needs).</p>
+      <p style="margin-top:12px"><strong>⏱️ This may take a few minutes.</strong></p>
+      <p style="margin-top:12px">Are you sure?</p>
+    </div>
+    <div style="display:flex;gap:12px;justify-content:flex-end">
+      <button onclick="closeFreshDialog()" style="padding:10px 16px;background:rgba(255,255,255,0.1);border:1px solid var(--border);border-radius:6px;color:var(--text-secondary);font-size:12px;font-weight:600;cursor:pointer;transition:background 0.2s">
+        No, Keep Cache
+      </button>
+      <button onclick="confirmFreshAnalysis()" style="padding:10px 16px;background:#E5453B;border:none;border-radius:6px;color:#fff;font-size:12px;font-weight:600;cursor:pointer;transition:background 0.2s">
+        Yes, Run Fresh
+      </button>
+    </div>
+  </div>
+</div>
+
 <script>
   marked.use({ gfm: true, breaks: true });
 
@@ -691,21 +708,40 @@
 
   let currentData = null;
   let reportCache = {}; // Cache results by query type
-  let cacheEnabled = true; // Toggle for jury verification
 
-  // Toggle cache mode on/off
-  function toggleCacheMode() {
-    const toggle = document.getElementById("cache-toggle");
-    const label = document.getElementById("cache-label");
-    cacheEnabled = toggle.checked;
-    label.textContent = cacheEnabled ? "Cached (Fast)" : "Fresh (Verify)";
-    label.style.color = cacheEnabled ? "var(--text-secondary)" : "var(--accent)";
+  // Show confirmation dialog for fresh analysis
+  function showFreshAnalysisDialog() {
+    document.getElementById("fresh-dialog").style.display = "flex";
+  }
+
+  // Close dialog without action
+  function closeFreshDialog() {
+    document.getElementById("fresh-dialog").style.display = "none";
+  }
+
+  // Confirm and run fresh analysis on all tiles
+  async function confirmFreshAnalysis() {
+    closeFreshDialog();
+
+    // Clear all caches
+    reportCache = {};
+
+    // Show loading state
+    document.getElementById("skeleton").classList.remove("hidden");
+    document.getElementById("report").classList.add("hidden");
+
+    // Get current active tab
+    const activeTab = document.querySelector(".tab.active");
+    const currentTabType = activeTab ? activeTab.dataset.type : "discovery_barriers";
+
+    // Reload current tab (forces fresh Groq synthesis)
+    await load(currentTabType);
   }
 
   // ── Fetch & render ────────────────────────────────
   async function load(type) {
-    // Check cache ONLY if cache mode is enabled
-    if (cacheEnabled && reportCache[type]) {
+    // Check cache first
+    if (reportCache[type]) {
       currentData = reportCache[type];
       render(currentData);
       return;
@@ -746,7 +782,7 @@
 
     // Display synthesis metadata (proves Groq just ran)
     const metaEl = document.getElementById("synthesis-metadata");
-    if (data.synthesis_metadata && !cacheEnabled) {
+    if (data.synthesis_metadata) {
       const meta = data.synthesis_metadata;
       const ts = new Date(meta.timestamp);
       const timeStr = ts.toLocaleTimeString("en-US", { timeZone: "UTC", hour12: false });
