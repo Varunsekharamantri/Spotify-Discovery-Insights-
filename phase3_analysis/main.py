@@ -8,6 +8,7 @@ GET  /health               — health + corpus stats
 """
 from __future__ import annotations
 
+import json
 import logging
 import sys
 from contextlib import asynccontextmanager
@@ -602,6 +603,33 @@ async def list_query_types():
         "research_question": "All six research questions in one report",
     })
     return {"query_types": items}
+
+
+BASELINE_PATH = Path(__file__).parent / "data" / "baseline_reports.json"
+
+
+@app.get("/api/baseline", tags=["Analysis"])
+async def baseline(query_type: str):
+    """Serve the precomputed baseline report shown instantly on dashboard load.
+
+    Falls back to a live analysis (and is clearly tagged) only if no baseline file
+    has been generated yet. The baseline is stable across refreshes and is never
+    overwritten by Fresh Analysis runs.
+    """
+    if BASELINE_PATH.exists():
+        try:
+            data = json.loads(BASELINE_PATH.read_text())
+            report = data.get("reports", {}).get(query_type)
+            if report:
+                return JSONResponse(content={"status": "success", **report})
+        except (json.JSONDecodeError, OSError):
+            logger.warning("Baseline file unreadable — falling back to live analysis")
+
+    # No baseline available yet — generate live, tag it so the badge stays honest.
+    result = get_analyzer().analyze(query_type)
+    meta = result.setdefault("synthesis_metadata", {})
+    meta["baseline"] = True
+    return JSONResponse(content={"status": "success", **result})
 
 
 @app.post("/api/generate-report", tags=["Analysis"])

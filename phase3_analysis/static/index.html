@@ -574,6 +574,9 @@
                   <span style="color:var(--text-secondary)">|</span>
                   <span id="meta-evidence" style="color:var(--text-secondary)">Evidence: 0 reviews</span>
                 </div>
+                <div style="margin-top:6px;font-size:10px;color:var(--text-secondary);opacity:0.85">
+                  ℹ️ Narrative synthesised from a relevant review sample; all statistics are computed over the full 3,445-review corpus. Sample size scales up as LLM token limits expand.
+                </div>
               </div>
             </div>
             <button class="copy-btn" id="copy-btn">
@@ -795,8 +798,11 @@
   }
 
   // ── Fetch & render ────────────────────────────────
+  // On load (and tab switches) we serve the PRECOMPUTED BASELINE report — instant,
+  // stable across refreshes, and never the output of a previous live run. A live
+  // LLM synthesis only happens when the user clicks "Fresh Analysis".
   async function load(type) {
-    // Check cache first
+    // Check in-session cache first (baseline already fetched this session)
     if (reportCache[type]) {
       currentData = reportCache[type];
       render(currentData);
@@ -808,15 +814,11 @@
     document.getElementById("report").classList.add("hidden");
 
     try {
-      const res = await fetch("/api/generate-report", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query_type: type })
-      });
+      const res = await fetch("/api/baseline?query_type=" + encodeURIComponent(type));
       const data = await res.json();
       if (!res.ok) throw new Error(data.detail || "Failed");
 
-      // Cache result
+      // Cache the baseline for instant tab switching this session
       reportCache[type] = data;
       currentData = data;
       render(data);
@@ -842,11 +844,17 @@
       const meta = data.synthesis_metadata;
       const ts = new Date(meta.timestamp);
       const timeStr = ts.toLocaleTimeString("en-US", { timeZone: "UTC", hour12: false });
+      const isBaseline = meta.baseline === true;
       const isLive = meta.live !== false;
 
-      // Honest badge: green for live LLM synthesis, amber when the daily Groq
-      // budget is exhausted and we are serving the deterministic extractive summary.
-      if (isLive) {
+      // Honest badge: blue = precomputed baseline (shown on load), green = live LLM
+      // synthesis (Fresh Analysis), amber = deterministic fallback (daily AI limit).
+      if (isBaseline) {
+        metaEl.style.background = "rgba(70,130,255,0.1)";
+        metaEl.style.borderColor = "rgba(70,130,255,0.3)";
+        metaEl.style.color = "#6FA8FF";
+        document.getElementById("meta-status").textContent = "📋 Baseline analysis — click Fresh Analysis to run live";
+      } else if (isLive) {
         metaEl.style.background = "rgba(29,185,84,0.1)";
         metaEl.style.borderColor = "rgba(29,185,84,0.25)";
         metaEl.style.color = "#1DB954";

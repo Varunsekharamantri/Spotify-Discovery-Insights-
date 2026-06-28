@@ -1,0 +1,2509 @@
+{
+  "generated_at": "2026-06-28T20:23:28.148861+00:00",
+  "reports": {
+    "discovery_barriers": {
+      "query_type": "discovery_barriers",
+      "title": "Why users struggle to discover new music",
+      "research_question": "Why do users struggle to discover new music on Spotify?",
+      "status": "ok",
+      "evidence_count": 23,
+      "sources_used": [
+        "appstore",
+        "forum",
+        "playstore",
+        "reddit"
+      ],
+      "retrieval_mode": "local",
+      "top_evidence": [
+        {
+          "chunk_id": "local_3247",
+          "score": 6.142915904819126,
+          "text": "I find Spotify rage inducing because the songs it recommends are either the same songs I've been listening to for the last 15 years or songs I absolutely hate and I can't skip them because I ran out of skips. I actually find youtube's algorithm a lot better and I can skip as much as I want without having to pay.",
+          "source": "reddit",
+          "sentiment": "negative",
+          "doc_id": "3247",
+          "url": "https://www.reddit.com/r/DoesAnybodyElse/comments/1doo3jy/dae_struggle_to_find_music_sometimes_and_have_to/lac0toz/",
+          "title": "",
+          "timestamp": "2024-06-26 08:06:43.000000"
+        },
+        {
+          "chunk_id": "local_251",
+          "score": 6.142915904819126,
+          "text": "Still great. It does everything. Remembers what you listen to and when. Access to all podcasts, music. Recommends things. It\u2019s awesome",
+          "source": "appstore",
+          "sentiment": "positive",
+          "doc_id": "251",
+          "url": "",
+          "title": "Still great",
+          "timestamp": "2026-06-09 16:02:53.000000"
+        },
+        {
+          "chunk_id": "local_3046",
+          "score": 6.142915904819126,
+          "text": "All of the personalised \u2018Music We Think You\u2019d Like\u2019 has been algorithmic from very early on. This includes the \u2018Discover Weekly\u2019 and all the other personalised recommendations. I don\u2019t see how it could have been feasible for someone to hand-pick all of those songs. They did used to have a team of people curating the general non-personalised playlists (e.g. a \u2018Smooth Piano Jazz Bunker, or a \u2018Float House Island\u2019 or whatever name they came up with) and bundling songs together in \u2018genres\u2019. The curat",
+          "source": "reddit",
+          "sentiment": "negative",
+          "doc_id": "3046",
+          "url": "https://www.reddit.com/r/soccer/comments/1jgch92/free_talk_friday/miy8l82/",
+          "title": "",
+          "timestamp": "2025-03-21 10:27:03.000000"
+        },
+        {
+          "chunk_id": "local_2302",
+          "score": 6.142915904819126,
+          "text": "I just want Weekly Discover... Spotify patched their app and API again making all the patched apps unusable. I have already moved my library over to a different service and the ONLY thing I use Spotify for is Weekly Discover because it actually recommends some decent music as opposed to other apps. Unfortunately since they patched their app, I have no access to Weekly Discover except through the official app which means ads and having to listen to it on shuffle which is NOT what I want. I'm hopi",
+          "source": "reddit",
+          "sentiment": "negative",
+          "doc_id": "2302",
+          "url": "https://www.reddit.com/r/revancedapp/comments/1j4dqc8/i_just_want_weekly_discover/",
+          "title": "I just want Weekly Discover...",
+          "timestamp": "2025-03-05 20:56:38.000000"
+        },
+        {
+          "chunk_id": "local_2793",
+          "score": 6.142915904819126,
+          "text": "How do I listen without Spotify thinking I like what I'm listening to? Obviously a cool thing about Spotify is discovery of new music aided by Spotify's recommendations based on what you listen to. However I run a weekly quiz with a music round I compile using Spotify. While I'm compiling the playlist for the quiz I play many titles I don't personally enjoy and Spotify then recommends all sorts of stuff I'm not into. What's the workaround?",
+          "source": "reddit",
+          "sentiment": "positive",
+          "doc_id": "2793",
+          "url": "https://www.reddit.com/r/spotify/comments/qne2ft/how_do_i_listen_without_spotify_thinking_i_like/",
+          "title": "How do I listen without Spotify thinking I like what I'm listening to?",
+          "timestamp": "2021-11-05 15:52:37.000000"
+        }
+      ],
+      "executive_summary": [
+        "Users struggle to discover new music on Spotify due to algorithmic limitations.",
+        "Algorithmic complaints are the second most common theme after 'other' concerns.",
+        "Only 16.7% of users report actively seeking new music, with 24.4% trying to match their mood."
+      ],
+      "key_findings": [
+        {
+          "title": "Repeating Songs Frustration",
+          "detail": "Users experience frustration with repeating songs due to algorithmic limitations, affecting 8.0% of users.",
+          "evidence_refs": [
+            "Repeating Songs Frustration_1"
+          ]
+        },
+        {
+          "title": "Broken Discovery",
+          "detail": "Discover Weekly and Daily Mixes fail to deliver new music, leading to user dissatisfaction, affecting 2.8% of users.",
+          "evidence_refs": [
+            "Broken Discovery_1"
+          ]
+        },
+        {
+          "title": "Algorithm Complaints",
+          "detail": "Users express dissatisfaction with Spotify's algorithm, citing issues with similarity searches, affecting 16.5% of users.",
+          "evidence_refs": [
+            "Algorithm Complaints_1"
+          ]
+        }
+      ],
+      "top_quotes": [
+        {
+          "quote": "Yoy algorythm sucks. It,s the same songs ovet and over again. I have a 44 hour playlist that is not on shuffle. All I hear are the same selection of songs that barely scratch the eclectic mix if music I like to listen to. Fix the algorythm Spotify, or get rid of it.",
+          "source": "playstore",
+          "theme": "Stuck in a repeat loop"
+        },
+        {
+          "quote": "incredibly lagging. There is no way to filter out ai produced content. And why introduce the DJ feature that only wastes water and pollutes, just to deliver a playlist that is not better than the already existing algorithms, with which I mean that both suggest the same 40/50 songs.",
+          "source": "playstore",
+          "theme": "Algorithm keeps me in a bubble"
+        },
+        {
+          "quote": "Poor shuffle. Poor \u201cnot so\u201d smart shuffle.. Shuffle simply doesn\u2019t work. Always listening to the same 50 songs on loop. Never used to be like that. Happens to everyone I tell about it. Fix this. I am a loyal customer of 12 plus years and it\u2019s unacceptable",
+          "source": "appstore",
+          "theme": "Shuffle isn't random"
+        },
+        {
+          "quote": "Spotify algorithm is broken I keep hearing the same songs on repeat, it never discovers anything new",
+          "source": "reddit",
+          "theme": "Can't discover new artists"
+        }
+      ],
+      "markdown_report": "# Why users struggle to discover new music\n\n**Research question:** Why do users struggle to discover new music on Spotify?\n\n## Executive Summary\n\n- Users struggle to discover new music on Spotify due to algorithmic limitations.\n- Algorithmic complaints are the second most common theme after 'other' concerns.\n- Only 16.7% of users report actively seeking new music, with 24.4% trying to match their mood.\n\n## Key Findings\n\n### Repeating Songs Frustration\n\nUsers experience frustration with repeating songs due to algorithmic limitations, affecting 8.0% of users.\n\n### Broken Discovery\n\nDiscover Weekly and Daily Mixes fail to deliver new music, leading to user dissatisfaction, affecting 2.8% of users.\n\n### Algorithm Complaints\n\nUsers express dissatisfaction with Spotify's algorithm, citing issues with similarity searches, affecting 16.5% of users.\n\n\n## What Users Say\n\n> \"I find Spotify rage inducing because the songs it recommends are either the same songs I've been listening to for the last 15 years or songs I absolutely hate and I can't skip them because I ran out of skips.\" \u2014 *reddit*\n\n> \"Still great. It does everything. Remembers what you listen to and when. Access to all podcasts, music. Recommends things. It\u2019s awesome\" \u2014 *appstore*\n\n> \"That makes way more sense as something that would actually confuse the algorithm. Spotify gives you six different playlists, the algorithm is intentionally set up to to put the different things you listen to into six different genres and go from there.\" \u2014 *reddit*\n\n> \"THe find similar song algorithm in Amazon music is crap compared with Spotify I really wanted to move out from spotify and im trying amazon music for free but im realizing now that amazon music has a horrible algorithm to find similar songs or tracks..\" \u2014 *reddit*\n",
+      "synthesis_mode": "groq",
+      "stats": {
+        "total_reviews_analyzed": 4225,
+        "fully_categorized_reviews": 3445,
+        "repetitive_listening_cohort_size": 300,
+        "total_frustrated_count": 1077,
+        "cohort_percentages": {
+          "frustration": {
+            "repeating_songs": 91.7,
+            "shuffle_broken": 8.3
+          },
+          "segment": {
+            "active_curator": 19.0,
+            "ad_supported_listener": 21.3,
+            "passive_seeker": 38.0,
+            "routine_listener": 21.0,
+            "trend_follower": 0.7
+          },
+          "theme": {
+            "algorithm": 77.7,
+            "audio_quality": 0.7,
+            "other": 0.3,
+            "pricing": 13.0,
+            "ux": 8.3
+          },
+          "jtbd": {
+            "active_discovery": 41.0,
+            "none": 0.7,
+            "passive_mood_match": 15.3,
+            "routine_listening": 42.7,
+            "social_sharing": 0.3
+          },
+          "source": {
+            "appstore": 11.0,
+            "forum": 0.3,
+            "playstore": 31.0,
+            "reddit": 57.7
+          }
+        },
+        "full_percentages": {
+          "frustration": {
+            "ad_annoyance": 31.5,
+            "audio_quality": 0.1,
+            "interface_bugs": 31.6,
+            "irrelevant_recommendations": 9.0,
+            "repeating_songs": 25.5,
+            "shuffle_broken": 2.3
+          },
+          "segment": {
+            "active_curator": 16.9,
+            "ad_supported_listener": 18.1,
+            "other": 16.2,
+            "passive_seeker": 31.2,
+            "routine_listener": 13.6,
+            "trend_follower": 4.0
+          },
+          "theme": {
+            "algorithm": 16.5,
+            "audio_quality": 4.7,
+            "other": 44.3,
+            "pricing": 16.3,
+            "social": 7.8,
+            "ux": 10.5
+          },
+          "jtbd": {
+            "active_discovery": 16.7,
+            "none": 36.1,
+            "other": 0.2,
+            "passive_mood_match": 24.4,
+            "routine_listening": 15.6,
+            "social_sharing": 7.1
+          },
+          "source": {
+            "appstore": 15.1,
+            "forum": 5.6,
+            "playstore": 38.7,
+            "reddit": 40.6
+          },
+          "segment_frustration": {
+            "passive_seeker": {
+              "segment_size": 1074,
+              "frustrated_count": 164,
+              "frustrations": [
+                {
+                  "name": "Repeating Songs",
+                  "count": 111,
+                  "percentage": 67.7
+                },
+                {
+                  "name": "Irrelevant Recommendations",
+                  "count": 33,
+                  "percentage": 20.1
+                },
+                {
+                  "name": "Interface Bugs",
+                  "count": 15,
+                  "percentage": 9.1
+                },
+                {
+                  "name": "Shuffle Broken",
+                  "count": 3,
+                  "percentage": 1.8
+                },
+                {
+                  "name": "Ad Annoyance",
+                  "count": 2,
+                  "percentage": 1.2
+                }
+              ]
+            },
+            "active_curator": {
+              "segment_size": 583,
+              "frustrated_count": 123,
+              "frustrations": [
+                {
+                  "name": "Repeating Songs",
+                  "count": 54,
+                  "percentage": 43.9
+                },
+                {
+                  "name": "Irrelevant Recommendations",
+                  "count": 34,
+                  "percentage": 27.6
+                },
+                {
+                  "name": "Interface Bugs",
+                  "count": 32,
+                  "percentage": 26.0
+                },
+                {
+                  "name": "Shuffle Broken",
+                  "count": 3,
+                  "percentage": 2.4
+                }
+              ]
+            },
+            "routine_listener": {
+              "segment_size": 468,
+              "frustrated_count": 275,
+              "frustrations": [
+                {
+                  "name": "Interface Bugs",
+                  "count": 208,
+                  "percentage": 75.6
+                },
+                {
+                  "name": "Repeating Songs",
+                  "count": 44,
+                  "percentage": 16.0
+                },
+                {
+                  "name": "Shuffle Broken",
+                  "count": 19,
+                  "percentage": 6.9
+                },
+                {
+                  "name": "Irrelevant Recommendations",
+                  "count": 2,
+                  "percentage": 0.7
+                },
+                {
+                  "name": "Ad Annoyance",
+                  "count": 2,
+                  "percentage": 0.7
+                }
+              ]
+            },
+            "trend_follower": {
+              "segment_size": 139,
+              "frustrated_count": 19,
+              "frustrations": [
+                {
+                  "name": "Irrelevant Recommendations",
+                  "count": 10,
+                  "percentage": 52.6
+                },
+                {
+                  "name": "Ad Annoyance",
+                  "count": 5,
+                  "percentage": 26.3
+                },
+                {
+                  "name": "Repeating Songs",
+                  "count": 2,
+                  "percentage": 10.5
+                },
+                {
+                  "name": "Interface Bugs",
+                  "count": 1,
+                  "percentage": 5.3
+                },
+                {
+                  "name": "Audio Quality",
+                  "count": 1,
+                  "percentage": 5.3
+                }
+              ]
+            },
+            "ad_supported_listener": {
+              "segment_size": 622,
+              "frustrated_count": 462,
+              "frustrations": [
+                {
+                  "name": "Ad Annoyance",
+                  "count": 328,
+                  "percentage": 71.0
+                },
+                {
+                  "name": "Repeating Songs",
+                  "count": 64,
+                  "percentage": 13.9
+                },
+                {
+                  "name": "Interface Bugs",
+                  "count": 53,
+                  "percentage": 11.5
+                },
+                {
+                  "name": "Irrelevant Recommendations",
+                  "count": 17,
+                  "percentage": 3.7
+                }
+              ]
+            }
+          },
+          "discovery_failure_by_segment": {
+            "passive_seeker": [
+              "Algorithm (48.0%) \u2014 Recommendations fail to diversify; stuck in comfort loop",
+              "Social (28.3%) \u2014 Difficulty sharing/discovering via friends and social features",
+              "Audio Quality (13.3%) \u2014 Poor sound quality discourages exploring new content",
+              "Pricing (5.1%) \u2014 Free tier limitations block access to discovery features",
+              "Repeating Songs (24.6%) \u2014 Same songs play repeatedly despite large catalog",
+              "Irrelevant Recommendations (7.3%) \u2014 Search results and suggestions don't match intent",
+              "Interface Bugs (3.3%) \u2014 App crashes or behaves unexpectedly during exploration"
+            ],
+            "active_curator": [
+              "Algorithm (58.9%) \u2014 Recommendations fail to diversify; stuck in comfort loop",
+              "Social (20.0%) \u2014 Difficulty sharing/discovering via friends and social features",
+              "Ux (13.3%) \u2014 Confusing navigation and unclear how to browse or search",
+              "Audio Quality (4.7%) \u2014 Poor sound quality discourages exploring new content",
+              "Repeating Songs (15.0%) \u2014 Same songs play repeatedly despite large catalog",
+              "Irrelevant Recommendations (9.4%) \u2014 Search results and suggestions don't match intent",
+              "Interface Bugs (8.9%) \u2014 App crashes or behaves unexpectedly during exploration"
+            ],
+            "routine_listener": [
+              "Ux (63.7%) \u2014 Confusing navigation and unclear how to browse or search",
+              "Algorithm (15.7%) \u2014 Recommendations fail to diversify; stuck in comfort loop",
+              "Audio Quality (11.4%) \u2014 Poor sound quality discourages exploring new content",
+              "Pricing (6.6%) \u2014 Free tier limitations block access to discovery features",
+              "Interface Bugs (59.4%) \u2014 App crashes or behaves unexpectedly during exploration",
+              "Repeating Songs (12.6%) \u2014 Same songs play repeatedly despite large catalog",
+              "Shuffle Broken (5.4%) \u2014 Shuffle function doesn't randomize properly"
+            ],
+            "ad_supported_listener": [
+              "Pricing (81.0%) \u2014 Free tier limitations block access to discovery features",
+              "Algorithm (6.4%) \u2014 Recommendations fail to diversify; stuck in comfort loop",
+              "Ux (5.4%) \u2014 Confusing navigation and unclear how to browse or search",
+              "Social (4.1%) \u2014 Difficulty sharing/discovering via friends and social features",
+              "Ad Annoyance (56.6%) \u2014 Too many ads interrupt listening and reduce engagement",
+              "Repeating Songs (11.1%) \u2014 Same songs play repeatedly despite large catalog",
+              "Interface Bugs (9.2%) \u2014 App crashes or behaves unexpectedly during exploration"
+            ],
+            "trend_follower": [
+              "Algorithm (39.7%) \u2014 Recommendations fail to diversify; stuck in comfort loop",
+              "Pricing (25.0%) \u2014 Free tier limitations block access to discovery features",
+              "Audio Quality (18.1%) \u2014 Poor sound quality discourages exploring new content",
+              "Social (14.7%) \u2014 Difficulty sharing/discovering via friends and social features",
+              "Irrelevant Recommendations (8.6%) \u2014 Search results and suggestions don't match intent",
+              "Ad Annoyance (4.3%) \u2014 Too many ads interrupt listening and reduce engagement",
+              "Repeating Songs (1.7%) \u2014 Same songs play repeatedly despite large catalog"
+            ]
+          }
+        },
+        "algo_percentages": {
+          "irrelevant_recommendations": 10.2,
+          "none": 48.4,
+          "other": 0.4,
+          "repeating_songs": 39.8,
+          "shuffle_broken": 1.2
+        },
+        "algo_total": 568,
+        "passive_seeker_barrier_pct": 10.6
+      },
+      "synthesis_metadata": {
+        "timestamp": "2026-06-28T20:19:46.475438+00:00",
+        "model": "Llama 3.1-8B",
+        "evidence_count": 23,
+        "live": true,
+        "baseline": true,
+        "generated_at": "2026-06-28T20:19:46.475592+00:00"
+      }
+    },
+    "recommendation_frustrations": {
+      "query_type": "recommendation_frustrations",
+      "title": "Frustrations with Spotify recommendations",
+      "research_question": "What are the most common frustrations with Spotify recommendations?",
+      "status": "ok",
+      "evidence_count": 23,
+      "sources_used": [
+        "forum",
+        "playstore",
+        "reddit"
+      ],
+      "retrieval_mode": "local",
+      "top_evidence": [
+        {
+          "chunk_id": "local_3087",
+          "score": 5.6665737661799325,
+          "text": "Spotify is constantly experimenting with their ui. Just look at the lyrics it went from being music insights with some lyrics to being gone, to returning as a pure lyrics feature. The double function exists only for historical reasons. Before you could listen to recommendations based on your Playlist the only random way to listen to songs was the radio feature. There you could star a song which was added to a special Playlist so you can find all the songs you liked. However that button mainly ex",
+          "source": "reddit",
+          "sentiment": "negative",
+          "doc_id": "3087",
+          "url": "https://www.reddit.com/r/badUIbattles/comments/1afdfox/spotify_wtf/ko9ncth/",
+          "title": "",
+          "timestamp": "2024-01-31 11:28:11.000000"
+        },
+        {
+          "chunk_id": "local_3743",
+          "score": 4.805000583474436,
+          "text": "I started using Spotify 12 years ago. At the time, the internet wasn't so much about custom recommendations yet, if you wanted to discover a new genre, you had to dig for it. Spotify made it so easy, in the way that you simply picked the interested genres and decades, et voil\u00e0: I discovered so much genres I'd have never expected I'd have liked before, and I'm very thankful for this. Though, over the last years, it's been harder and harder to discover new music. My discover weekly is full of song",
+          "source": "forum",
+          "sentiment": "negative",
+          "doc_id": "3743",
+          "url": "https://www.reddit.com/r/spotify/comments/1bwcoug/i_hear_the_same_music_everywhere_spotifys_smart/",
+          "title": "I hear the same music everywhere. Spotify's 'smart' algorithm is blending everyone's playlists into the same one",
+          "timestamp": "2024-04-05 08:16:09.000000"
+        },
+        {
+          "chunk_id": "local_3178",
+          "score": 4.7926174020671075,
+          "text": "I think Spotify has an all around algorithm problem. They've completely killed music discovery for me. No matter what vibe I try to choose, I get Cowboy Carter, Taylor Swift and Sabrina Carpenter thrown in there. And yes, those are all things I listen to a lot. But sometimes I want to discover new songs!! I'm already so annoyed with them taking over my homepage with audio books when I have never once listed to an audiobook on spotify. I just want to discover new music, not listen to the same 5 t",
+          "source": "reddit",
+          "sentiment": "negative",
+          "doc_id": "3178",
+          "url": "https://www.reddit.com/r/popculturechat/comments/1e1dsus/spotify_users_suspect_foul_play_as_sabrina/lcur0fm/",
+          "title": "",
+          "timestamp": "2024-07-12 16:05:34.000000"
+        },
+        {
+          "chunk_id": "local_2218",
+          "score": 4.138922324510142,
+          "text": "Just Started Using Spotify After Years of Downloading Music, Music Recommendations are Terrible and Repetitive, How Can I Change That? Okay so for the last 22 years of my life I have never paid for a subscription and downloaded my Music from you-know-where. I just got Spotify after losing a good chunk of my music archive after I lost my phone, downloaded some of it but I just want the convenience. I used to find music from recommendations from other people and checking out their archives, etc. O",
+          "source": "reddit",
+          "sentiment": "negative",
+          "doc_id": "2218",
+          "url": "https://www.reddit.com/r/spotify/comments/1keg93c/just_started_using_spotify_after_years_of/",
+          "title": "Just Started Using Spotify After Years of Downloading Music, Music Recommendations are Terrible and Repetitive, How Can I Change That?",
+          "timestamp": "2025-05-04 09:58:23.000000"
+        },
+        {
+          "chunk_id": "local_2676",
+          "score": 4.021695417577396,
+          "text": "Discover Weekly showing the same songs and patterns since 2019. I cant stand this anymore Hi. Despite reporting the issue to Spotify in 2019, my Discover Weekly playlist has never recovered. I have been a Spotify premium user since 2018, and the first months I was supe rimpressed by my discover weekly playlist. It was really a source of hidden gems. Slowly, I started to notice, the Discover weekly was quite monotonous though, displaying only sort of alternative/garage/stoner, when I listen to mu",
+          "source": "reddit",
+          "sentiment": "negative",
+          "doc_id": "2676",
+          "url": "https://www.reddit.com/r/truespotify/comments/1kfa7qo/discover_weekly_showing_the_same_songs_and/",
+          "title": "Discover Weekly showing the same songs and patterns since 2019. I cant stand this anymore",
+          "timestamp": "2025-05-05 12:19:58.000000"
+        }
+      ],
+      "executive_summary": [
+        "Frustrations with Spotify recommendations centered around algorithm issues, repetition, and poor user experience.",
+        "User segments affected by these issues include Active Curators, Routine Listeners, and Passive Seekers.",
+        "Root causes of frustration include algorithm problems, repetitive content, and poor user interface."
+      ],
+      "key_findings": [
+        {
+          "title": "Algorithm Issues",
+          "detail": "Users report frustration with Spotify's recommendation algorithm, citing repetitive and irrelevant suggestions.",
+          "evidence_refs": [
+            {
+              "source": "reddit",
+              "sentiment": "negative",
+              "content": "I think Spotify has an all-around algorithm problem. They've completely killed music discovery for me. No matter what vibe I try to choose, I get Cowboy Carter, Taylor Swift and Sabrina Carpenter thrown in there."
+            }
+          ]
+        },
+        {
+          "title": "Repetition in Recommendations",
+          "detail": "Users report receiving repetitive and unoriginal suggestions from Spotify's algorithm.",
+          "evidence_refs": [
+            {
+              "source": "reddit",
+              "sentiment": "negative",
+              "content": "I started using Spotify 12 years ago. At the time, the internet wasn't so much about custom recommendations yet, if you wanted to discover a new genre, you had to dig for it. Spotify made it so easy, in the way that you simply picked the interested genres and decades, et voil\u00e0"
+            }
+          ]
+        },
+        {
+          "title": "Poor User Experience",
+          "detail": "Users report frustration with the user interface, including issues with shuffling and playlist management.",
+          "evidence_refs": [
+            {
+              "source": "reddit",
+              "sentiment": "negative",
+              "content": "Anyone else notice an improvement with iOS app shuffle mode? So I\u2019m assuming it\u2019s universally accepted that Spotify\u2019s previous shuffle mode feature when you listened to a playlist was really bad."
+            }
+          ]
+        }
+      ],
+      "top_quotes": [
+        {
+          "quote": "New widget is stupid! It keeps changing and is distracting. Stay on the last thing I played. I'm not interested in your recommendations.",
+          "source": "playstore",
+          "theme": "Recommendations feel intrusive, not helpful"
+        },
+        {
+          "quote": "I am unable to get songs in queue. Recommendation algorithm not matching my music preferences. Do fix it...I am a premium user",
+          "source": "playstore",
+          "theme": "Algorithm ignores my music preferences"
+        },
+        {
+          "quote": "deciding what song a user can listen to frm your approved songs is againt againt peronal freedom. And this is ilegal and criminal. Spotify should remove that restriction now.",
+          "source": "playstore",
+          "theme": "Spotify pushing AI-generated music into my feed"
+        },
+        {
+          "quote": "The app yhay act like it own the music.It forces itself.Cannot play music you like or repeat and play back.Chooses music for you even if u fo not like.DO NOT USE spotify When driving long distances",
+          "source": "playstore",
+          "theme": "Can't control what plays next"
+        }
+      ],
+      "markdown_report": "# Frustrations with Spotify recommendations\n\n**Research question:** What are the most common frustrations with Spotify recommendations?\n\n## Executive Summary\n\n- Frustrations with Spotify recommendations centered around algorithm issues, repetition, and poor user experience.\n- User segments affected by these issues include Active Curators, Routine Listeners, and Passive Seekers.\n- Root causes of frustration include algorithm problems, repetitive content, and poor user interface.\n\n## Key Findings\n\n### Algorithm Issues\n\nUsers report frustration with Spotify's recommendation algorithm, citing repetitive and irrelevant suggestions.\n\n### Repetition in Recommendations\n\nUsers report receiving repetitive and unoriginal suggestions from Spotify's algorithm.\n\n### Poor User Experience\n\nUsers report frustration with the user interface, including issues with shuffling and playlist management.\n\n\n## What Users Say\n\n> \"I think Spotify has an all-around algorithm problem. They've completely killed music discovery for me. No matter what vibe I try to choose, I get Cowboy Carter, Taylor Swift and Sabrina Carpenter thrown in there. And yes, those are all things I listen to a lot. But sometimes I want something entirely different.\" \u2014 *reddit*\n\n> \"Spotify gives you six different playlists, the algorithm is intentionally set up to to put the different things you listen to into six different genres and go from there. It's never been confused when I was switching between Grandpa metal, dance pop, K-pop, video game covers, indie rock and goth metal, it correctly put them in the different playlists with no issue.\" \u2014 *reddit*\n\n> \"I started using Spotify 12 years ago. At the time, the internet wasn't so much about custom recommendations yet, if you wanted to discover a new genre, you had to dig for it. Spotify made it so easy, in the way that you simply picked the interested genres and decades, et voil\u00e0\" \u2014 *reddit*\n\n> \"Anyone else notice an improvement with iOS app shuffle mode? So I\u2019m assuming it\u2019s universally accepted that Spotify\u2019s previous shuffle mode feature when you listened to a playlist was really bad.\" \u2014 *reddit*\n",
+      "synthesis_mode": "groq",
+      "stats": {
+        "total_reviews_analyzed": 4225,
+        "fully_categorized_reviews": 3445,
+        "repetitive_listening_cohort_size": 300,
+        "total_frustrated_count": 1077,
+        "cohort_percentages": {
+          "frustration": {
+            "repeating_songs": 91.7,
+            "shuffle_broken": 8.3
+          },
+          "segment": {
+            "active_curator": 19.0,
+            "ad_supported_listener": 21.3,
+            "passive_seeker": 38.0,
+            "routine_listener": 21.0,
+            "trend_follower": 0.7
+          },
+          "theme": {
+            "algorithm": 77.7,
+            "audio_quality": 0.7,
+            "other": 0.3,
+            "pricing": 13.0,
+            "ux": 8.3
+          },
+          "jtbd": {
+            "active_discovery": 41.0,
+            "none": 0.7,
+            "passive_mood_match": 15.3,
+            "routine_listening": 42.7,
+            "social_sharing": 0.3
+          },
+          "source": {
+            "appstore": 11.0,
+            "forum": 0.3,
+            "playstore": 31.0,
+            "reddit": 57.7
+          }
+        },
+        "full_percentages": {
+          "frustration": {
+            "ad_annoyance": 31.5,
+            "audio_quality": 0.1,
+            "interface_bugs": 31.6,
+            "irrelevant_recommendations": 9.0,
+            "repeating_songs": 25.5,
+            "shuffle_broken": 2.3
+          },
+          "segment": {
+            "active_curator": 16.9,
+            "ad_supported_listener": 18.1,
+            "other": 16.2,
+            "passive_seeker": 31.2,
+            "routine_listener": 13.6,
+            "trend_follower": 4.0
+          },
+          "theme": {
+            "algorithm": 16.5,
+            "audio_quality": 4.7,
+            "other": 44.3,
+            "pricing": 16.3,
+            "social": 7.8,
+            "ux": 10.5
+          },
+          "jtbd": {
+            "active_discovery": 16.7,
+            "none": 36.1,
+            "other": 0.2,
+            "passive_mood_match": 24.4,
+            "routine_listening": 15.6,
+            "social_sharing": 7.1
+          },
+          "source": {
+            "appstore": 15.1,
+            "forum": 5.6,
+            "playstore": 38.7,
+            "reddit": 40.6
+          },
+          "segment_frustration": {
+            "passive_seeker": {
+              "segment_size": 1074,
+              "frustrated_count": 164,
+              "frustrations": [
+                {
+                  "name": "Repeating Songs",
+                  "count": 111,
+                  "percentage": 67.7
+                },
+                {
+                  "name": "Irrelevant Recommendations",
+                  "count": 33,
+                  "percentage": 20.1
+                },
+                {
+                  "name": "Interface Bugs",
+                  "count": 15,
+                  "percentage": 9.1
+                },
+                {
+                  "name": "Shuffle Broken",
+                  "count": 3,
+                  "percentage": 1.8
+                },
+                {
+                  "name": "Ad Annoyance",
+                  "count": 2,
+                  "percentage": 1.2
+                }
+              ]
+            },
+            "active_curator": {
+              "segment_size": 583,
+              "frustrated_count": 123,
+              "frustrations": [
+                {
+                  "name": "Repeating Songs",
+                  "count": 54,
+                  "percentage": 43.9
+                },
+                {
+                  "name": "Irrelevant Recommendations",
+                  "count": 34,
+                  "percentage": 27.6
+                },
+                {
+                  "name": "Interface Bugs",
+                  "count": 32,
+                  "percentage": 26.0
+                },
+                {
+                  "name": "Shuffle Broken",
+                  "count": 3,
+                  "percentage": 2.4
+                }
+              ]
+            },
+            "routine_listener": {
+              "segment_size": 468,
+              "frustrated_count": 275,
+              "frustrations": [
+                {
+                  "name": "Interface Bugs",
+                  "count": 208,
+                  "percentage": 75.6
+                },
+                {
+                  "name": "Repeating Songs",
+                  "count": 44,
+                  "percentage": 16.0
+                },
+                {
+                  "name": "Shuffle Broken",
+                  "count": 19,
+                  "percentage": 6.9
+                },
+                {
+                  "name": "Irrelevant Recommendations",
+                  "count": 2,
+                  "percentage": 0.7
+                },
+                {
+                  "name": "Ad Annoyance",
+                  "count": 2,
+                  "percentage": 0.7
+                }
+              ]
+            },
+            "trend_follower": {
+              "segment_size": 139,
+              "frustrated_count": 19,
+              "frustrations": [
+                {
+                  "name": "Irrelevant Recommendations",
+                  "count": 10,
+                  "percentage": 52.6
+                },
+                {
+                  "name": "Ad Annoyance",
+                  "count": 5,
+                  "percentage": 26.3
+                },
+                {
+                  "name": "Repeating Songs",
+                  "count": 2,
+                  "percentage": 10.5
+                },
+                {
+                  "name": "Interface Bugs",
+                  "count": 1,
+                  "percentage": 5.3
+                },
+                {
+                  "name": "Audio Quality",
+                  "count": 1,
+                  "percentage": 5.3
+                }
+              ]
+            },
+            "ad_supported_listener": {
+              "segment_size": 622,
+              "frustrated_count": 462,
+              "frustrations": [
+                {
+                  "name": "Ad Annoyance",
+                  "count": 328,
+                  "percentage": 71.0
+                },
+                {
+                  "name": "Repeating Songs",
+                  "count": 64,
+                  "percentage": 13.9
+                },
+                {
+                  "name": "Interface Bugs",
+                  "count": 53,
+                  "percentage": 11.5
+                },
+                {
+                  "name": "Irrelevant Recommendations",
+                  "count": 17,
+                  "percentage": 3.7
+                }
+              ]
+            }
+          },
+          "discovery_failure_by_segment": {
+            "passive_seeker": [
+              "Algorithm (48.0%) \u2014 Recommendations fail to diversify; stuck in comfort loop",
+              "Social (28.3%) \u2014 Difficulty sharing/discovering via friends and social features",
+              "Audio Quality (13.3%) \u2014 Poor sound quality discourages exploring new content",
+              "Pricing (5.1%) \u2014 Free tier limitations block access to discovery features",
+              "Repeating Songs (24.6%) \u2014 Same songs play repeatedly despite large catalog",
+              "Irrelevant Recommendations (7.3%) \u2014 Search results and suggestions don't match intent",
+              "Interface Bugs (3.3%) \u2014 App crashes or behaves unexpectedly during exploration"
+            ],
+            "active_curator": [
+              "Algorithm (58.9%) \u2014 Recommendations fail to diversify; stuck in comfort loop",
+              "Social (20.0%) \u2014 Difficulty sharing/discovering via friends and social features",
+              "Ux (13.3%) \u2014 Confusing navigation and unclear how to browse or search",
+              "Audio Quality (4.7%) \u2014 Poor sound quality discourages exploring new content",
+              "Repeating Songs (15.0%) \u2014 Same songs play repeatedly despite large catalog",
+              "Irrelevant Recommendations (9.4%) \u2014 Search results and suggestions don't match intent",
+              "Interface Bugs (8.9%) \u2014 App crashes or behaves unexpectedly during exploration"
+            ],
+            "routine_listener": [
+              "Ux (63.7%) \u2014 Confusing navigation and unclear how to browse or search",
+              "Algorithm (15.7%) \u2014 Recommendations fail to diversify; stuck in comfort loop",
+              "Audio Quality (11.4%) \u2014 Poor sound quality discourages exploring new content",
+              "Pricing (6.6%) \u2014 Free tier limitations block access to discovery features",
+              "Interface Bugs (59.4%) \u2014 App crashes or behaves unexpectedly during exploration",
+              "Repeating Songs (12.6%) \u2014 Same songs play repeatedly despite large catalog",
+              "Shuffle Broken (5.4%) \u2014 Shuffle function doesn't randomize properly"
+            ],
+            "ad_supported_listener": [
+              "Pricing (81.0%) \u2014 Free tier limitations block access to discovery features",
+              "Algorithm (6.4%) \u2014 Recommendations fail to diversify; stuck in comfort loop",
+              "Ux (5.4%) \u2014 Confusing navigation and unclear how to browse or search",
+              "Social (4.1%) \u2014 Difficulty sharing/discovering via friends and social features",
+              "Ad Annoyance (56.6%) \u2014 Too many ads interrupt listening and reduce engagement",
+              "Repeating Songs (11.1%) \u2014 Same songs play repeatedly despite large catalog",
+              "Interface Bugs (9.2%) \u2014 App crashes or behaves unexpectedly during exploration"
+            ],
+            "trend_follower": [
+              "Algorithm (39.7%) \u2014 Recommendations fail to diversify; stuck in comfort loop",
+              "Pricing (25.0%) \u2014 Free tier limitations block access to discovery features",
+              "Audio Quality (18.1%) \u2014 Poor sound quality discourages exploring new content",
+              "Social (14.7%) \u2014 Difficulty sharing/discovering via friends and social features",
+              "Irrelevant Recommendations (8.6%) \u2014 Search results and suggestions don't match intent",
+              "Ad Annoyance (4.3%) \u2014 Too many ads interrupt listening and reduce engagement",
+              "Repeating Songs (1.7%) \u2014 Same songs play repeatedly despite large catalog"
+            ]
+          }
+        },
+        "algo_percentages": {
+          "irrelevant_recommendations": 10.2,
+          "none": 48.4,
+          "other": 0.4,
+          "repeating_songs": 39.8,
+          "shuffle_broken": 1.2
+        },
+        "algo_total": 568,
+        "passive_seeker_barrier_pct": 10.6
+      },
+      "synthesis_metadata": {
+        "timestamp": "2026-06-28T20:20:29.642595+00:00",
+        "model": "Llama 3.1-8B",
+        "evidence_count": 23,
+        "live": true,
+        "baseline": true,
+        "generated_at": "2026-06-28T20:20:29.643617+00:00"
+      }
+    },
+    "listening_behaviors": {
+      "query_type": "listening_behaviors",
+      "title": "Listening behaviors users are trying to achieve",
+      "research_question": "What listening behaviors are users trying to achieve?",
+      "status": "ok",
+      "evidence_count": 24,
+      "sources_used": [
+        "forum",
+        "playstore",
+        "reddit"
+      ],
+      "retrieval_mode": "local",
+      "top_evidence": [
+        {
+          "chunk_id": "local_2450",
+          "score": 4.931030037064208,
+          "text": "Has Spotify\u2019s radio algorithm changed? Just to preface I listen to a lot of music with a fairly big variance in genres and stuff Over the last few months I\u2019ve noticed my Spotify radios of playlists and artists have become suuuuuuper stale. There\u2019s several songs that i keep finding repeatedly on radios completely unrelated to that genre of song (most obvious example i\u2019ve found just now is american football on my death metal playlist). Has the algorithm changed recently or am i just going crazy an",
+          "source": "reddit",
+          "sentiment": "negative",
+          "doc_id": "2450",
+          "url": "https://www.reddit.com/r/spotify/comments/lk5c8a/has_spotifys_radio_algorithm_changed/",
+          "title": "Has Spotify\u2019s radio algorithm changed?",
+          "timestamp": "2021-02-15 04:09:59.000000"
+        },
+        {
+          "chunk_id": "local_2461",
+          "score": 3.682584464275268,
+          "text": "Music recommending/recognizing algorithm Hi guys ! i'm just starting to approach to ML so forgive me if my question is redundant or just stupid. For a uni project work i have to idealistically create an application without developing it; since i hate the way Spotify makes playlist/suggests music for me i thought about an application that aims to solve this problem. Example: i listen to 10 songs from 3 completely different genres; somehow those songs has the same vibe attach to it. Let's assume t",
+          "source": "reddit",
+          "sentiment": "negative",
+          "doc_id": "2461",
+          "url": "https://www.reddit.com/r/MLQuestions/comments/n624sa/music_recommendingrecognizing_algorithm/",
+          "title": "Music recommending/recognizing algorithm",
+          "timestamp": "2021-05-06 07:57:20.000000"
+        },
+        {
+          "chunk_id": "local_3658",
+          "score": 3.682584464275268,
+          "text": "I'm frustrated with the repetitive playlists and song recommendations on Spotify. When I search for mood playlists, I find that they're dominated by songs I've already liked, which gets boring. I'm eager to discover new music, but it feels like I'm stuck in a loop, listening to the same 400 songs I've liked before. User-generated playlists aren't much help either, as they often seem to be filled with promoted tracks. I remember enjoying Spotify more when I first joined, but after three months, t",
+          "source": "forum",
+          "sentiment": "negative",
+          "doc_id": "3658",
+          "url": "https://www.reddit.com/r/truespotify/comments/1h5spfk/tired_of_recommended_playlists_and_songs_what/",
+          "title": "Tired of recommended playlists and songs. What Should I do?",
+          "timestamp": "2024-12-03 17:23:16.000000"
+        },
+        {
+          "chunk_id": "local_2136",
+          "score": 3.682584464275268,
+          "text": "First listen Hi guys, so this is my first ever post on Reddit, but I first discovered this band in late 2019, during the early COVID era. Back then, I wasn't allowed to listen to certain music being 13 and having strict parents. I was finding my way into indie because for some odd reason my mom was ok with it, I eventually put a playlist from spotify called \"my life is a movie\" which led me to hers, I didnt know about their death right away till I eventually fell in love with the band and wanted",
+          "source": "reddit",
+          "sentiment": "positive",
+          "doc_id": "2136",
+          "url": "https://www.reddit.com/r/thatbandofhers/comments/1koohzi/first_listen/",
+          "title": "First listen",
+          "timestamp": "2025-05-17 08:54:04.000000"
+        },
+        {
+          "chunk_id": "local_2679",
+          "score": 3.682584464275268,
+          "text": "Happy Cakeday, r/spotifyplaylist! Today you're 6 Let's look back at some memorable moments and interesting insights from last year. **Your top 10 posts:** * \"[\\[request\\] I'm going on a date tommorow and I'm scared he will pass me the aux because all I have been listening to during quarantine is One Direction. Can someone give me a playlist that has a chill vibe to it?]( by [u/angieisamess]( * \"[\\[REQUEST\\] kinda a weird request but I love the discovery weekly playlist that Spotify makes for eac",
+          "source": "reddit",
+          "sentiment": "positive",
+          "doc_id": "2679",
+          "url": "https://www.reddit.com/r/spotifyplaylist/comments/kgtlqc/happy_cakeday_rspotifyplaylist_today_youre_6/",
+          "title": "Happy Cakeday, r/spotifyplaylist! Today you're 6",
+          "timestamp": "2020-12-20 13:00:19.000000"
+        }
+      ],
+      "executive_summary": [
+        "Users are frustrated with Spotify's algorithmic services, citing repetitive playlists and lack of music discovery.",
+        "Active discovery and mood listening are top jobs-to-be-done, with users seeking new music and genres.",
+        "Users are experiencing issues with routine listening, citing repetitive playlists and algorithmic errors."
+      ],
+      "key_findings": [
+        {
+          "title": "Users are frustrated with Spotify's algorithmic services",
+          "detail": "Users report experiencing repetitive playlists and a lack of music discovery, leading to frustration and dissatisfaction with the app.",
+          "evidence_refs": [
+            "Of the 3445 AI-categorized reviews, 568 reviews (16.5%) mention issues with Spotify's algorithmic services."
+          ]
+        },
+        {
+          "title": "Active discovery is a top Jobs-To-Be-Done",
+          "detail": "Users seek new music and genres, but are often disappointed with Spotify's algorithmic recommendations.",
+          "evidence_refs": [
+            "Of the 3445 AI-categorized reviews, 575 reviews (16.7%) mention active discovery as a top job-to-be-done."
+          ]
+        },
+        {
+          "title": "Routine listening is hindered by algorithmic errors",
+          "detail": "Users report experiencing repetitive playlists and algorithmic errors, making it difficult to enjoy routine listening.",
+          "evidence_refs": [
+            "Of the 3445 AI-categorized reviews, 361 reviews (10.5%) mention issues with routine listening."
+          ]
+        }
+      ],
+      "top_quotes": [
+        {
+          "quote": "I love Spotify I literally listen to it every day. I just don't like they ads like I get it in order for no ads we have to get premium. but sometimes I don't like how I'm only able to skip certain amount of songs and other times I get 8 ads in a row I just want to listen to my music not adds.",
+          "source": "playstore",
+          "theme": "Passive listener: wants music without friction"
+        },
+        {
+          "quote": "I love Spotify because you can find basically every song, you can add your own songs, and it has a few ads once in a while, and you can follow your friends to make a playlist together \ud83d\ude04",
+          "source": "playstore",
+          "theme": "Active curator: invests time building playlists"
+        },
+        {
+          "quote": "Yoy algorythm sucks. It,s the same songs ovet and over again. I have a 44 hour playlist that is not on shuffle. All I hear are the same selection of songs that barely scratch the eclectic mix if music I like to listen to. Fix the algorythm Spotify, or get rid of it.",
+          "source": "playstore",
+          "theme": "Comfort listener: trapped with the same songs"
+        },
+        {
+          "quote": "I love Spotify as I can ofc listen to music and add music with my friends and blah blah blah but it's that I can't download the songs or playlists without premium. and as I'm a minor I can buy premium and as a Asian I'd get beaten with a chappal if I ask premium. so sad. that's why 3 stars.",
+          "source": "playstore",
+          "theme": "Social listener: shares music with friends"
+        }
+      ],
+      "recommended_segment": "Passive Seekers and Active Curators",
+      "markdown_report": "# Listening behaviors users are trying to achieve\n\n**Research question:** What listening behaviors are users trying to achieve?\n\n## Executive Summary\n\n- Users are frustrated with Spotify's algorithmic services, citing repetitive playlists and lack of music discovery.\n- Active discovery and mood listening are top jobs-to-be-done, with users seeking new music and genres.\n- Users are experiencing issues with routine listening, citing repetitive playlists and algorithmic errors.\n\n## Key Findings\n\n### Users are frustrated with Spotify's algorithmic services\n\nUsers report experiencing repetitive playlists and a lack of music discovery, leading to frustration and dissatisfaction with the app.\n\n### Active discovery is a top Jobs-To-Be-Done\n\nUsers seek new music and genres, but are often disappointed with Spotify's algorithmic recommendations.\n\n### Routine listening is hindered by algorithmic errors\n\nUsers report experiencing repetitive playlists and algorithmic errors, making it difficult to enjoy routine listening.\n\n\n## What Users Say\n\n> \"I think Spotify has an all around algorithm problem. They've completely killed music discovery for me.\" \u2014 *Mood Listening_1 (reddit, Sentiment: negative)*\n\n> \"The find similar song algorithm in Amazon music is crap compared with Spotify\" \u2014 *Active Discovery_1 (reddit, Sentiment: negative)*\n\n> \"Spotify gives you six different playlists, the algorithm is intentionally set up to put the different things you listen to into six different genres and go from there.\" \u2014 *Routine Listening_1 (reddit, Sentiment: negative)*\n\n**Most affected segment:** Passive Seekers and Active Curators\n",
+      "synthesis_mode": "groq",
+      "stats": {
+        "total_reviews_analyzed": 4225,
+        "fully_categorized_reviews": 3445,
+        "repetitive_listening_cohort_size": 300,
+        "total_frustrated_count": 1077,
+        "cohort_percentages": {
+          "frustration": {
+            "repeating_songs": 91.7,
+            "shuffle_broken": 8.3
+          },
+          "segment": {
+            "active_curator": 19.0,
+            "ad_supported_listener": 21.3,
+            "passive_seeker": 38.0,
+            "routine_listener": 21.0,
+            "trend_follower": 0.7
+          },
+          "theme": {
+            "algorithm": 77.7,
+            "audio_quality": 0.7,
+            "other": 0.3,
+            "pricing": 13.0,
+            "ux": 8.3
+          },
+          "jtbd": {
+            "active_discovery": 41.0,
+            "none": 0.7,
+            "passive_mood_match": 15.3,
+            "routine_listening": 42.7,
+            "social_sharing": 0.3
+          },
+          "source": {
+            "appstore": 11.0,
+            "forum": 0.3,
+            "playstore": 31.0,
+            "reddit": 57.7
+          }
+        },
+        "full_percentages": {
+          "frustration": {
+            "ad_annoyance": 31.5,
+            "audio_quality": 0.1,
+            "interface_bugs": 31.6,
+            "irrelevant_recommendations": 9.0,
+            "repeating_songs": 25.5,
+            "shuffle_broken": 2.3
+          },
+          "segment": {
+            "active_curator": 16.9,
+            "ad_supported_listener": 18.1,
+            "other": 16.2,
+            "passive_seeker": 31.2,
+            "routine_listener": 13.6,
+            "trend_follower": 4.0
+          },
+          "theme": {
+            "algorithm": 16.5,
+            "audio_quality": 4.7,
+            "other": 44.3,
+            "pricing": 16.3,
+            "social": 7.8,
+            "ux": 10.5
+          },
+          "jtbd": {
+            "active_discovery": 16.7,
+            "none": 36.1,
+            "other": 0.2,
+            "passive_mood_match": 24.4,
+            "routine_listening": 15.6,
+            "social_sharing": 7.1
+          },
+          "source": {
+            "appstore": 15.1,
+            "forum": 5.6,
+            "playstore": 38.7,
+            "reddit": 40.6
+          },
+          "segment_frustration": {
+            "passive_seeker": {
+              "segment_size": 1074,
+              "frustrated_count": 164,
+              "frustrations": [
+                {
+                  "name": "Repeating Songs",
+                  "count": 111,
+                  "percentage": 67.7
+                },
+                {
+                  "name": "Irrelevant Recommendations",
+                  "count": 33,
+                  "percentage": 20.1
+                },
+                {
+                  "name": "Interface Bugs",
+                  "count": 15,
+                  "percentage": 9.1
+                },
+                {
+                  "name": "Shuffle Broken",
+                  "count": 3,
+                  "percentage": 1.8
+                },
+                {
+                  "name": "Ad Annoyance",
+                  "count": 2,
+                  "percentage": 1.2
+                }
+              ]
+            },
+            "active_curator": {
+              "segment_size": 583,
+              "frustrated_count": 123,
+              "frustrations": [
+                {
+                  "name": "Repeating Songs",
+                  "count": 54,
+                  "percentage": 43.9
+                },
+                {
+                  "name": "Irrelevant Recommendations",
+                  "count": 34,
+                  "percentage": 27.6
+                },
+                {
+                  "name": "Interface Bugs",
+                  "count": 32,
+                  "percentage": 26.0
+                },
+                {
+                  "name": "Shuffle Broken",
+                  "count": 3,
+                  "percentage": 2.4
+                }
+              ]
+            },
+            "routine_listener": {
+              "segment_size": 468,
+              "frustrated_count": 275,
+              "frustrations": [
+                {
+                  "name": "Interface Bugs",
+                  "count": 208,
+                  "percentage": 75.6
+                },
+                {
+                  "name": "Repeating Songs",
+                  "count": 44,
+                  "percentage": 16.0
+                },
+                {
+                  "name": "Shuffle Broken",
+                  "count": 19,
+                  "percentage": 6.9
+                },
+                {
+                  "name": "Irrelevant Recommendations",
+                  "count": 2,
+                  "percentage": 0.7
+                },
+                {
+                  "name": "Ad Annoyance",
+                  "count": 2,
+                  "percentage": 0.7
+                }
+              ]
+            },
+            "trend_follower": {
+              "segment_size": 139,
+              "frustrated_count": 19,
+              "frustrations": [
+                {
+                  "name": "Irrelevant Recommendations",
+                  "count": 10,
+                  "percentage": 52.6
+                },
+                {
+                  "name": "Ad Annoyance",
+                  "count": 5,
+                  "percentage": 26.3
+                },
+                {
+                  "name": "Repeating Songs",
+                  "count": 2,
+                  "percentage": 10.5
+                },
+                {
+                  "name": "Interface Bugs",
+                  "count": 1,
+                  "percentage": 5.3
+                },
+                {
+                  "name": "Audio Quality",
+                  "count": 1,
+                  "percentage": 5.3
+                }
+              ]
+            },
+            "ad_supported_listener": {
+              "segment_size": 622,
+              "frustrated_count": 462,
+              "frustrations": [
+                {
+                  "name": "Ad Annoyance",
+                  "count": 328,
+                  "percentage": 71.0
+                },
+                {
+                  "name": "Repeating Songs",
+                  "count": 64,
+                  "percentage": 13.9
+                },
+                {
+                  "name": "Interface Bugs",
+                  "count": 53,
+                  "percentage": 11.5
+                },
+                {
+                  "name": "Irrelevant Recommendations",
+                  "count": 17,
+                  "percentage": 3.7
+                }
+              ]
+            }
+          },
+          "discovery_failure_by_segment": {
+            "passive_seeker": [
+              "Algorithm (48.0%) \u2014 Recommendations fail to diversify; stuck in comfort loop",
+              "Social (28.3%) \u2014 Difficulty sharing/discovering via friends and social features",
+              "Audio Quality (13.3%) \u2014 Poor sound quality discourages exploring new content",
+              "Pricing (5.1%) \u2014 Free tier limitations block access to discovery features",
+              "Repeating Songs (24.6%) \u2014 Same songs play repeatedly despite large catalog",
+              "Irrelevant Recommendations (7.3%) \u2014 Search results and suggestions don't match intent",
+              "Interface Bugs (3.3%) \u2014 App crashes or behaves unexpectedly during exploration"
+            ],
+            "active_curator": [
+              "Algorithm (58.9%) \u2014 Recommendations fail to diversify; stuck in comfort loop",
+              "Social (20.0%) \u2014 Difficulty sharing/discovering via friends and social features",
+              "Ux (13.3%) \u2014 Confusing navigation and unclear how to browse or search",
+              "Audio Quality (4.7%) \u2014 Poor sound quality discourages exploring new content",
+              "Repeating Songs (15.0%) \u2014 Same songs play repeatedly despite large catalog",
+              "Irrelevant Recommendations (9.4%) \u2014 Search results and suggestions don't match intent",
+              "Interface Bugs (8.9%) \u2014 App crashes or behaves unexpectedly during exploration"
+            ],
+            "routine_listener": [
+              "Ux (63.7%) \u2014 Confusing navigation and unclear how to browse or search",
+              "Algorithm (15.7%) \u2014 Recommendations fail to diversify; stuck in comfort loop",
+              "Audio Quality (11.4%) \u2014 Poor sound quality discourages exploring new content",
+              "Pricing (6.6%) \u2014 Free tier limitations block access to discovery features",
+              "Interface Bugs (59.4%) \u2014 App crashes or behaves unexpectedly during exploration",
+              "Repeating Songs (12.6%) \u2014 Same songs play repeatedly despite large catalog",
+              "Shuffle Broken (5.4%) \u2014 Shuffle function doesn't randomize properly"
+            ],
+            "ad_supported_listener": [
+              "Pricing (81.0%) \u2014 Free tier limitations block access to discovery features",
+              "Algorithm (6.4%) \u2014 Recommendations fail to diversify; stuck in comfort loop",
+              "Ux (5.4%) \u2014 Confusing navigation and unclear how to browse or search",
+              "Social (4.1%) \u2014 Difficulty sharing/discovering via friends and social features",
+              "Ad Annoyance (56.6%) \u2014 Too many ads interrupt listening and reduce engagement",
+              "Repeating Songs (11.1%) \u2014 Same songs play repeatedly despite large catalog",
+              "Interface Bugs (9.2%) \u2014 App crashes or behaves unexpectedly during exploration"
+            ],
+            "trend_follower": [
+              "Algorithm (39.7%) \u2014 Recommendations fail to diversify; stuck in comfort loop",
+              "Pricing (25.0%) \u2014 Free tier limitations block access to discovery features",
+              "Audio Quality (18.1%) \u2014 Poor sound quality discourages exploring new content",
+              "Social (14.7%) \u2014 Difficulty sharing/discovering via friends and social features",
+              "Irrelevant Recommendations (8.6%) \u2014 Search results and suggestions don't match intent",
+              "Ad Annoyance (4.3%) \u2014 Too many ads interrupt listening and reduce engagement",
+              "Repeating Songs (1.7%) \u2014 Same songs play repeatedly despite large catalog"
+            ]
+          }
+        },
+        "algo_percentages": {
+          "irrelevant_recommendations": 10.2,
+          "none": 48.4,
+          "other": 0.4,
+          "repeating_songs": 39.8,
+          "shuffle_broken": 1.2
+        },
+        "algo_total": 568,
+        "passive_seeker_barrier_pct": 10.6
+      },
+      "synthesis_metadata": {
+        "timestamp": "2026-06-28T20:21:18.338649+00:00",
+        "model": "Llama 3.1-8B",
+        "evidence_count": 24,
+        "live": true,
+        "baseline": true,
+        "generated_at": "2026-06-28T20:21:18.339643+00:00"
+      }
+    },
+    "repeat_listening": {
+      "query_type": "repeat_listening",
+      "title": "Why users repeat the same content",
+      "research_question": "What causes users to repeatedly listen to the same content?",
+      "status": "ok",
+      "evidence_count": 23,
+      "sources_used": [
+        "forum",
+        "playstore",
+        "reddit"
+      ],
+      "retrieval_mode": "local",
+      "top_evidence": [
+        {
+          "chunk_id": "local_3239",
+          "score": 6.003914575828705,
+          "text": "1. \\*Mix up the music\\*: Spotify should change its algorithm to play a wider variety of songs, so you don't hear the same ones over and over. 2. \\*Give users more control\\*: Let users tell Spotify what they like and don't like, and adjust the settings to play more new music or less repetition. 3. \\*Fix the cache\\*: Make sure Spotify's caching system doesn't get stuck in a loop, so you hear fresh music and not the same old songs. 4. \\*Be transparent\\*: Spotify should tell users what's going on wi",
+          "source": "reddit",
+          "sentiment": "negative",
+          "doc_id": "3239",
+          "url": "https://www.reddit.com/r/Music/comments/1e5qshe/what_the_hell_is_wrong_with_spotifys_algorithm/ldqnkjj/",
+          "title": "",
+          "timestamp": "2024-07-18 07:49:30.000000"
+        },
+        {
+          "chunk_id": "local_2517",
+          "score": 5.442579039851502,
+          "text": "Spotify getting repetitive Is it a problem on my side or is there a feedback loop in Spotify's current state? I keep having the same damn songs played over and over again when I let Spotify \"autoplay\", even the ones I'm hiding from the list, they keep coming back! It wasn't happening before and I kept discovering new music, that's why I was on Spotify in the first place. Now it's like 95% of songs I already know/liked and the other 5% is discovering from artists I already know. And it's not even",
+          "source": "reddit",
+          "sentiment": "negative",
+          "doc_id": "2517",
+          "url": "https://www.reddit.com/r/truespotify/comments/12xo8yu/spotify_getting_repetitive/",
+          "title": "Spotify getting repetitive",
+          "timestamp": "2023-04-24 16:29:05.000000"
+        },
+        {
+          "chunk_id": "local_3743",
+          "score": 4.938153352987926,
+          "text": "I started using Spotify 12 years ago. At the time, the internet wasn't so much about custom recommendations yet, if you wanted to discover a new genre, you had to dig for it. Spotify made it so easy, in the way that you simply picked the interested genres and decades, et voil\u00e0: I discovered so much genres I'd have never expected I'd have liked before, and I'm very thankful for this. Though, over the last years, it's been harder and harder to discover new music. My discover weekly is full of song",
+          "source": "forum",
+          "sentiment": "negative",
+          "doc_id": "3743",
+          "url": "https://www.reddit.com/r/spotify/comments/1bwcoug/i_hear_the_same_music_everywhere_spotifys_smart/",
+          "title": "I hear the same music everywhere. Spotify's 'smart' algorithm is blending everyone's playlists into the same one",
+          "timestamp": "2024-04-05 08:16:09.000000"
+        },
+        {
+          "chunk_id": "local_3220",
+          "score": 4.938153352987926,
+          "text": "Spotify's algorithm is just skewed. When I listen to an album and then let Spotify pick songs for me after the album is over, it's almost ALWAYS the same few songs it suggests to me. I can't tell you how often Periscope by Andromeda was suggested to me. Or Walls by Redemption. Great songs of course, but I don't have to hear them EVERY TIME I've finished another album! I think Periscope even made last year's top 10 played songs on my Spotify due to their own algorithm ...",
+          "source": "reddit",
+          "sentiment": "positive",
+          "doc_id": "3220",
+          "url": "https://www.reddit.com/r/Dreamtheater/comments/1h5ask7/voices_does_it_or_does_it_not_get_the_love/m0664yc/",
+          "title": "",
+          "timestamp": "2024-12-03 08:01:45.000000"
+        },
+        {
+          "chunk_id": "local_3760",
+          "score": 4.938153352987926,
+          "text": "Heya! I am a 28M in Western Canada. I am lucky enough to be able to listen to music while I work, but I find at this point I am basically listening to my same old tastes over and over again. What better way to expand my tastes then through getting song recommendations from random people online? Here are a few of mine to start things off: \u30af\u3099\u30c3\u30c8\u3099\u30cf\u3099\u30a4 (Goodbye) by Toe. A math rock song that both empathizes the great instrumental rhythms the genre is known for, and even has what I would consider a str",
+          "source": "forum",
+          "sentiment": "positive",
+          "doc_id": "3760",
+          "url": "https://www.reddit.com/r/r4r/comments/1ajrt2m/28_m4r_online_seeking_to_expand_music_tastes_with/",
+          "title": "28 [M4R] Online - Seeking to expand music tastes with fellow music enjoyers!",
+          "timestamp": "2024-02-05 21:15:20.000000"
+        }
+      ],
+      "executive_summary": [
+        "Repeat listening persists due to system causes (algorithmic limitations) and user habit causes (comfort zones).",
+        "Algorithmic limitations contribute to repetition, while user habits reinforce familiarity and comfort with known music.",
+        "Users want discovery but often settle for familiarity, indicating a need for improved algorithmic recommendations."
+      ],
+      "key_findings": [
+        {
+          "title": "System Causes: Algorithmic Limitations",
+          "detail": "Users experience repetition due to algorithmic biases, such as over-reliance on familiarity and neglect of discovery opportunities.",
+          "evidence_refs": "Quote [Repeat Loop_1] (Source: reddit, Sentiment: negative)"
+        },
+        {
+          "title": "User Habit Causes: Comfort Zones",
+          "detail": "Users tend to stick with familiar artists and genres, creating comfort zones that lead to repetition and reduced discovery.",
+          "evidence_refs": "Quote [Comfort Zone_1] (Source: reddit, Sentiment: positive)"
+        },
+        {
+          "title": "Insufficient User Control",
+          "detail": "Lack of user control over algorithmic suggestions and playlist curation contributes to repetition and decreased discovery.",
+          "evidence_refs": "Quote [14] (Source: playstore, Sentiment: neutral)"
+        }
+      ],
+      "top_quotes": [
+        {
+          "quote": "incredibly lagging. There is no way to filter out ai produced content. And why introduce the DJ feature that only wastes water and pollutes, just to deliver a playlist that is not better than the already existing algorithms, with which I mean that both suggest the same 40/50 songs.",
+          "source": "playstore",
+          "theme": "Same 50 songs on every playlist"
+        },
+        {
+          "quote": "Yoy algorythm sucks. It,s the same songs ovet and over again. I have a 44 hour playlist that is not on shuffle. All I hear are the same selection of songs that barely scratch the eclectic mix if music I like to listen to. Fix the algorythm Spotify, or get rid of it.",
+          "source": "playstore",
+          "theme": "Shuffle plays the same 30 songs"
+        },
+        {
+          "quote": "Fun fact. Spotify\u2019s shuffle algorithm is trash. It prioritizes songs you\u2019ve listened to recently and also overall popular songs. Go in and clear your cache in the app occasionally. I went from hearing the same couple of songs over and over to hearing music that I\u2019d forgotten I\u2019d added to my playlist.",
+          "source": "reddit",
+          "theme": "Algorithm never surfaces anything new"
+        }
+      ],
+      "recommended_segment": "Passive Seekers and Routine Listeners, who tend to stick with familiar artists and genres.",
+      "markdown_report": "# Why users repeat the same content\n\n**Research question:** What causes users to repeatedly listen to the same content?\n\n## Executive Summary\n\n- Repeat listening persists due to system causes (algorithmic limitations) and user habit causes (comfort zones).\n- Algorithmic limitations contribute to repetition, while user habits reinforce familiarity and comfort with known music.\n- Users want discovery but often settle for familiarity, indicating a need for improved algorithmic recommendations.\n\n## Key Findings\n\n### System Causes: Algorithmic Limitations\n\nUsers experience repetition due to algorithmic biases, such as over-reliance on familiarity and neglect of discovery opportunities.\n\n### User Habit Causes: Comfort Zones\n\nUsers tend to stick with familiar artists and genres, creating comfort zones that lead to repetition and reduced discovery.\n\n### Insufficient User Control\n\nLack of user control over algorithmic suggestions and playlist curation contributes to repetition and decreased discovery.\n\n\n## What Users Say\n\n> \"When you start your Spotify, the song radios make grade recommendations based on the artist. But once your 'taste' is developed by the algorithm, the song radios only recommend the same songs, regardless of genre.\" \u2014 *Quote [Repeat Loop_1] (Source: reddit, Sentiment: negative)*\n\n> \"I love it when Spotify suggests new music weekly based on my past likes, but that still gives me a constant stream of new music.\" \u2014 *Quote [6] (Source: reddit, Sentiment: negative)*\n\n> \"I have a mix of approaches. I listen casually to radio or and a few choice playlists (New Music Friday on Spotify and Apple's Superbloom & Discovery Station playlists).\" \u2014 *Quote [10] (Source: reddit, Sentiment: neutral)*\n\n> \"My motto in life is 'If you doodoo on yourself...' And I live by that.\" \u2014 *Quote [18] (Source: reddit, Sentiment: positive)*\n\n**Most affected segment:** Passive Seekers and Routine Listeners, who tend to stick with familiar artists and genres.\n",
+      "synthesis_mode": "groq",
+      "stats": {
+        "total_reviews_analyzed": 4225,
+        "fully_categorized_reviews": 3445,
+        "repetitive_listening_cohort_size": 300,
+        "total_frustrated_count": 1077,
+        "cohort_percentages": {
+          "frustration": {
+            "repeating_songs": 91.7,
+            "shuffle_broken": 8.3
+          },
+          "segment": {
+            "active_curator": 19.0,
+            "ad_supported_listener": 21.3,
+            "passive_seeker": 38.0,
+            "routine_listener": 21.0,
+            "trend_follower": 0.7
+          },
+          "theme": {
+            "algorithm": 77.7,
+            "audio_quality": 0.7,
+            "other": 0.3,
+            "pricing": 13.0,
+            "ux": 8.3
+          },
+          "jtbd": {
+            "active_discovery": 41.0,
+            "none": 0.7,
+            "passive_mood_match": 15.3,
+            "routine_listening": 42.7,
+            "social_sharing": 0.3
+          },
+          "source": {
+            "appstore": 11.0,
+            "forum": 0.3,
+            "playstore": 31.0,
+            "reddit": 57.7
+          }
+        },
+        "full_percentages": {
+          "frustration": {
+            "ad_annoyance": 31.5,
+            "audio_quality": 0.1,
+            "interface_bugs": 31.6,
+            "irrelevant_recommendations": 9.0,
+            "repeating_songs": 25.5,
+            "shuffle_broken": 2.3
+          },
+          "segment": {
+            "active_curator": 16.9,
+            "ad_supported_listener": 18.1,
+            "other": 16.2,
+            "passive_seeker": 31.2,
+            "routine_listener": 13.6,
+            "trend_follower": 4.0
+          },
+          "theme": {
+            "algorithm": 16.5,
+            "audio_quality": 4.7,
+            "other": 44.3,
+            "pricing": 16.3,
+            "social": 7.8,
+            "ux": 10.5
+          },
+          "jtbd": {
+            "active_discovery": 16.7,
+            "none": 36.1,
+            "other": 0.2,
+            "passive_mood_match": 24.4,
+            "routine_listening": 15.6,
+            "social_sharing": 7.1
+          },
+          "source": {
+            "appstore": 15.1,
+            "forum": 5.6,
+            "playstore": 38.7,
+            "reddit": 40.6
+          },
+          "segment_frustration": {
+            "passive_seeker": {
+              "segment_size": 1074,
+              "frustrated_count": 164,
+              "frustrations": [
+                {
+                  "name": "Repeating Songs",
+                  "count": 111,
+                  "percentage": 67.7
+                },
+                {
+                  "name": "Irrelevant Recommendations",
+                  "count": 33,
+                  "percentage": 20.1
+                },
+                {
+                  "name": "Interface Bugs",
+                  "count": 15,
+                  "percentage": 9.1
+                },
+                {
+                  "name": "Shuffle Broken",
+                  "count": 3,
+                  "percentage": 1.8
+                },
+                {
+                  "name": "Ad Annoyance",
+                  "count": 2,
+                  "percentage": 1.2
+                }
+              ]
+            },
+            "active_curator": {
+              "segment_size": 583,
+              "frustrated_count": 123,
+              "frustrations": [
+                {
+                  "name": "Repeating Songs",
+                  "count": 54,
+                  "percentage": 43.9
+                },
+                {
+                  "name": "Irrelevant Recommendations",
+                  "count": 34,
+                  "percentage": 27.6
+                },
+                {
+                  "name": "Interface Bugs",
+                  "count": 32,
+                  "percentage": 26.0
+                },
+                {
+                  "name": "Shuffle Broken",
+                  "count": 3,
+                  "percentage": 2.4
+                }
+              ]
+            },
+            "routine_listener": {
+              "segment_size": 468,
+              "frustrated_count": 275,
+              "frustrations": [
+                {
+                  "name": "Interface Bugs",
+                  "count": 208,
+                  "percentage": 75.6
+                },
+                {
+                  "name": "Repeating Songs",
+                  "count": 44,
+                  "percentage": 16.0
+                },
+                {
+                  "name": "Shuffle Broken",
+                  "count": 19,
+                  "percentage": 6.9
+                },
+                {
+                  "name": "Irrelevant Recommendations",
+                  "count": 2,
+                  "percentage": 0.7
+                },
+                {
+                  "name": "Ad Annoyance",
+                  "count": 2,
+                  "percentage": 0.7
+                }
+              ]
+            },
+            "trend_follower": {
+              "segment_size": 139,
+              "frustrated_count": 19,
+              "frustrations": [
+                {
+                  "name": "Irrelevant Recommendations",
+                  "count": 10,
+                  "percentage": 52.6
+                },
+                {
+                  "name": "Ad Annoyance",
+                  "count": 5,
+                  "percentage": 26.3
+                },
+                {
+                  "name": "Repeating Songs",
+                  "count": 2,
+                  "percentage": 10.5
+                },
+                {
+                  "name": "Interface Bugs",
+                  "count": 1,
+                  "percentage": 5.3
+                },
+                {
+                  "name": "Audio Quality",
+                  "count": 1,
+                  "percentage": 5.3
+                }
+              ]
+            },
+            "ad_supported_listener": {
+              "segment_size": 622,
+              "frustrated_count": 462,
+              "frustrations": [
+                {
+                  "name": "Ad Annoyance",
+                  "count": 328,
+                  "percentage": 71.0
+                },
+                {
+                  "name": "Repeating Songs",
+                  "count": 64,
+                  "percentage": 13.9
+                },
+                {
+                  "name": "Interface Bugs",
+                  "count": 53,
+                  "percentage": 11.5
+                },
+                {
+                  "name": "Irrelevant Recommendations",
+                  "count": 17,
+                  "percentage": 3.7
+                }
+              ]
+            }
+          },
+          "discovery_failure_by_segment": {
+            "passive_seeker": [
+              "Algorithm (48.0%) \u2014 Recommendations fail to diversify; stuck in comfort loop",
+              "Social (28.3%) \u2014 Difficulty sharing/discovering via friends and social features",
+              "Audio Quality (13.3%) \u2014 Poor sound quality discourages exploring new content",
+              "Pricing (5.1%) \u2014 Free tier limitations block access to discovery features",
+              "Repeating Songs (24.6%) \u2014 Same songs play repeatedly despite large catalog",
+              "Irrelevant Recommendations (7.3%) \u2014 Search results and suggestions don't match intent",
+              "Interface Bugs (3.3%) \u2014 App crashes or behaves unexpectedly during exploration"
+            ],
+            "active_curator": [
+              "Algorithm (58.9%) \u2014 Recommendations fail to diversify; stuck in comfort loop",
+              "Social (20.0%) \u2014 Difficulty sharing/discovering via friends and social features",
+              "Ux (13.3%) \u2014 Confusing navigation and unclear how to browse or search",
+              "Audio Quality (4.7%) \u2014 Poor sound quality discourages exploring new content",
+              "Repeating Songs (15.0%) \u2014 Same songs play repeatedly despite large catalog",
+              "Irrelevant Recommendations (9.4%) \u2014 Search results and suggestions don't match intent",
+              "Interface Bugs (8.9%) \u2014 App crashes or behaves unexpectedly during exploration"
+            ],
+            "routine_listener": [
+              "Ux (63.7%) \u2014 Confusing navigation and unclear how to browse or search",
+              "Algorithm (15.7%) \u2014 Recommendations fail to diversify; stuck in comfort loop",
+              "Audio Quality (11.4%) \u2014 Poor sound quality discourages exploring new content",
+              "Pricing (6.6%) \u2014 Free tier limitations block access to discovery features",
+              "Interface Bugs (59.4%) \u2014 App crashes or behaves unexpectedly during exploration",
+              "Repeating Songs (12.6%) \u2014 Same songs play repeatedly despite large catalog",
+              "Shuffle Broken (5.4%) \u2014 Shuffle function doesn't randomize properly"
+            ],
+            "ad_supported_listener": [
+              "Pricing (81.0%) \u2014 Free tier limitations block access to discovery features",
+              "Algorithm (6.4%) \u2014 Recommendations fail to diversify; stuck in comfort loop",
+              "Ux (5.4%) \u2014 Confusing navigation and unclear how to browse or search",
+              "Social (4.1%) \u2014 Difficulty sharing/discovering via friends and social features",
+              "Ad Annoyance (56.6%) \u2014 Too many ads interrupt listening and reduce engagement",
+              "Repeating Songs (11.1%) \u2014 Same songs play repeatedly despite large catalog",
+              "Interface Bugs (9.2%) \u2014 App crashes or behaves unexpectedly during exploration"
+            ],
+            "trend_follower": [
+              "Algorithm (39.7%) \u2014 Recommendations fail to diversify; stuck in comfort loop",
+              "Pricing (25.0%) \u2014 Free tier limitations block access to discovery features",
+              "Audio Quality (18.1%) \u2014 Poor sound quality discourages exploring new content",
+              "Social (14.7%) \u2014 Difficulty sharing/discovering via friends and social features",
+              "Irrelevant Recommendations (8.6%) \u2014 Search results and suggestions don't match intent",
+              "Ad Annoyance (4.3%) \u2014 Too many ads interrupt listening and reduce engagement",
+              "Repeating Songs (1.7%) \u2014 Same songs play repeatedly despite large catalog"
+            ]
+          }
+        },
+        "algo_percentages": {
+          "irrelevant_recommendations": 10.2,
+          "none": 48.4,
+          "other": 0.4,
+          "repeating_songs": 39.8,
+          "shuffle_broken": 1.2
+        },
+        "algo_total": 568,
+        "passive_seeker_barrier_pct": 10.6
+      },
+      "synthesis_metadata": {
+        "timestamp": "2026-06-28T20:22:04.365030+00:00",
+        "model": "Llama 3.1-8B",
+        "evidence_count": 23,
+        "live": true,
+        "baseline": true,
+        "generated_at": "2026-06-28T20:22:04.366240+00:00"
+      }
+    },
+    "user_segments": {
+      "query_type": "user_segments",
+      "title": "User segments with different discovery challenges",
+      "research_question": "Which user segments experience different discovery challenges?",
+      "status": "ok",
+      "evidence_count": 25,
+      "sources_used": [
+        "forum",
+        "playstore",
+        "reddit"
+      ],
+      "retrieval_mode": "local",
+      "top_evidence": [
+        {
+          "chunk_id": "local_2688",
+          "score": 3.3573918696181835,
+          "text": "Why is my \"Discover Weekly\" playlist constantly filled with ads? I pay for premium. i listen to alot of music. i know what i like. and i don't like house music. why does spotify fill my discover weekly with house music and other stuff that i would never listen to. things like basic laptop beat with anime girl alum covers. that's nothing like anything i listen to. every week! so i looked a lil closer and... if you click the three dots next to the play & shuffle buttons, there is an option on the ",
+          "source": "reddit",
+          "sentiment": "neutral",
+          "doc_id": "2688",
+          "url": "https://www.reddit.com/r/spotify/comments/1968580/why_is_my_discover_weekly_playlist_constantly/",
+          "title": "Why is my \"Discover Weekly\" playlist constantly filled with ads? I pay for premium.",
+          "timestamp": "2024-01-14 05:14:35.000000"
+        },
+        {
+          "chunk_id": "local_2775",
+          "score": 3.3573918696181835,
+          "text": "[Help] Strengthening my bond with music by taking notetaking and colorcoding within playlists I'm an avid listener of music. Not a practicioner. I had a strong bond with the music I listened, before streaming services came along. I knew wich music I listened to, where I stumbled upon the artists and how the music was related to other music. Music discovery by blogs etc. was the main way I gathered this knowledge. Music recommendations in Spotify has been a blessing, making discovering new music ",
+          "source": "reddit",
+          "sentiment": "neutral",
+          "doc_id": "2775",
+          "url": "https://www.reddit.com/r/LetsTalkMusic/comments/irvdt4/help_strengthening_my_bond_with_music_by_taking/",
+          "title": "[Help] Strengthening my bond with music by taking notetaking and colorcoding within playlists",
+          "timestamp": "2020-09-13 09:42:39.000000"
+        },
+        {
+          "chunk_id": "local_2000",
+          "score": 3.0983656184576542,
+          "text": "[23M] \u2013 Michigander looking for new friends! Hello! Like the title says, I\u2019m just your average Michigander looking for a few extra friends like the rest of us. Here\u2019s a bit about me to see if I\u2019m the kind of friend you\u2019re looking for: **Background:** I\u2019m 23M living in Michigan sort of near Detroit, but don\u2019t worry if you\u2019re from far away! I graduated from college almost two years ago now (geez time flies) and currently am working in the automotive industry. I travel around Indiana, Ohio, and Mic",
+          "source": "reddit",
+          "sentiment": "positive",
+          "doc_id": "2000",
+          "url": "https://www.reddit.com/r/MakeNewFriendsHere/comments/1blb0ok/23m_michigander_looking_for_new_friends/",
+          "title": "[23M] \u2013 Michigander looking for new friends!",
+          "timestamp": "2024-03-22 21:42:41.000000"
+        },
+        {
+          "chunk_id": "local_2003",
+          "score": 3.0983656184576542,
+          "text": "[23/M] \u2013 Michigander looking for new friends! Hello! Like the title says, I\u2019m just your average Michigander looking for a few extra friends like the rest of us. Here\u2019s a bit about me to see if I\u2019m the kind of friend you\u2019re looking for: **Background:** I\u2019m 23M living in Michigan sort of near Detroit, but don\u2019t worry if you\u2019re from far away! I graduated from college almost two years ago now (geez time flies) and currently am working in the automotive industry. I travel around Indiana, Ohio, and Mi",
+          "source": "reddit",
+          "sentiment": "positive",
+          "doc_id": "2003",
+          "url": "https://www.reddit.com/r/MeetNewPeopleHere/comments/1bbofby/23m_michigander_looking_for_new_friends/",
+          "title": "[23/M] \u2013 Michigander looking for new friends!",
+          "timestamp": "2024-03-10 23:24:55.000000"
+        },
+        {
+          "chunk_id": "local_3117",
+          "score": 2.7966720779445122,
+          "text": "I want both and I would bet a small fortune I\u2019m not the only one, especially since that\u2019s what Spotify used to be good for I want both a library I can use to build my own playlists and a way to discover new music by listening to other user playlists and platform recommendations I just opened a playlist and looked at the top 8 songs: 1 was new to me 2 were from playlists I created 5 were from a platform \u201ccurated\u201d playlist I streamed yesterday That\u2019s pathetic",
+          "source": "reddit",
+          "sentiment": "negative",
+          "doc_id": "3117",
+          "url": "https://www.reddit.com/r/spotify/comments/1ko1re7/all_the_spotify_playlist_recycle_the_same_songs/msmo6pd/",
+          "title": "",
+          "timestamp": "2025-05-16 14:19:25.000000"
+        }
+      ],
+      "executive_summary": [
+        "Active Curators experience unique discovery challenges due to algorithmic issues.",
+        "Passive Seekers struggle with repetitive playlists and irrelevant recommendations.",
+        "Free Tier Users face frustration with locked features and limited functionality."
+      ],
+      "key_findings": [
+        {
+          "title": "Active Curators and Discovery Challenges",
+          "detail": "Active Curators report algorithmic issues, such as repetitive playlists and irrelevant recommendations, which hinder their music discovery experience.",
+          "evidence_refs": [
+            {
+              "source": "reddit",
+              "quote": "I want both... a way to discover new music by listening to other user playlists and platform recommendations"
+            },
+            {
+              "source": "reddit",
+              "quote": "I'm frustrated with the repetitive playlists and song recommendations on Spotify. When I search for mood playlists, I find that they're dominated by songs I've already liked, which gets boring."
+            }
+          ]
+        },
+        {
+          "title": "Passive Seekers and Repetitive Playlists",
+          "detail": "Passive Seekers experience frustration with repetitive playlists and irrelevant recommendations, making it challenging to discover new music.",
+          "evidence_refs": [
+            {
+              "source": "reddit",
+              "quote": "I just want Weekly Discover... I have already moved my library over to a different service and the ONLY thing I use Spotify for is Weekly Discover because it actually recommends some decent music as opposed to other apps."
+            },
+            {
+              "source": "reddit",
+              "quote": "I find Spotify rage inducing because the songs it recommends are either the same songs I've been listening to for the last 15 years or songs I absolutely hate and I can't skip them because I ran out of skips."
+            }
+          ]
+        },
+        {
+          "title": "Free Tier Users and Locked Features",
+          "detail": "Free Tier Users face frustration with locked features, such as skipping back to a different song, and limited functionality, making it difficult to use the service.",
+          "evidence_refs": [
+            {
+              "source": "appstore",
+              "quote": "Basic features are now locked behind a paywall!. I can\u2019t use Spotify much anymore, I\u2019m no longer allowed to skip back to a different song (the arrows on the bottom)"
+            }
+          ]
+        }
+      ],
+      "top_quotes": [
+        {
+          "quote": "This is very worst and contains too many ads. They focus only on their promotion of subscription and premium. you you want to purchase please prefer any other app instead off Spotify. you will be satisfied by choosing any other app. If you don't have premium then you only listen ads. There are so many limits",
+          "source": "playstore",
+          "theme": "Free tier listener: discovery blocked"
+        },
+        {
+          "quote": "incredibly lagging. There is no way to filter out ai produced content. And why introduce the DJ feature that only wastes water and pollutes, just to deliver a playlist that is not better than the already existing algorithms, with which I mean that both suggest the same 40/50 songs.",
+          "source": "playstore",
+          "theme": "Power user: missing curation controls"
+        },
+        {
+          "quote": "I wish there was a 0 star rating,trash app after 3 ads of a whole minute(each)a music plays and that music also is not from ur playlist everywhere there is written try for \u20b999 try for rupees etc...Just a waste of time and don't spend money on this.",
+          "source": "playstore",
+          "theme": "Passive listener: wants music to find them"
+        },
+        {
+          "quote": "Spotify i liked you but now that my main Playlist is now automatically shuffled and I dont have premium I don't like you. unless you remove shuffle for people who dont have premium im disappointed",
+          "source": "playstore",
+          "theme": "Premium subscriber: questioning value"
+        }
+      ],
+      "recommended_segment": "Active Curators",
+      "markdown_report": "# User segments with different discovery challenges\n\n**Research question:** Which user segments experience different discovery challenges?\n\n## Executive Summary\n\n- Active Curators experience unique discovery challenges due to algorithmic issues.\n- Passive Seekers struggle with repetitive playlists and irrelevant recommendations.\n- Free Tier Users face frustration with locked features and limited functionality.\n\n## Key Findings\n\n### Active Curators and Discovery Challenges\n\nActive Curators report algorithmic issues, such as repetitive playlists and irrelevant recommendations, which hinder their music discovery experience.\n\n### Passive Seekers and Repetitive Playlists\n\nPassive Seekers experience frustration with repetitive playlists and irrelevant recommendations, making it challenging to discover new music.\n\n### Free Tier Users and Locked Features\n\nFree Tier Users face frustration with locked features, such as skipping back to a different song, and limited functionality, making it difficult to use the service.\n\n\n## What Users Say\n\n> \"I just want Weekly Discover... Spotify patched their app and API again making all the patched apps unusable.\" \u2014 *reddit*\n\n> \"I'm frustrated with the repetitive playlists and song recommendations on Spotify. When I search for mood playlists, I find that they're dominated by songs I've already liked, which gets boring.\" \u2014 *reddit*\n\n> \"Basic features are now locked behind a paywall!. I can\u2019t use Spotify much anymore, I\u2019m no longer allowed to skip back to a different song (the arrows on the bottom)\" \u2014 *appstore*\n\n**Most affected segment:** Active Curators\n",
+      "synthesis_mode": "groq",
+      "stats": {
+        "total_reviews_analyzed": 4225,
+        "fully_categorized_reviews": 3445,
+        "repetitive_listening_cohort_size": 300,
+        "total_frustrated_count": 1077,
+        "cohort_percentages": {
+          "frustration": {
+            "repeating_songs": 91.7,
+            "shuffle_broken": 8.3
+          },
+          "segment": {
+            "active_curator": 19.0,
+            "ad_supported_listener": 21.3,
+            "passive_seeker": 38.0,
+            "routine_listener": 21.0,
+            "trend_follower": 0.7
+          },
+          "theme": {
+            "algorithm": 77.7,
+            "audio_quality": 0.7,
+            "other": 0.3,
+            "pricing": 13.0,
+            "ux": 8.3
+          },
+          "jtbd": {
+            "active_discovery": 41.0,
+            "none": 0.7,
+            "passive_mood_match": 15.3,
+            "routine_listening": 42.7,
+            "social_sharing": 0.3
+          },
+          "source": {
+            "appstore": 11.0,
+            "forum": 0.3,
+            "playstore": 31.0,
+            "reddit": 57.7
+          }
+        },
+        "full_percentages": {
+          "frustration": {
+            "ad_annoyance": 31.5,
+            "audio_quality": 0.1,
+            "interface_bugs": 31.6,
+            "irrelevant_recommendations": 9.0,
+            "repeating_songs": 25.5,
+            "shuffle_broken": 2.3
+          },
+          "segment": {
+            "active_curator": 16.9,
+            "ad_supported_listener": 18.1,
+            "other": 16.2,
+            "passive_seeker": 31.2,
+            "routine_listener": 13.6,
+            "trend_follower": 4.0
+          },
+          "theme": {
+            "algorithm": 16.5,
+            "audio_quality": 4.7,
+            "other": 44.3,
+            "pricing": 16.3,
+            "social": 7.8,
+            "ux": 10.5
+          },
+          "jtbd": {
+            "active_discovery": 16.7,
+            "none": 36.1,
+            "other": 0.2,
+            "passive_mood_match": 24.4,
+            "routine_listening": 15.6,
+            "social_sharing": 7.1
+          },
+          "source": {
+            "appstore": 15.1,
+            "forum": 5.6,
+            "playstore": 38.7,
+            "reddit": 40.6
+          },
+          "segment_frustration": {
+            "passive_seeker": {
+              "segment_size": 1074,
+              "frustrated_count": 164,
+              "frustrations": [
+                {
+                  "name": "Repeating Songs",
+                  "count": 111,
+                  "percentage": 67.7
+                },
+                {
+                  "name": "Irrelevant Recommendations",
+                  "count": 33,
+                  "percentage": 20.1
+                },
+                {
+                  "name": "Interface Bugs",
+                  "count": 15,
+                  "percentage": 9.1
+                },
+                {
+                  "name": "Shuffle Broken",
+                  "count": 3,
+                  "percentage": 1.8
+                },
+                {
+                  "name": "Ad Annoyance",
+                  "count": 2,
+                  "percentage": 1.2
+                }
+              ]
+            },
+            "active_curator": {
+              "segment_size": 583,
+              "frustrated_count": 123,
+              "frustrations": [
+                {
+                  "name": "Repeating Songs",
+                  "count": 54,
+                  "percentage": 43.9
+                },
+                {
+                  "name": "Irrelevant Recommendations",
+                  "count": 34,
+                  "percentage": 27.6
+                },
+                {
+                  "name": "Interface Bugs",
+                  "count": 32,
+                  "percentage": 26.0
+                },
+                {
+                  "name": "Shuffle Broken",
+                  "count": 3,
+                  "percentage": 2.4
+                }
+              ]
+            },
+            "routine_listener": {
+              "segment_size": 468,
+              "frustrated_count": 275,
+              "frustrations": [
+                {
+                  "name": "Interface Bugs",
+                  "count": 208,
+                  "percentage": 75.6
+                },
+                {
+                  "name": "Repeating Songs",
+                  "count": 44,
+                  "percentage": 16.0
+                },
+                {
+                  "name": "Shuffle Broken",
+                  "count": 19,
+                  "percentage": 6.9
+                },
+                {
+                  "name": "Irrelevant Recommendations",
+                  "count": 2,
+                  "percentage": 0.7
+                },
+                {
+                  "name": "Ad Annoyance",
+                  "count": 2,
+                  "percentage": 0.7
+                }
+              ]
+            },
+            "trend_follower": {
+              "segment_size": 139,
+              "frustrated_count": 19,
+              "frustrations": [
+                {
+                  "name": "Irrelevant Recommendations",
+                  "count": 10,
+                  "percentage": 52.6
+                },
+                {
+                  "name": "Ad Annoyance",
+                  "count": 5,
+                  "percentage": 26.3
+                },
+                {
+                  "name": "Repeating Songs",
+                  "count": 2,
+                  "percentage": 10.5
+                },
+                {
+                  "name": "Interface Bugs",
+                  "count": 1,
+                  "percentage": 5.3
+                },
+                {
+                  "name": "Audio Quality",
+                  "count": 1,
+                  "percentage": 5.3
+                }
+              ]
+            },
+            "ad_supported_listener": {
+              "segment_size": 622,
+              "frustrated_count": 462,
+              "frustrations": [
+                {
+                  "name": "Ad Annoyance",
+                  "count": 328,
+                  "percentage": 71.0
+                },
+                {
+                  "name": "Repeating Songs",
+                  "count": 64,
+                  "percentage": 13.9
+                },
+                {
+                  "name": "Interface Bugs",
+                  "count": 53,
+                  "percentage": 11.5
+                },
+                {
+                  "name": "Irrelevant Recommendations",
+                  "count": 17,
+                  "percentage": 3.7
+                }
+              ]
+            }
+          },
+          "discovery_failure_by_segment": {
+            "passive_seeker": [
+              "Algorithm (48.0%) \u2014 Recommendations fail to diversify; stuck in comfort loop",
+              "Social (28.3%) \u2014 Difficulty sharing/discovering via friends and social features",
+              "Audio Quality (13.3%) \u2014 Poor sound quality discourages exploring new content",
+              "Pricing (5.1%) \u2014 Free tier limitations block access to discovery features",
+              "Repeating Songs (24.6%) \u2014 Same songs play repeatedly despite large catalog",
+              "Irrelevant Recommendations (7.3%) \u2014 Search results and suggestions don't match intent",
+              "Interface Bugs (3.3%) \u2014 App crashes or behaves unexpectedly during exploration"
+            ],
+            "active_curator": [
+              "Algorithm (58.9%) \u2014 Recommendations fail to diversify; stuck in comfort loop",
+              "Social (20.0%) \u2014 Difficulty sharing/discovering via friends and social features",
+              "Ux (13.3%) \u2014 Confusing navigation and unclear how to browse or search",
+              "Audio Quality (4.7%) \u2014 Poor sound quality discourages exploring new content",
+              "Repeating Songs (15.0%) \u2014 Same songs play repeatedly despite large catalog",
+              "Irrelevant Recommendations (9.4%) \u2014 Search results and suggestions don't match intent",
+              "Interface Bugs (8.9%) \u2014 App crashes or behaves unexpectedly during exploration"
+            ],
+            "routine_listener": [
+              "Ux (63.7%) \u2014 Confusing navigation and unclear how to browse or search",
+              "Algorithm (15.7%) \u2014 Recommendations fail to diversify; stuck in comfort loop",
+              "Audio Quality (11.4%) \u2014 Poor sound quality discourages exploring new content",
+              "Pricing (6.6%) \u2014 Free tier limitations block access to discovery features",
+              "Interface Bugs (59.4%) \u2014 App crashes or behaves unexpectedly during exploration",
+              "Repeating Songs (12.6%) \u2014 Same songs play repeatedly despite large catalog",
+              "Shuffle Broken (5.4%) \u2014 Shuffle function doesn't randomize properly"
+            ],
+            "ad_supported_listener": [
+              "Pricing (81.0%) \u2014 Free tier limitations block access to discovery features",
+              "Algorithm (6.4%) \u2014 Recommendations fail to diversify; stuck in comfort loop",
+              "Ux (5.4%) \u2014 Confusing navigation and unclear how to browse or search",
+              "Social (4.1%) \u2014 Difficulty sharing/discovering via friends and social features",
+              "Ad Annoyance (56.6%) \u2014 Too many ads interrupt listening and reduce engagement",
+              "Repeating Songs (11.1%) \u2014 Same songs play repeatedly despite large catalog",
+              "Interface Bugs (9.2%) \u2014 App crashes or behaves unexpectedly during exploration"
+            ],
+            "trend_follower": [
+              "Algorithm (39.7%) \u2014 Recommendations fail to diversify; stuck in comfort loop",
+              "Pricing (25.0%) \u2014 Free tier limitations block access to discovery features",
+              "Audio Quality (18.1%) \u2014 Poor sound quality discourages exploring new content",
+              "Social (14.7%) \u2014 Difficulty sharing/discovering via friends and social features",
+              "Irrelevant Recommendations (8.6%) \u2014 Search results and suggestions don't match intent",
+              "Ad Annoyance (4.3%) \u2014 Too many ads interrupt listening and reduce engagement",
+              "Repeating Songs (1.7%) \u2014 Same songs play repeatedly despite large catalog"
+            ]
+          }
+        },
+        "algo_percentages": {
+          "irrelevant_recommendations": 10.2,
+          "none": 48.4,
+          "other": 0.4,
+          "repeating_songs": 39.8,
+          "shuffle_broken": 1.2
+        },
+        "algo_total": 568,
+        "passive_seeker_barrier_pct": 10.6
+      },
+      "synthesis_metadata": {
+        "timestamp": "2026-06-28T20:22:45.424163+00:00",
+        "model": "Llama 3.1-8B",
+        "evidence_count": 25,
+        "live": true,
+        "baseline": true,
+        "generated_at": "2026-06-28T20:22:45.427208+00:00"
+      }
+    },
+    "unmet_needs": {
+      "query_type": "unmet_needs",
+      "title": "Cross-source unmet needs",
+      "research_question": "What unmet needs emerge consistently across reviews?",
+      "status": "ok",
+      "evidence_count": 25,
+      "sources_used": [
+        "forum",
+        "playstore",
+        "reddit"
+      ],
+      "retrieval_mode": "local",
+      "top_evidence": [
+        {
+          "chunk_id": "local_2639",
+          "score": 5.834289833955716,
+          "text": "Releasing song techniques for the best possible results (SPOTIFY) Hi! I\u2019m new to releasing music I\u2019ve released 2 tracks so far, wanna prepare a little bit better for my third one so I\u2019ve got a question. If you were releasing a song how would you prepare to get the best results on Spotify (chances to be on discovery weekly etc) I\u2019ve heard it\u2019s good to set up date for release at least one week prior and the best day is Friday. That\u2019s what I\u2019m gonna do through Distrokid but I just wanted to know wh",
+          "source": "reddit",
+          "sentiment": "positive",
+          "doc_id": "2639",
+          "url": "https://www.reddit.com/r/musicmarketing/comments/1b11kia/releasing_song_techniques_for_the_best_possible/",
+          "title": "Releasing song techniques for the best possible results (SPOTIFY)",
+          "timestamp": "2024-02-27 03:20:41.000000"
+        },
+        {
+          "chunk_id": "local_2829",
+          "score": 5.834289833955716,
+          "text": "Discovery Weekly Album Club - Apr. 1st - Opera Oblivia by Hellions Welcome to the Discovery Weekly Album Club! - **This weeks album is: Opera Oblivia by Hellions** *Streaming Links:* [Spotify]( [Youtube]( [Google Play Music]( ___ **Facts about this album/band:** \u201cHellions is an Australian punk band from Sydney, formed in 2013 after the breakup of The Bride, in which drummer Anthony Caruso, bassist turned vocalist Dre Faivre and guitarist/vocalist Matt Gravolin continued under a different moniker",
+          "source": "reddit",
+          "sentiment": "positive",
+          "doc_id": "2829",
+          "url": "https://www.reddit.com/r/Metalcore/comments/b81dpb/discovery_weekly_album_club_apr_1st_opera_oblivia/",
+          "title": "Discovery Weekly Album Club - Apr. 1st - Opera Oblivia by Hellions",
+          "timestamp": "2019-04-01 12:00:58.000000"
+        },
+        {
+          "chunk_id": "local_2634",
+          "score": 5.834289833955716,
+          "text": "Trying to hit 10K monthlies for the first time as an independent artist. (started at 100 in November) Started to recently see an uptick in Spotify radio listeners and streams. Primary strategy: - Released a song a month from November to February. - I would also run meta ads for each new release but found out that it\u2019s better to let a campaign run for 3 months to try and get algorithmic pushes. - currently have a song at almost 60k streams that I haven\u2019t ran ads to in 3 months. -Since the end of ",
+          "source": "reddit",
+          "sentiment": "positive",
+          "doc_id": "2634",
+          "url": "https://www.reddit.com/r/musicmarketing/comments/1ki4yoe/trying_to_hit_10k_monthlies_for_the_first_time_as/",
+          "title": "Trying to hit 10K monthlies for the first time as an independent artist. (started at 100 in November)",
+          "timestamp": "2025-05-08 23:55:02.000000"
+        },
+        {
+          "chunk_id": "local_3239",
+          "score": 5.834289833955716,
+          "text": "1. \\*Mix up the music\\*: Spotify should change its algorithm to play a wider variety of songs, so you don't hear the same ones over and over. 2. \\*Give users more control\\*: Let users tell Spotify what they like and don't like, and adjust the settings to play more new music or less repetition. 3. \\*Fix the cache\\*: Make sure Spotify's caching system doesn't get stuck in a loop, so you hear fresh music and not the same old songs. 4. \\*Be transparent\\*: Spotify should tell users what's going on wi",
+          "source": "reddit",
+          "sentiment": "negative",
+          "doc_id": "3239",
+          "url": "https://www.reddit.com/r/Music/comments/1e5qshe/what_the_hell_is_wrong_with_spotifys_algorithm/ldqnkjj/",
+          "title": "",
+          "timestamp": "2024-07-18 07:49:30.000000"
+        },
+        {
+          "chunk_id": "local_3034",
+          "score": 4.414655304315726,
+          "text": "I was an early adopter in 2011 and I\u2019ve been using Spotify ever since. The app works fine for me. They keep making useless UI changes, but they all seem pretty neutral to me. Not for the better or the worse. My biggest and really only gripes about Spotify are that a. the shuffle feature suuuucks and b. their recommendations get a little pigeonholed- for instance King Khan and BBQ Show and Parquet Courts are two contemporary garage rock/punk bands but the ecosystem of related songs don\u2019t seem to ",
+          "source": "reddit",
+          "sentiment": "positive",
+          "doc_id": "3034",
+          "url": "https://www.reddit.com/r/dataisbeautiful/comments/15aqx0w/oc_music_streaming_subscription_market_share/jtncooq/",
+          "title": "",
+          "timestamp": "2023-07-27 11:08:55.000000"
+        }
+      ],
+      "executive_summary": [
+        "Users consistently report unmet needs in music discovery, algorithm improvement, and feature enhancement.",
+        "The top unmet needs are related to algorithm accuracy, music variety, and user control over playlists.",
+        "Users also request better sound quality and improved recommendations."
+      ],
+      "key_findings": [
+        {
+          "title": "Unmet Needs in Music Discovery",
+          "detail": "Users report difficulties in discovering new music due to repetitive playlists and inaccurate recommendations.",
+          "evidence_refs": [
+            "Of the 3445 AI-categorized reviews, 97 (2.8%) report 'irrelevant recommendations' and 275 (8.0%) report 'repeating songs'.",
+            "Quote [Missing Features_1] (Source: reddit, Sentiment: negative): Is there any way to remove suggestions in song radio based on my listening history?"
+          ]
+        },
+        {
+          "title": "Algorithm Improvement",
+          "detail": "Users request more accurate and diverse recommendations, with some suggesting personalized playlists.",
+          "evidence_refs": [
+            "Of the 3445 AI-categorized reviews, 568 (16.5%) report 'algorithm' issues.",
+            "Quote [Wix Audio Player Quality sound quality BAD] (Source: reddit, Sentiment: negative): The sound quality is BAD, and I am looking for any other solution to stream audio on my wix site with better sound quality."
+          ]
+        },
+        {
+          "title": "Feature Enhancement",
+          "detail": "Users request more control over playlists, including the ability to remove suggestions based on listening history.",
+          "evidence_refs": [
+            "Quote [Missing Features_1] (Source: reddit, Sentiment: negative): Is there any way to remove suggestions in song radio based on my listening history?"
+          ]
+        },
+        {
+          "title": "Better Sound Quality",
+          "detail": "Users request improved sound quality, particularly for professionals using Spotify to showcase their music.",
+          "evidence_refs": [
+            "Quote [Wix Audio Player Quality sound quality BAD] (Source: reddit, Sentiment: negative): The sound quality is BAD, and I am looking for any other solution to stream audio on my wix site with better sound quality."
+          ]
+        }
+      ],
+      "top_quotes": [
+        {
+          "quote": "incredibly lagging. There is no way to filter out ai produced content. And why introduce the DJ feature that only wastes water and pollutes, just to deliver a playlist that is not better than the already existing algorithms, with which I mean that both suggest the same 40/50 songs.",
+          "source": "playstore",
+          "theme": "No way to remove AI or unwanted content"
+        },
+        {
+          "quote": "If I don't have Smart Shuffle on, that means I don't want it on. Don't randomly turn it on once a week thinking we're too stupid to notice. Y'all disgust me.",
+          "source": "playstore",
+          "theme": "Wants a real shuffle \u2014 no algorithm"
+        },
+        {
+          "quote": "I discover new music through Spotify\u2019s playlists or playlists made by other people, and then add those songs that I really like to the playlists which I\u2019ve made. I have a lot of playlists catering to very specific moods because I want to be able to play those exact songs when I\u2019m feeling a certain way. I can\u2019t imagine not saving or not liking songs!",
+          "source": "reddit",
+          "theme": "Needs mood or activity-based playlists"
+        },
+        {
+          "quote": "I don't get why you have to pay to play your songs in order, it's stupid, like why can't just give us an option to play our songs in order, the other stuff it's I guess understandable to pay, but not being able to play your songs in order is quite stupid.",
+          "source": "playstore",
+          "theme": "Wants to understand why songs are recommended"
+        }
+      ],
+      "recommended_segment": "Active Curator",
+      "markdown_report": "# Cross-source unmet needs\n\n**Research question:** What unmet needs emerge consistently across reviews?\n\n## Executive Summary\n\n- Users consistently report unmet needs in music discovery, algorithm improvement, and feature enhancement.\n- The top unmet needs are related to algorithm accuracy, music variety, and user control over playlists.\n- Users also request better sound quality and improved recommendations.\n\n## Key Findings\n\n### Unmet Needs in Music Discovery\n\nUsers report difficulties in discovering new music due to repetitive playlists and inaccurate recommendations.\n\n### Algorithm Improvement\n\nUsers request more accurate and diverse recommendations, with some suggesting personalized playlists.\n\n### Feature Enhancement\n\nUsers request more control over playlists, including the ability to remove suggestions based on listening history.\n\n### Better Sound Quality\n\nUsers request improved sound quality, particularly for professionals using Spotify to showcase their music.\n\n\n## What Users Say\n\n> \"I clicked song radio because I'm trying to discover new music. Example: Yaya Bey radio shows 5 Alice Phoebe Lou songs.\" \u2014 *reddit, Sentiment: negative*\n\n> \"The sound quality is BAD, and I am looking for any other solution to stream audio on my wix site with better sound quality.\" \u2014 *reddit, Sentiment: negative*\n\n> \"I love going on Spotify and listening to the Discovery weekly playlist\u2026 Every week I find something new to add to my -Sample This- playlist.\" \u2014 *reddit, Sentiment: positive*\n\n**Most affected segment:** Active Curator\n",
+      "synthesis_mode": "groq",
+      "stats": {
+        "total_reviews_analyzed": 4225,
+        "fully_categorized_reviews": 3445,
+        "repetitive_listening_cohort_size": 300,
+        "total_frustrated_count": 1077,
+        "cohort_percentages": {
+          "frustration": {
+            "repeating_songs": 91.7,
+            "shuffle_broken": 8.3
+          },
+          "segment": {
+            "active_curator": 19.0,
+            "ad_supported_listener": 21.3,
+            "passive_seeker": 38.0,
+            "routine_listener": 21.0,
+            "trend_follower": 0.7
+          },
+          "theme": {
+            "algorithm": 77.7,
+            "audio_quality": 0.7,
+            "other": 0.3,
+            "pricing": 13.0,
+            "ux": 8.3
+          },
+          "jtbd": {
+            "active_discovery": 41.0,
+            "none": 0.7,
+            "passive_mood_match": 15.3,
+            "routine_listening": 42.7,
+            "social_sharing": 0.3
+          },
+          "source": {
+            "appstore": 11.0,
+            "forum": 0.3,
+            "playstore": 31.0,
+            "reddit": 57.7
+          }
+        },
+        "full_percentages": {
+          "frustration": {
+            "ad_annoyance": 31.5,
+            "audio_quality": 0.1,
+            "interface_bugs": 31.6,
+            "irrelevant_recommendations": 9.0,
+            "repeating_songs": 25.5,
+            "shuffle_broken": 2.3
+          },
+          "segment": {
+            "active_curator": 16.9,
+            "ad_supported_listener": 18.1,
+            "other": 16.2,
+            "passive_seeker": 31.2,
+            "routine_listener": 13.6,
+            "trend_follower": 4.0
+          },
+          "theme": {
+            "algorithm": 16.5,
+            "audio_quality": 4.7,
+            "other": 44.3,
+            "pricing": 16.3,
+            "social": 7.8,
+            "ux": 10.5
+          },
+          "jtbd": {
+            "active_discovery": 16.7,
+            "none": 36.1,
+            "other": 0.2,
+            "passive_mood_match": 24.4,
+            "routine_listening": 15.6,
+            "social_sharing": 7.1
+          },
+          "source": {
+            "appstore": 15.1,
+            "forum": 5.6,
+            "playstore": 38.7,
+            "reddit": 40.6
+          },
+          "segment_frustration": {
+            "passive_seeker": {
+              "segment_size": 1074,
+              "frustrated_count": 164,
+              "frustrations": [
+                {
+                  "name": "Repeating Songs",
+                  "count": 111,
+                  "percentage": 67.7
+                },
+                {
+                  "name": "Irrelevant Recommendations",
+                  "count": 33,
+                  "percentage": 20.1
+                },
+                {
+                  "name": "Interface Bugs",
+                  "count": 15,
+                  "percentage": 9.1
+                },
+                {
+                  "name": "Shuffle Broken",
+                  "count": 3,
+                  "percentage": 1.8
+                },
+                {
+                  "name": "Ad Annoyance",
+                  "count": 2,
+                  "percentage": 1.2
+                }
+              ]
+            },
+            "active_curator": {
+              "segment_size": 583,
+              "frustrated_count": 123,
+              "frustrations": [
+                {
+                  "name": "Repeating Songs",
+                  "count": 54,
+                  "percentage": 43.9
+                },
+                {
+                  "name": "Irrelevant Recommendations",
+                  "count": 34,
+                  "percentage": 27.6
+                },
+                {
+                  "name": "Interface Bugs",
+                  "count": 32,
+                  "percentage": 26.0
+                },
+                {
+                  "name": "Shuffle Broken",
+                  "count": 3,
+                  "percentage": 2.4
+                }
+              ]
+            },
+            "routine_listener": {
+              "segment_size": 468,
+              "frustrated_count": 275,
+              "frustrations": [
+                {
+                  "name": "Interface Bugs",
+                  "count": 208,
+                  "percentage": 75.6
+                },
+                {
+                  "name": "Repeating Songs",
+                  "count": 44,
+                  "percentage": 16.0
+                },
+                {
+                  "name": "Shuffle Broken",
+                  "count": 19,
+                  "percentage": 6.9
+                },
+                {
+                  "name": "Irrelevant Recommendations",
+                  "count": 2,
+                  "percentage": 0.7
+                },
+                {
+                  "name": "Ad Annoyance",
+                  "count": 2,
+                  "percentage": 0.7
+                }
+              ]
+            },
+            "trend_follower": {
+              "segment_size": 139,
+              "frustrated_count": 19,
+              "frustrations": [
+                {
+                  "name": "Irrelevant Recommendations",
+                  "count": 10,
+                  "percentage": 52.6
+                },
+                {
+                  "name": "Ad Annoyance",
+                  "count": 5,
+                  "percentage": 26.3
+                },
+                {
+                  "name": "Repeating Songs",
+                  "count": 2,
+                  "percentage": 10.5
+                },
+                {
+                  "name": "Interface Bugs",
+                  "count": 1,
+                  "percentage": 5.3
+                },
+                {
+                  "name": "Audio Quality",
+                  "count": 1,
+                  "percentage": 5.3
+                }
+              ]
+            },
+            "ad_supported_listener": {
+              "segment_size": 622,
+              "frustrated_count": 462,
+              "frustrations": [
+                {
+                  "name": "Ad Annoyance",
+                  "count": 328,
+                  "percentage": 71.0
+                },
+                {
+                  "name": "Repeating Songs",
+                  "count": 64,
+                  "percentage": 13.9
+                },
+                {
+                  "name": "Interface Bugs",
+                  "count": 53,
+                  "percentage": 11.5
+                },
+                {
+                  "name": "Irrelevant Recommendations",
+                  "count": 17,
+                  "percentage": 3.7
+                }
+              ]
+            }
+          },
+          "discovery_failure_by_segment": {
+            "passive_seeker": [
+              "Algorithm (48.0%) \u2014 Recommendations fail to diversify; stuck in comfort loop",
+              "Social (28.3%) \u2014 Difficulty sharing/discovering via friends and social features",
+              "Audio Quality (13.3%) \u2014 Poor sound quality discourages exploring new content",
+              "Pricing (5.1%) \u2014 Free tier limitations block access to discovery features",
+              "Repeating Songs (24.6%) \u2014 Same songs play repeatedly despite large catalog",
+              "Irrelevant Recommendations (7.3%) \u2014 Search results and suggestions don't match intent",
+              "Interface Bugs (3.3%) \u2014 App crashes or behaves unexpectedly during exploration"
+            ],
+            "active_curator": [
+              "Algorithm (58.9%) \u2014 Recommendations fail to diversify; stuck in comfort loop",
+              "Social (20.0%) \u2014 Difficulty sharing/discovering via friends and social features",
+              "Ux (13.3%) \u2014 Confusing navigation and unclear how to browse or search",
+              "Audio Quality (4.7%) \u2014 Poor sound quality discourages exploring new content",
+              "Repeating Songs (15.0%) \u2014 Same songs play repeatedly despite large catalog",
+              "Irrelevant Recommendations (9.4%) \u2014 Search results and suggestions don't match intent",
+              "Interface Bugs (8.9%) \u2014 App crashes or behaves unexpectedly during exploration"
+            ],
+            "routine_listener": [
+              "Ux (63.7%) \u2014 Confusing navigation and unclear how to browse or search",
+              "Algorithm (15.7%) \u2014 Recommendations fail to diversify; stuck in comfort loop",
+              "Audio Quality (11.4%) \u2014 Poor sound quality discourages exploring new content",
+              "Pricing (6.6%) \u2014 Free tier limitations block access to discovery features",
+              "Interface Bugs (59.4%) \u2014 App crashes or behaves unexpectedly during exploration",
+              "Repeating Songs (12.6%) \u2014 Same songs play repeatedly despite large catalog",
+              "Shuffle Broken (5.4%) \u2014 Shuffle function doesn't randomize properly"
+            ],
+            "ad_supported_listener": [
+              "Pricing (81.0%) \u2014 Free tier limitations block access to discovery features",
+              "Algorithm (6.4%) \u2014 Recommendations fail to diversify; stuck in comfort loop",
+              "Ux (5.4%) \u2014 Confusing navigation and unclear how to browse or search",
+              "Social (4.1%) \u2014 Difficulty sharing/discovering via friends and social features",
+              "Ad Annoyance (56.6%) \u2014 Too many ads interrupt listening and reduce engagement",
+              "Repeating Songs (11.1%) \u2014 Same songs play repeatedly despite large catalog",
+              "Interface Bugs (9.2%) \u2014 App crashes or behaves unexpectedly during exploration"
+            ],
+            "trend_follower": [
+              "Algorithm (39.7%) \u2014 Recommendations fail to diversify; stuck in comfort loop",
+              "Pricing (25.0%) \u2014 Free tier limitations block access to discovery features",
+              "Audio Quality (18.1%) \u2014 Poor sound quality discourages exploring new content",
+              "Social (14.7%) \u2014 Difficulty sharing/discovering via friends and social features",
+              "Irrelevant Recommendations (8.6%) \u2014 Search results and suggestions don't match intent",
+              "Ad Annoyance (4.3%) \u2014 Too many ads interrupt listening and reduce engagement",
+              "Repeating Songs (1.7%) \u2014 Same songs play repeatedly despite large catalog"
+            ]
+          }
+        },
+        "algo_percentages": {
+          "irrelevant_recommendations": 10.2,
+          "none": 48.4,
+          "other": 0.4,
+          "repeating_songs": 39.8,
+          "shuffle_broken": 1.2
+        },
+        "algo_total": 568,
+        "passive_seeker_barrier_pct": 10.6
+      },
+      "synthesis_metadata": {
+        "timestamp": "2026-06-28T20:23:28.148604+00:00",
+        "model": "Llama 3.1-8B",
+        "evidence_count": 25,
+        "live": true,
+        "baseline": true,
+        "generated_at": "2026-06-28T20:23:28.148842+00:00"
+      }
+    }
+  }
+}
