@@ -671,9 +671,18 @@
   };
 
   let currentData = null;
+  let reportCache = {}; // Cache results by query type
 
   // ── Fetch & render ────────────────────────────────
   async function load(type) {
+    // Check cache first
+    if (reportCache[type]) {
+      currentData = reportCache[type];
+      render(currentData);
+      return;
+    }
+
+    // Show skeleton
     document.getElementById("skeleton").classList.remove("hidden");
     document.getElementById("report").classList.add("hidden");
 
@@ -685,6 +694,9 @@
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.detail || "Failed");
+
+      // Cache result
+      reportCache[type] = data;
       currentData = data;
       render(data);
     } catch (e) {
@@ -998,6 +1010,9 @@
       load(btn.dataset.type);
     });
   });
+
+  // Load first report on page load (in background)
+  load("discovery_barriers");
 
   // ── Fresh Scrape workflow ─────────────────────────
   function resetDashboardStats() {
