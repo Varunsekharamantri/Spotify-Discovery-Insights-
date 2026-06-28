@@ -1098,7 +1098,7 @@ class ReviewAnalyzer:
         response.raise_for_status()
         return json.loads(response.json()["choices"][0]["message"]["content"])
 
-    def _retrieve_for_spec(self, spec: AnalysisSpec, top_k: int = 200) -> list[ChunkLike]:
+    def _retrieve_for_spec(self, spec: AnalysisSpec, top_k: int = 50) -> list[ChunkLike]:
         sources = list(spec.sources) if spec.sources else None
         return self._local.retrieve_multi_query(
             list(spec.retrieval_queries),
@@ -1110,7 +1110,7 @@ class ReviewAnalyzer:
     def analyze_spec(
         self,
         spec: AnalysisSpec,
-        top_k: int = 200,
+        top_k: int = 50,
         exclude_ids: set[str] | None = None,
         exclude_texts: set[str] | None = None,
     ) -> dict[str, Any]:
