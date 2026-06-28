@@ -8,36 +8,44 @@ An AI system that ingests 4,225+ Spotify user reviews from 5 sources, retrieves 
 
 ## How to Test the Workflow (Jury)
 
-Visit the live URL → the dashboard shows **4,225 reviews already analyzed** from 5 platforms.
+Visit the live URL → the dashboard shows **4,225 reviews already analyzed** from 5 platforms with fresh AI synthesis.
 
-### Testing Flow
+### Dashboard Overview
 
-**1. Verify data sources are real** (sidebar → scroll down)
-- Click **▶ RUN LIVE APP STORE FETCH** → 9 real reviews appear in ~3s from 3 live scrapers
-- This proves the scrapers work and connect to actual platforms
+**1. Executive Summary** (top)
+- Headline: "31% of users struggle to discover new music"
+- Quick stat breakdown: Algorithm loops (31.2%), Ad friction (18.1%), UX confusion (13.6%)
 
-**2. Review scraper definitions**
-- Open GitHub repo → `/phase1_ingestion/scrapers/` 
-- See all 5 dedicated scraper files (Python)
-- Or hit `/api/scrapers` endpoint for a summary of what was collected
+**2. KPIs** (visible immediately)
+- Total Reviews: 4,225 from 5 sources
+- Analyzed Reviews: 3,445 AI-categorized reviews
 
-**3. Click each of the 6 tabs** to get fresh AI-generated insight reports:
+**3. User Segments Pie Chart** (top-right, always visible)
+- 5 user types: Passive Seeker (31.2%), Ad-Supported (18.1%), Active Curator (16.9%), Routine Listener (13.6%), Trend Follower (4.0%)
+- Click copy button to export for presentations
+
+**4. Click each of the 4 research tabs** for fresh AI-generated insight reports:
 
 | Tab | Research Question Answered |
 |-----|---------------------------|
 | **Discovery Barriers** | Why do users struggle to discover new music? |
 | **Recommendation Pains** | What are the most common frustrations with recommendations? |
 | **Listening Behaviors** | What listening behaviors are users trying to achieve? |
-| **Repeat Listening** | What causes users to repeatedly listen to the same content? |
-| **User Segments** | Which user segments experience different discovery challenges? |
 | **Unmet Needs** | What unmet needs emerge consistently across reviews? |
 
 Each tab runs the full AI pipeline in real time:
-1. TF-IDF retrieval pulls the most relevant reviews from the 4,225-review corpus
+1. TF-IDF retrieval pulls the 50 most relevant reviews from the 4,225-review corpus
 2. Groq (Llama 3.3-70B) synthesises a structured insight report
 3. Quantitative stats, key findings, and real user verbatims are returned
 
-> **First tab may take 15–20 seconds** — the AI is reading thousands of reviews live. Subsequent tabs load faster.
+**5. Right Sidebar** (story arc)
+- **Data Credibility** — 4,225 from 5 verified sources
+- **Top Pain Points** — Interface Bugs 31.6%, Ad Annoyance 31.5%, Repeating Songs 25.5%
+- **Frustrations by Segment** — Which problems hit each user type hardest
+- **Root Causes** — Why discovery fails (data-driven barriers by segment)
+- **User Verbatims** — Real quotes proving the insights
+
+> **Performance:** First tab loads in ~3s (Groq LLM time). All other tabs load instantly from cache. All data exportable via copy buttons.
 
 ---
 
@@ -156,4 +164,4 @@ GET  /api/query-types     → List all 6 research questions
 POST /api/generate-report → Run AI analysis
 ```
 
-**Query types:** `discovery_barriers` · `recommendation_frustrations` · `listening_behaviors` · `repeat_listening` · `user_segments` · `unmet_needs` · `full_report`
+**Query types:** `discovery_barriers` · `recommendation_frustrations` · `listening_behaviors` · `unmet_needs` · `full_report`
