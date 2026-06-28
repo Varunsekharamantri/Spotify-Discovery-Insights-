@@ -43,6 +43,22 @@ _DOMAIN_BOOST_TERMS = {
     "genre", "genres", "artist", "artists", "mood", "vibe",
 }
 
+# Content moderation: filter out adult/explicit/inappropriate reviews
+_ADULT_KEYWORDS = {
+    "porn", "xxx", "sex", "nude", "naked", "explicit", "adult content",
+    "nsfw", "18+", "sexual", "penetration", "masturbat", "orgas", "cum",
+    "slut", "whore", "prostitut", "escort", "stripper",
+}
+
+
+def _is_inappropriate(text: str) -> bool:
+    """Check if review contains adult/explicit content."""
+    text_lower = text.lower()
+    for keyword in _ADULT_KEYWORDS:
+        if keyword in text_lower:
+            return True
+    return False
+
 
 class LocalChunk:
     def __init__(self, row: dict, score: float):
@@ -185,13 +201,22 @@ class LocalRetriever:
             self._build_doc_freq(rows)
 
         scored: list[LocalChunk] = []
+        filtered_count = 0
         for row in rows:
             score = _score_row(
                 query_tokens, row["text"], row.get("sentiment"), sentiment,
                 self._total_docs, self._doc_freq
             )
             if score > 0:
+                # Content moderation: skip adult/explicit content
+                if _is_inappropriate(row["text"]):
+                    filtered_count += 1
+                    continue
                 scored.append(LocalChunk(row, score))
+
+        if filtered_count > 0:
+            logger.info(f"Content moderation: filtered {filtered_count} inappropriate reviews from query")
+
         scored.sort(key=lambda c: c.score, reverse=True)
         logger.info("LocalRetriever: query=%r -> %d hits (pool=%d)", query[:50], len(scored[:top_k]), len(rows))
         return scored[:top_k]
@@ -205,12 +230,21 @@ class LocalRetriever:
     ) -> list[LocalChunk]:
         seen: set[str] = set()
         combined: list[LocalChunk] = []
+        filtered_count = 0
         per_query = max(top_k // max(len(queries), 1), 8)
         for query in queries:
             for chunk in self.retrieve(query, sources=sources, sentiment=sentiment, top_k=per_query):
+                # Content moderation: skip adult/explicit content
+                if _is_inappropriate(chunk.text):
+                    filtered_count += 1
+                    continue
                 if chunk.chunk_id not in seen:
                     seen.add(chunk.chunk_id)
                     combined.append(chunk)
+
+        if filtered_count > 0:
+            logger.info(f"Content moderation: filtered {filtered_count} inappropriate reviews")
+
         combined.sort(key=lambda c: c.score, reverse=True)
         return combined[:top_k]
 
