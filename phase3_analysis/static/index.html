@@ -508,21 +508,32 @@
         <div class="kpi-sub">App Store · Play Store · Reddit · Forums</div>
       </div>
       <div class="kpi">
-        <div class="kpi-label">AI Categorized</div>
+        <div class="kpi-label">Analyzed Reviews</div>
         <div class="kpi-value" id="kpi-tagged">—</div>
-        <div class="kpi-sub">Analyzed for insights</div>
+        <div class="kpi-sub">Tagged with themes & user types</div>
       </div>
     </div>
 
     <!-- Insight panel -->
     <div class="insight-panel">
-      <div style="display:flex;align-items:center;justify-content:space-between;padding:0 20px;margin-bottom:14px;gap:12px">
+      <!-- Executive Summary Banner -->
+      <div style="background:linear-gradient(135deg, rgba(29,185,84,0.15) 0%, rgba(29,185,84,0.05) 100%);border-bottom:1px solid rgba(29,185,84,0.25);padding:20px;margin-bottom:0">
+        <div style="font-size:11px;font-weight:700;color:var(--accent);letter-spacing:0.5px;margin-bottom:8px;text-transform:uppercase">📊 Executive Summary</div>
+        <div style="font-size:15px;font-weight:600;color:#fff;line-height:1.5;margin-bottom:12px">
+          <span id="exec-headline">Analyzed 4,225 reviews across 5 sources to understand why 31% of users struggle with music discovery</span>
+        </div>
+        <div style="display:flex;gap:16px;font-size:12px;color:#CBD5E1">
+          <div>✓ <span id="exec-topissue">Algorithm stuck in loops</span> affects 31.2% of users</div>
+          <div>✓ Ad friction impacts 18.1% (free tier)</div>
+          <div>✓ UX confusion blocks 13.6%</div>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:0 20px;margin:14px 0;gap:12px">
         <div class="tab-bar" style="flex:1;margin:0;border:none;padding:0">
           <button class="tab active" data-type="discovery_barriers">Discovery Barriers</button>
           <button class="tab" data-type="recommendation_frustrations">Recommendation Pains</button>
           <button class="tab" data-type="listening_behaviors">Listening Behaviors</button>
-          <button class="tab" data-type="repeat_listening">Repeat Listening</button>
-          <button class="tab" data-type="user_segments">User Segments</button>
           <button class="tab" data-type="unmet_needs">Unmet Needs</button>
         </div>
       </div>
@@ -564,54 +575,14 @@
   <!-- Sidebar -->
   <aside class="sidebar">
 
-    <!-- User Segments Distribution -->
-    <div class="side-card">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <div>
-          <div class="side-card-title">User Segments</div>
-          <div class="side-card-sub">Distribution across all 3,445 reviews</div>
-        </div>
-        <button class="copy-btn-small" onclick="copyTileContent('segments')" title="Copy data">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
-        </button>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:12px">
-        <div style="position:relative;height:140px;width:100%">
-          <canvas id="segmentPieChart"></canvas>
-        </div>
-        <div id="seg-legend" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px"></div>
-      </div>
+    <!-- Data Sources (Credibility First) -->
+    <div class="side-card" id="sources-card">
+      <div class="side-card-title">✓ Data Credibility</div>
+      <div class="side-card-sub">4,225 reviews from 5 verified sources</div>
+      <div id="source-bars" style="margin-top:14px"></div>
     </div>
 
-    <!-- Pain Points by Segment -->
-    <div class="side-card">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <div>
-          <div class="side-card-title">Pain Points by Segment</div>
-          <div class="side-card-sub">Which frustrations hit each user type hardest</div>
-        </div>
-        <button class="copy-btn-small" onclick="copyTileContent('pain-by-segment')" title="Copy data">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
-        </button>
-      </div>
-      <div id="pain-by-segment"></div>
-    </div>
-
-    <!-- Discovery Failure Root Causes -->
-    <div class="side-card">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <div>
-          <div class="side-card-title">Why Discovery Fails</div>
-          <div class="side-card-sub">Root causes of repeat listening by segment</div>
-        </div>
-        <button class="copy-btn-small" onclick="copyTileContent('discovery-failure')" title="Copy data">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
-        </button>
-      </div>
-      <div id="discovery-failure"></div>
-    </div>
-
-    <!-- Overall Pain Points -->
+    <!-- Overall Pain Points (What's Broken) -->
     <div class="side-card">
       <div style="display:flex;justify-content:space-between;align-items:center">
         <div>
@@ -625,28 +596,58 @@
       <div id="pain-bars"></div>
     </div>
 
+    <!-- Pain Points by Segment (Impact by User Type) -->
+    <div class="side-card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div class="side-card-title">Impact by User Type</div>
+          <div class="side-card-sub">Which problems hit each segment hardest</div>
+        </div>
+        <button class="copy-btn-small" onclick="copyTileContent('pain-by-segment')" title="Copy data">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        </button>
+      </div>
+      <div id="pain-by-segment"></div>
+    </div>
+
+    <!-- Discovery Failure Root Causes -->
+    <div class="side-card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div class="side-card-title">Root Causes</div>
+          <div class="side-card-sub">Why discovery fails for each segment</div>
+        </div>
+        <button class="copy-btn-small" onclick="copyTileContent('discovery-failure')" title="Copy data">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        </button>
+      </div>
+      <div id="discovery-failure"></div>
+    </div>
+
+    <!-- User Segments Distribution -->
+    <div class="side-card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div class="side-card-title">User Segments</div>
+          <div class="side-card-sub">5 user types analyzed (3,445 reviews)</div>
+        </div>
+        <button class="copy-btn-small" onclick="copyTileContent('segments')" title="Copy data">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        </button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="position:relative;height:140px;width:100%">
+          <canvas id="segmentPieChart"></canvas>
+        </div>
+        <div id="seg-legend" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px"></div>
+      </div>
+    </div>
+
     <!-- Verbatims -->
     <div class="side-card">
       <div class="side-card-title">User Verbatims</div>
-      <div class="side-card-sub">Actual quotes from the corpus</div>
+      <div class="side-card-sub">Real quotes that prove the insights</div>
       <div id="verbatims"></div>
-    </div>
-
-    <!-- Data Sources Evidence -->
-    <div class="side-card" id="sources-card">
-      <div class="side-card-title">Data Sources</div>
-      <div class="side-card-sub">4,225 reviews collected from 5 platforms</div>
-      <div id="source-bars" style="margin-top:14px"></div>
-      <button id="live-fetch-btn" style="
-        margin-top:16px; width:100%; padding:10px 0;
-        background: rgba(29,185,84,0.1); border: 1px solid rgba(29,185,84,0.3);
-        border-radius:10px; color:var(--accent); font-size:12px; font-weight:700;
-        cursor:pointer; letter-spacing:.5px; transition:background .2s;
-      " onmouseover="this.style.background='rgba(29,185,84,0.18)'"
-         onmouseout="this.style.background='rgba(29,185,84,0.1)'">
-        ▶ RUN LIVE APP STORE FETCH
-      </button>
-      <div id="live-fetch-result" style="margin-top:12px"></div>
     </div>
 
   </aside>
