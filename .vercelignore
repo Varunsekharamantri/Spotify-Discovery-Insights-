@@ -1,0 +1,17 @@
+# Keep the serverless upload small and under Vercel's limits.
+venv/
+.git/
+__pycache__/
+*.pyc
+*.log
+
+# Not needed at runtime (the dashboard reads staging.db, not the CSV or scrapers)
+1_data_ingestion/data/scraped_reviews.csv
+1_data_ingestion/data/ingestion_log_*.json
+1_data_ingestion/scrapers/
+1_data_ingestion/*.py
+1_data_ingestion/README.md
+
+# Docs
+WORKFLOW.md
+Problem Statement_Spotify.md

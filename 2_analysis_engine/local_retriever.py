@@ -126,11 +126,39 @@ def _score_row(query_tokens: set[str], text: str, sentiment: str | None,
     return score
 
 
+def _ensure_writable_db(path: str) -> str:
+    """Return a DB path that SQLite can open for reads.
+
+    On serverless platforms (Vercel/AWS Lambda) the deployment filesystem is
+    read-only, but SQLite needs a writable directory for its lock/journal files
+    even to run SELECTs. When we detect that environment, copy the bundled corpus
+    into /tmp (the only writable location) once per cold start and read from there.
+    Locally this is a no-op.
+    """
+    import os
+    import shutil
+    import tempfile
+
+    on_serverless = bool(os.environ.get("VERCEL") or os.environ.get("AWS_LAMBDA_FUNCTION_NAME"))
+    if not on_serverless:
+        return path
+    try:
+        tmp_path = os.path.join(tempfile.gettempdir(), "staging.db")
+        if not os.path.exists(tmp_path) and os.path.exists(path):
+            shutil.copy2(path, tmp_path)
+            logger.info("Serverless: copied corpus DB to writable %s", tmp_path)
+        return tmp_path if os.path.exists(tmp_path) else path
+    except OSError as exc:
+        logger.warning("Could not stage DB in /tmp (%s) — using original path", exc)
+        return path
+
+
 class LocalRetriever:
     def __init__(self, db_path: str | None = None):
-        self.db_path = db_path or str(
+        resolved = db_path or str(
             Path(__file__).resolve().parent / "../1_data_ingestion/data/staging.db"
         )
+        self.db_path = _ensure_writable_db(resolved)
         self._doc_freq: dict[str, int] = {}
         self._total_docs: int = 0
 
