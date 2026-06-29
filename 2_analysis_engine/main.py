@@ -531,35 +531,35 @@ async def scraper_evidence():
     scrapers_info = {
         "appstore": {
             "label": "🍎 Apple App Store",
-            "file": "phase1_ingestion/scrapers/appstore_scraper.py",
+            "file": "1_data_ingestion/scrapers/appstore_scraper.py",
             "auth": "None (Apple iTunes RSS API)",
             "live_demo": True,
             "description": "Fetches reviews from Apple App Store using public RSS feed"
         },
         "playstore": {
             "label": "▶️  Google Play Store",
-            "file": "phase1_ingestion/scrapers/playstore_scraper.py",
+            "file": "1_data_ingestion/scrapers/playstore_scraper.py",
             "auth": "None (google-play-scraper library)",
             "live_demo": True,
             "description": "Scrapes Google Play Store using reverse-engineered API"
         },
         "reddit": {
             "label": "🔴 Reddit",
-            "file": "phase1_ingestion/scrapers/reddit_scraper.py + pullpush_client.py",
+            "file": "1_data_ingestion/scrapers/reddit_scraper.py + pullpush_client.py",
             "auth": "Optional (PRAW), Fallback: PullPush (public archive)",
             "live_demo": True,
             "description": "Fetches r/spotify discussions and comments"
         },
         "forum": {
             "label": "💬 Spotify Community Forum",
-            "file": "phase1_ingestion/scrapers/forum_scraper.py",
+            "file": "1_data_ingestion/scrapers/forum_scraper.py",
             "auth": "None (public forum scrape)",
             "live_demo": False,
             "description": "Scrapes community.spotify.com discussion threads"
         },
         "twitter": {
             "label": "🐦 Twitter / X",
-            "file": "phase1_ingestion/scrapers/twitter_scraper.py",
+            "file": "1_data_ingestion/scrapers/twitter_scraper.py",
             "auth": "Required (Tweepy or Apify fallback)",
             "live_demo": False,
             "description": "Fetches recent Spotify-related tweets"
@@ -583,7 +583,7 @@ async def scraper_evidence():
             "All counts verified from SQLite corpus."
         ),
         "scrapers": scrapers_info,
-        "repo_url": "https://github.com/YOUR_USERNAME/NL-Spotify/tree/main/phase1_ingestion/scrapers"
+        "repo_url": "https://github.com/YOUR_USERNAME/NL-Spotify/tree/main/1_data_ingestion/scrapers"
     }
 
 

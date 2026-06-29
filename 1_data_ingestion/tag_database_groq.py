@@ -200,7 +200,7 @@ def call_groq_api(api_key: str, batch: list[dict], retries: int = 3) -> list[dic
 def main():
     api_key = get_api_key()
     
-    db_path = Path(__file__).resolve().parents[1] / "phase1_ingestion" / "data" / "staging.db"
+    db_path = Path(__file__).resolve().parents[1] / "1_data_ingestion" / "data" / "staging.db"
     if not db_path.exists():
         logger.error("Database does not exist at: %s", db_path.resolve())
         sys.exit(1)

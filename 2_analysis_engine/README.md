@@ -5,7 +5,7 @@ Public demo endpoint for Deliverable #1.
 ## Quick start (local)
 
 ```powershell
-cd "phase3_analysis"
+cd "2_analysis_engine"
 pip install -r requirements.txt
 python main.py
 ```
@@ -43,7 +43,7 @@ Supported `query_type` values:
 
 1. Push repo to GitHub
 2. Railway → New Project → Deploy from repo
-3. Set root directory / Dockerfile: `phase3_analysis/Dockerfile`
+3. Set root directory / Dockerfile: `2_analysis_engine/Dockerfile`
 4. Environment variables:
    - `OPENAI_API_KEY` (optional — enables LLM synthesis)
    - `PINECONE_API_KEY` + `PINECONE_INDEX_NAME` (optional — enables vector retrieval)
@@ -57,7 +57,7 @@ The demo works even without OpenAI/Pinecone using local SQLite retrieval.
 If indexing fails with `insufficient_quota`, add billing at platform.openai.com, then run:
 
 ```powershell
-cd phase2_rag
+cd 2_analysis_engine
 python run_indexing.py
 ```
 

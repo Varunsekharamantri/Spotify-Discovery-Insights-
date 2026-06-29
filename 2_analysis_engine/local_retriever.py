@@ -129,7 +129,7 @@ def _score_row(query_tokens: set[str], text: str, sentiment: str | None,
 class LocalRetriever:
     def __init__(self, db_path: str | None = None):
         self.db_path = db_path or str(
-            Path(__file__).resolve().parent / "../phase1_ingestion/data/staging.db"
+            Path(__file__).resolve().parent / "../1_data_ingestion/data/staging.db"
         )
         self._doc_freq: dict[str, int] = {}
         self._total_docs: int = 0

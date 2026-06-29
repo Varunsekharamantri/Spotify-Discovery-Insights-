@@ -57,7 +57,7 @@ Each tab runs the full AI pipeline in real time:
 ### Q: Can I test individual scrapers?
 **Yes, two ways:**
 
-1. **Code review**: GitHub → `/phase1_ingestion/scrapers/` → inspect Python files
+1. **Code review**: GitHub → `/1_data_ingestion/scrapers/` → inspect Python files
 2. **Live fetch**: Hit `/api/live-fetch` endpoint to see 9 real reviews from the 3 key-free scrapers (App Store, Play Store, Reddit)
 3. **Scraper summary**: Hit `/api/scrapers` endpoint to see what each of the 5 scrapers collected
 
@@ -71,7 +71,7 @@ Each tab runs the full AI pipeline in real time:
 │  • twitter_scraper.py     → 59 reviews                  │
 └─────────────────────────────────────────────────────────┘
                            ↓
-        [SQLite: phase1_ingestion/data/staging.db]
+        [SQLite: 1_data_ingestion/data/staging.db]
                   4,225 total reviews
                            ↓
         [TF-IDF + Groq Synthesis]
@@ -93,7 +93,41 @@ Each scraper is a dedicated file. Jury can inspect:
 | 💬 Spotify Community | `forum_scraper.py` | None | — | 913 |
 | 🐦 Twitter / X | `twitter_scraper.py` | Yes | — | 59 |
 
-**All in:** `phase1_ingestion/scrapers/`
+**All in:** `1_data_ingestion/scrapers/`
+
+### 📄 Inspect the raw scraped data
+
+The full corpus is exported to a single CSV for easy review — one row per review,
+with the raw scrape (source, author, text) plus the AI categorization
+(sentiment, theme, frustration, jtbd, segment):
+
+- **[`1_data_ingestion/data/scraped_reviews.csv`](1_data_ingestion/data/scraped_reviews.csv)** — all 4,225 reviews
+- Regenerate anytime with `python 1_data_ingestion/export_csv.py`
+
+---
+
+## Repository Structure
+
+```
+.
+├── 1_data_ingestion/      # Phase 1 — scrape & store
+│   ├── scrapers/          #   5 source scrapers (App Store, Play Store, Reddit, Forum, Twitter)
+│   ├── data/
+│   │   ├── staging.db     #   SQLite corpus — 4,225 reviews
+│   │   └── scraped_reviews.csv  #   human-readable export of the corpus
+│   └── export_csv.py      #   regenerates the CSV from staging.db
+│
+├── 2_analysis_engine/     # Phase 2 — retrieve, synthesize, serve
+│   ├── local_retriever.py #   TF-IDF retrieval (+ content moderation)
+│   ├── analyzer.py        #   LLM synthesis (Groq) + stats + verbatims
+│   ├── generate_baseline.py #  precompute the dashboard baseline reports
+│   ├── main.py            #   FastAPI server + API endpoints
+│   └── static/index.html  #   single-page dashboard UI
+│
+├── api/                   # Serverless entry point (Vercel)
+├── WORKFLOW.md            # Full pipeline overview (slide-ready)
+└── README.md
+```
 
 ---
 
@@ -146,7 +180,7 @@ pip install -r requirements.txt
 
 echo "GROQ_API_KEY=your_key_here" > .env
 
-cd phase3_analysis
+cd 2_analysis_engine
 uvicorn main:app --host 0.0.0.0 --port 8080
 
 # Open http://localhost:8080

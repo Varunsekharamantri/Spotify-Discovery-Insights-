@@ -30,7 +30,7 @@
 ## File Structure
 
 ```
-phase1_ingestion/
+1_data_ingestion/
 ├── .env.example            ← Copy to .env and fill in API keys
 ├── requirements.txt        ← All Python dependencies
 ├── config.py               ← Centralised settings (pydantic-settings)
@@ -57,7 +57,7 @@ phase1_ingestion/
 ### 1. Install dependencies
 
 ```powershell
-cd "c:\Users\admin\OneDrive\Desktop\Varun Files\NL Spotify\phase1_ingestion"
+cd "c:\Users\admin\OneDrive\Desktop\Varun Files\NL Spotify\1_data_ingestion"
 python -m venv venv
 .\venv\Scripts\activate
 pip install -r requirements.txt
