@@ -1,33 +1,26 @@
-# Phase 3 — Review Analysis API (Jury Demo)
+# Phase 3 — Review Analysis API
 
-Public demo endpoint for Deliverable #1.
+Serves the 6-question insight dashboard for Deliverable #1.
 
 ## Quick start (local)
 
-```powershell
-cd "2_analysis_engine"
-pip install -r requirements.txt
-python main.py
+```bash
+# from the repo root
+bash start_server.sh
 ```
 
-Open **http://localhost:8080** — the jury demo UI.
-
-API token (default): `demo-spotify-2026`
+Open **http://localhost:8080** — the dashboard UI.
 
 ## How it works
 
-1. **Retrieval** — tries Pinecone vectors first; falls back to SQLite keyword search (no OpenAI needed)
-2. **Synthesis** — tries OpenAI GPT; falls back to extractive report if quota/billing blocked
-3. **Output** — markdown report + structured JSON with quotes and source breakdown
+1. **Retrieval** — local TF-IDF keyword search over the SQLite corpus (no vector DB / external embeddings needed), with Spotify-domain term boosting and content moderation.
+2. **Synthesis** — **Claude (Opus 4.8)** analyzes the retrieved reviews plus full-corpus SQL stats and writes each structured insight report. The six reports are precomputed into `data/baseline_reports.json` and served instantly.
+3. **Output** — markdown report + structured JSON with key findings, quotes, stats, and source breakdown.
 
 ## API
 
 ```http
-POST /api/analyze
-Authorization: Bearer demo-spotify-2026
-Content-Type: application/json
-
-{"query_type": "full_report"}
+GET /api/baseline?query_type=discovery_barriers
 ```
 
 Supported `query_type` values:
@@ -37,28 +30,20 @@ Supported `query_type` values:
 - `repeat_listening`
 - `user_segments`
 - `unmet_needs`
-- `full_report`
 
-## Deploy to Railway (jury link)
+Other endpoints: `GET /health`, `GET /api/sources`, `GET /api/live-fetch`, `GET /api/scrapers`, `GET /api/query-types`.
 
-1. Push repo to GitHub
-2. Railway → New Project → Deploy from repo
-3. Set root directory / Dockerfile: `2_analysis_engine/Dockerfile`
-4. Environment variables:
-   - `OPENAI_API_KEY` (optional — enables LLM synthesis)
-   - `PINECONE_API_KEY` + `PINECONE_INDEX_NAME` (optional — enables vector retrieval)
-   - `DEMO_API_TOKEN=demo-spotify-2026`
-5. Copy the public URL → **submission link**
+## The served reports
 
-The demo works even without OpenAI/Pinecone using local SQLite retrieval.
+The dashboard serves `data/baseline_reports.json`, which holds the **Claude
+(Opus 4.8) analysis** — the source of truth. It is precomputed, so the dashboard
+needs no API key at runtime.
 
-## OpenAI billing note
+> ⚠️ `generate_baseline.py` produces the older *extractive* scaffold and would
+> **overwrite** the Claude analysis in `data/baseline_reports.json`. Don't run it
+> unless you intend to rebuild that extractive version from scratch.
 
-If indexing fails with `insufficient_quota`, add billing at platform.openai.com, then run:
+## Deploy
 
-```powershell
-cd 2_analysis_engine
-python run_indexing.py
-```
-
-Until then, the analysis API still works via local retrieval + extractive synthesis.
+Deployable to Render or Vercel (see `render.yaml` / `vercel.json` at the repo root).
+No API key is required for the dashboard to serve the Claude analysis.

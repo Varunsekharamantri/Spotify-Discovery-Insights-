@@ -15,7 +15,7 @@ class Settings(BaseSettings):
     )
 
     groq_api_key: str = ""
-    demo_api_token: str = ""          # set to require Bearer token on /api/generate-report
+    demo_api_token: str = ""          # reserved: optional Bearer token for protected endpoints
     api_host: str = "0.0.0.0"
     api_port: int = 8080
     log_level: str = "INFO"

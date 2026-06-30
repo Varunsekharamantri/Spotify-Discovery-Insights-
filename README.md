@@ -2,13 +2,13 @@
 
 **Next Leap Fellowship · Part 1 Submission**
 
-An AI system that ingests 4,225+ Spotify user reviews from 5 sources, retrieves relevant evidence via TF-IDF, and synthesises product insights using Groq (Llama 3.3-70B) — answering all 6 Part 1 research questions.
+An AI system that ingests 4,225+ Spotify user reviews from 5 sources, retrieves relevant evidence via TF-IDF, and synthesises product insights using **Claude (Opus 4.8)** — answering all 6 Part 1 research questions.
 
 ---
 
-## How to Test the Workflow (Jury)
+## How to Test the Workflow
 
-Visit the live URL → the dashboard shows **4,225 reviews already analyzed** from 5 platforms with fresh AI synthesis.
+Visit the live URL → the dashboard shows **4,225 reviews collected / 3,445 AI-analyzed** from 5 platforms, with the insight reports authored by Claude.
 
 ### Dashboard Overview
 
@@ -18,13 +18,13 @@ Visit the live URL → the dashboard shows **4,225 reviews already analyzed** fr
 
 **2. KPIs** (visible immediately)
 - Total Reviews: 4,225 from 5 sources
-- Analyzed Reviews: 3,445 AI-categorized reviews
+- 3,445 AI-analyzed reviews (categorized with themes & user types)
 
 **3. User Segments Pie Chart** (top-right, always visible)
 - 5 user types: Passive Seeker (31.2%), Ad-Supported (18.1%), Active Curator (16.9%), Routine Listener (13.6%), Trend Follower (4.0%)
 - Click copy button to export for presentations
 
-**4. Click each of the 4 research tabs** for fresh AI-generated insight reports:
+**4. Click each of the 4 research tabs** for the Claude AI-generated insight reports:
 
 | Tab | Research Question Answered |
 |-----|---------------------------|
@@ -33,10 +33,12 @@ Visit the live URL → the dashboard shows **4,225 reviews already analyzed** fr
 | **Listening Behaviors** | What listening behaviors are users trying to achieve? |
 | **Unmet Needs** | What unmet needs emerge consistently across reviews? |
 
-Each tab runs the full AI pipeline in real time:
-1. TF-IDF retrieval pulls the 50 most relevant reviews from the 4,225-review corpus
-2. Groq (Llama 3.3-70B) synthesises a structured insight report
+Each report is produced by the full AI pipeline:
+1. TF-IDF retrieval pulls the most relevant reviews from the 4,225-review corpus
+2. Claude (Opus 4.8) synthesises a structured insight report
 3. Quantitative stats, key findings, and real user verbatims are returned
+
+The six reports are precomputed and served instantly from `2_analysis_engine/data/baseline_reports.json` — identical on every load, no runtime API key required.
 
 **5. Right Sidebar** (story arc)
 - **Data Credibility** — 4,225 from 5 verified sources
@@ -44,8 +46,9 @@ Each tab runs the full AI pipeline in real time:
 - **Frustrations by Segment** — Which problems hit each user type hardest
 - **Root Causes** — Why discovery fails (data-driven barriers by segment)
 - **User Verbatims** — Real quotes proving the insights
+- **Live Fetch** — pull a few fresh reviews from the sources right now (proves the scrapers work)
 
-> **Performance:** First tab loads in ~3s (Groq LLM time). All other tabs load instantly from cache. All data exportable via copy buttons.
+> **Performance:** All tabs load instantly — the Claude analysis is precomputed and served as a static report file. Live Fetch is the only on-demand call. All data exportable via copy buttons.
 
 ---
 
@@ -58,7 +61,7 @@ Each tab runs the full AI pipeline in real time:
 **Yes, two ways:**
 
 1. **Code review**: GitHub → `/1_data_ingestion/scrapers/` → inspect Python files
-2. **Live fetch**: Hit `/api/live-fetch` endpoint to see 9 real reviews from the 3 key-free scrapers (App Store, Play Store, Reddit)
+2. **Live fetch**: Hit `/api/live-fetch` endpoint to see real reviews from the 3 key-free scrapers (App Store, Play Store, Reddit)
 3. **Scraper summary**: Hit `/api/scrapers` endpoint to see what each of the 5 scrapers collected
 
 ```
@@ -74,7 +77,7 @@ Each tab runs the full AI pipeline in real time:
         [SQLite: 1_data_ingestion/data/staging.db]
                   4,225 total reviews
                            ↓
-        [TF-IDF + Groq Synthesis]
+        [TF-IDF + Claude (Opus 4.8) Synthesis]
                            ↓
         [6 AI-Generated Insight Reports]
 ```
@@ -83,7 +86,7 @@ Each tab runs the full AI pipeline in real time:
 
 ## Scraper Code & Evidence
 
-Each scraper is a dedicated file. Jury can inspect:
+Each scraper is a dedicated file:
 
 | Source | File | Auth | Live Demo | Collected |
 |--------|------|------|---|---|
@@ -119,13 +122,14 @@ with the raw scrape (source, author, text) plus the AI categorization
 │
 ├── 2_analysis_engine/     # Phase 2 — retrieve, synthesize, serve
 │   ├── local_retriever.py #   TF-IDF retrieval (+ content moderation)
-│   ├── analyzer.py        #   LLM synthesis (Groq) + stats + verbatims
-│   ├── generate_baseline.py #  precompute the dashboard baseline reports
+│   ├── analyzer.py        #   retrieval + stats + verbatims
+│   ├── generate_baseline.py #  precompute the dashboard reports
+│   ├── data/baseline_reports.json #  the Claude analysis served to the dashboard
 │   ├── main.py            #   FastAPI server + API endpoints
 │   └── static/index.html  #   single-page dashboard UI
 │
 ├── api/                   # Serverless entry point (Vercel)
-├── WORKFLOW.md            # Full pipeline overview (slide-ready)
+├── WORKFLOW.md            # Full pipeline overview
 └── README.md
 ```
 
@@ -138,7 +142,7 @@ with the raw scrape (source, author, text) plus the AI categorization
                                        ↓
                               TF-IDF Retrieval (local, no vector DB)
                                        ↓
-                           Groq · Llama 3.3-70B Synthesis
+                           Claude (Opus 4.8) Synthesis
                                        ↓
                      6-Question AI Dashboard (FastAPI + HTML)
 ```
@@ -150,9 +154,9 @@ with the raw scrape (source, author, text) plus the AI categorization
 
 ### Phase 3 — AI Analysis Engine
 - **Retrieval**: Local TF-IDF with domain-boosted terms
-- **Synthesis**: Groq Llama 3.3-70B + extractive fallback
+- **Synthesis**: Claude (Opus 4.8), served from a precomputed report file
 - **Verbatims**: Category-matched, de-duplicated, full-text quotes
-- **Stats**: Live quantitative breakdowns from SQLite
+- **Stats**: Quantitative breakdowns from SQLite over the full corpus
 
 ---
 
@@ -162,9 +166,9 @@ with the raw scrape (source, author, text) plus the AI categorization
 |-------|-----------|
 | API | FastAPI + Uvicorn |
 | Data store | SQLite — 19MB, 4,225 reviews |
-| Retrieval | Local TF-IDF (no Pinecone / OpenAI needed) |
-| LLM | Groq · Llama 3.3-70B Versatile |
-| Deployment | Render.com (persistent Python server) |
+| Retrieval | Local TF-IDF (no Pinecone / external embeddings needed) |
+| AI analysis | Claude (Opus 4.8) |
+| Deployment | Render.com / Vercel |
 
 ---
 
@@ -175,27 +179,27 @@ git clone <repo-url>
 cd NL-Spotify
 
 python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
+./venv/bin/pip install -r requirements.txt
 
-echo "GROQ_API_KEY=your_key_here" > .env
-
-cd 2_analysis_engine
-uvicorn main:app --host 0.0.0.0 --port 8080
+# Launch the dashboard (calls the venv python directly)
+bash start_server.sh
 
 # Open http://localhost:8080
 ```
 
+No API key is required to run the dashboard — the Claude analysis is served from
+the precomputed `2_analysis_engine/data/baseline_reports.json`.
+
 ## API Endpoints
 
 ```
-GET  /                    → Dashboard UI
-GET  /health              → Corpus size + model info
-GET  /api/sources         → Per-source review counts + samples
-GET  /api/live-fetch      → 9 reviews from 3 key-free sources
-GET  /api/scrapers        → Evidence of all 5 scrapers + corpus
-GET  /api/query-types     → List all 6 research questions
-POST /api/generate-report → Run AI analysis
+GET  /                  → Dashboard UI
+GET  /health            → Corpus size + info
+GET  /api/baseline      → Claude AI analysis report for a query type
+GET  /api/sources       → Per-source review counts + samples
+GET  /api/live-fetch    → Live reviews from the key-free sources
+GET  /api/scrapers      → Evidence of all 5 scrapers + corpus
+GET  /api/query-types   → List all 6 research questions
 ```
 
-**Query types:** `discovery_barriers` · `recommendation_frustrations` · `listening_behaviors` · `unmet_needs` · `full_report`
+**Query types:** `discovery_barriers` · `recommendation_frustrations` · `listening_behaviors` · `repeat_listening` · `user_segments` · `unmet_needs`

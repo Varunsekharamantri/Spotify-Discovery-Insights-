@@ -1,10 +1,14 @@
 """
-Generate the precomputed baseline reports shown instantly on dashboard load.
+Generate the deterministic extractive scaffold for the dashboard reports.
 
-Run this ONCE (offline) to produce data/baseline_reports.json. The dashboard
-serves these stored reports immediately on every page load/refresh (fast, stable,
-no rate-limit pressure). The "Fresh Analysis" button runs a live LLM synthesis on
-top — it never overwrites this baseline.
+The dashboard serves data/baseline_reports.json instantly on every load. In the
+current design that file holds the **Claude (Opus 4.8) analysis**, authored over
+the corpus — it is the source of truth for the live dashboard.
+
+⚠️  This script produces the older *extractive* report (retrieval + SQL stats,
+no LLM prose). Running it OVERWRITES data/baseline_reports.json and would replace
+the Claude analysis with extractive text. Only run it if you intend to rebuild
+the extractive scaffold from scratch; otherwise leave the Claude reports in place.
 
 Usage:
     python generate_baseline.py

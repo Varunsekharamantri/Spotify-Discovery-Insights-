@@ -177,16 +177,14 @@ Every document, regardless of source, is stored in this format:
 
 ---
 
-## Next Steps → Phase 2
+## Next Steps → Phase 2 / 3
 
-Once you have ~5,000+ documents in `./data/staging.db`:
+Once the reviews are in `./data/staging.db`:
 
-```
-GET /api/export?batch_size=2000
-```
+1. **Categorize (Phase 2)** — `tag_database_groq.py` batch-tags each review with
+   theme, segment, frustration, and JTBD (this step used Groq Llama-3.1-8b).
+2. **Analyze (Phase 3)** — `2_analysis_engine/` retrieves relevant reviews with
+   local **TF-IDF** (no embeddings / vector DB) and the dashboard serves the
+   **Claude (Opus 4.8)** insight reports.
 
-Pass the returned documents to the **Phase 2 RAG Engine** which will:
-1. Chunk each document (512 tokens, 50 overlap)
-2. Embed with OpenAI `text-embedding-3-large`
-3. Upsert to Pinecone `spotify-reviews` namespace
-4. Mark docs as sent via `POST /api/mark-sent`
+No OpenAI embeddings or Pinecone are used — retrieval is local TF-IDF over SQLite.

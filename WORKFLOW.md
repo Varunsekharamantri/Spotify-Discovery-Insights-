@@ -6,13 +6,11 @@ A single-page dashboard that analyzes real Spotify user reviews to surface why u
 
 The dashboard answers 6 research questions about music discovery on Spotify, backed by a corpus of real user reviews.
 
-- **Executive summary banner + KPIs** — headline insight plus review counts (4,225 ingested / 3,445 analyzed).
+- **Executive summary banner + KPIs** — headline insight plus review counts (4,225 collected / 3,445 AI-analyzed).
 - **User-segment pie chart** — breakdown of user segments, always visible.
 - **4 research tabs** — each shows a full insight report (executive summary, key findings, narrative) for its question.
-- **Right sidebar story arc** — Data Credibility → Top Pain Points → Frustrations by Segment → Root Causes → User Verbatims.
-- **Two analysis modes:**
-  - On load → **Baseline analysis** (precomputed, instant, stable) — blue badge.
-  - **"Fresh Analysis" button** → live LLM run with a confirmation dialog → green "Live AI synthesis" badge with timestamp + model.
+- **Right sidebar story arc** — Data Credibility → Top Pain Points → Frustrations by Segment → Root Causes → User Verbatims, plus a Live Fetch button that pulls a few fresh reviews straight from the sources (proves the ingestion is real).
+- **AI analysis by Claude** — every report is authored by Claude (Opus 4.8) and served instantly; a badge labels it accordingly.
 - **Copy buttons** on every tile.
 
 ### The 6 research questions
@@ -35,16 +33,18 @@ The dashboard answers 6 research questions about music discovery on Spotify, bac
 - **1,077 reviews** contain explicit frustrations — pain-point percentages are computed on this frustrated subset, not diluted by neutral reviews.
 
 **Phase 3 — Analysis engine (retrieval + synthesis)**
-1. **Retrieve** — Local TF-IDF keyword search with Spotify-domain term boosting and content moderation (filters adult/hate content). Pulls the 25 most relevant reviews per question.
-2. **Synthesize** — Groq LLM generates a structured insight report. Model fallback chain: Llama 3.3-70B → Llama 3.1-8B if the daily token budget is exhausted.
-3. **Quantify** — All statistics (percentages, segments, pain points) are computed by SQL over the full 3,445-review corpus and passed to the LLM as aggregate context.
+1. **Retrieve** — Local TF-IDF keyword search with Spotify-domain term boosting and content moderation (filters adult/hate content) surfaces the most relevant reviews per question.
+2. **Synthesize** — **Claude (Opus 4.8)** analyzes the retrieved reviews together with the corpus statistics and writes a structured insight report (executive summary, key findings, narrative).
+3. **Quantify** — All statistics (percentages, segments, pain points) are computed by SQL over the full 3,445-review corpus and feed the analysis.
 4. **Evidence** — Topically-relevant, deduplicated verbatim user quotes are attached to each finding.
+
+The six reports are precomputed and stored in `2_analysis_engine/data/baseline_reports.json`, so the dashboard serves them instantly and identically on every load — no live API key required at runtime.
 
 ## Tech stack
 - **API:** FastAPI + Uvicorn
 - **Data store:** SQLite (4,225 reviews)
 - **Retrieval:** Local TF-IDF (no vector DB / external embeddings needed)
-- **LLM:** Groq — Llama 3.3-70B → Llama 3.1-8B fallback chain
+- **AI analysis:** Claude (Opus 4.8)
 - **Frontend:** Single-page HTML/JS dashboard
 
 ## Architecture (text diagram)
@@ -56,11 +56,11 @@ SQLite corpus — 4,225 reviews (source, sentiment, theme, segment, JTBD, frustr
         │   Phase 2: AI categorization → 3,445 categorized, 1,077 with explicit frustrations
         ▼
 Phase 3 Analysis Engine
-   ├─ TF-IDF retrieval (domain-boosted, content-moderated) → 25 relevant reviews
+   ├─ TF-IDF retrieval (domain-boosted, content-moderated) → relevant reviews
    ├─ SQL aggregate stats over full 3,445 corpus
-   ├─ Groq LLM synthesis (Llama 3.3-70B → 3.1-8B fallback)
+   ├─ Claude (Opus 4.8) synthesis → structured insight report
    └─ Relevant, de-duplicated verbatim quotes
         ▼
 6-Question AI Dashboard (FastAPI + HTML)
-   • Baseline mode (instant) + Fresh Analysis mode (live)
+   • Claude analysis served instantly from a precomputed report file
 ```

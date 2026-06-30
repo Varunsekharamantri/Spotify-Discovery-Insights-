@@ -48,7 +48,7 @@ app = FastAPI(
     title="Spotify AI Discovery Engine — Review Analysis API",
     description=(
         "Analyzes Spotify user feedback at scale across App Store, Play Store, Reddit, "
-        "Community forums, and social media. Synthesizes product insights via Groq (Llama 3.3-70B) "
+        "Community forums, and social media. Synthesizes product insights via Claude (Opus 4.8) "
         "with local TF-IDF retrieval as the evidence layer."
     ),
     version="1.0.0",
@@ -105,7 +105,7 @@ async def health():
         "status": "healthy",
         "service": "spotify-review-analysis",
         "corpus_documents": corpus_size,
-        "synthesis_model": "groq/llama-3.3-70b-versatile",
+        "synthesis_model": "claude-opus-4-8",
         "supported_queries": list(ANALYSIS_SPECS.keys()) + ["full_report"],
     }
 
