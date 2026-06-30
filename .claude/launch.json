@@ -4,7 +4,7 @@
     {
       "name": "analysis-api",
       "runtimeExecutable": "/bin/bash",
-      "runtimeArgs": ["/Users/naveenpiridi/Downloads/NL Spotify/start_server.sh"],
+      "runtimeArgs": ["/Applications/NL Spotify/start_server.sh"],
       "port": 8080
     }
   ]
