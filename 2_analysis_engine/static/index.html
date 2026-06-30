@@ -377,7 +377,7 @@
     <div style="font-size:11px;color:var(--muted)">Powered by <strong style="color:#fff">Claude (Opus 4.8)</strong></div>
     <div class="corpus-pill">
       <div class="dot"></div>
-      <span id="corpus-label">3,445 AI-analyzed</span>
+      <span id="corpus-label">3,445 AI-analyzed Reviews</span>
     </div>
   </div>
 </header>
@@ -667,7 +667,7 @@
       const tagged = s.fully_categorized_reviews || 0;
       document.getElementById("kpi-tagged").textContent = tagged.toLocaleString();
       document.getElementById("corpus-label").textContent =
-        `${(s.fully_categorized_reviews || 3445).toLocaleString()} AI-analyzed`;
+        `${(s.fully_categorized_reviews || 3445).toLocaleString()} AI-analyzed Reviews`;
 
       // Infographics (full dataset)
       const segs = s.full_percentages?.segment || {};
