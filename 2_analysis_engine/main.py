@@ -1,10 +1,11 @@
 """
-Phase 3 — Review Analysis API (demo endpoint)
+Phase 3 — Review Analysis API
 
-POST /api/generate-report  — run RAG-backed insight analysis
-GET  /api/query-types      — list available query types
-GET  /                     — browser demo UI
-GET  /health               — health + corpus stats
+GET  /api/baseline     — serve the Claude AI analysis report for a query type
+GET  /api/sources      — corpus source breakdown (sidebar)
+GET  /api/live-fetch   — pull a few live reviews from sources (data-proof demo)
+GET  /                 — browser dashboard UI
+GET  /health           — health + corpus stats
 """
 from __future__ import annotations
 
@@ -630,26 +631,6 @@ async def baseline(query_type: str):
     meta = result.setdefault("synthesis_metadata", {})
     meta["baseline"] = True
     return JSONResponse(content={"status": "success", **result})
-
-
-@app.post("/api/generate-report", tags=["Analysis"])
-async def analyze(body: AnalyzeRequest, _: None = Depends(verify_token)):
-    try:
-        result = get_analyzer().analyze(body.query_type, body.custom_question)
-        # Return with no-cache headers to ensure fresh synthesis for jury verification
-        return JSONResponse(
-            content={"status": "success", **result},
-            headers={
-                "Cache-Control": "no-cache, no-store, must-revalidate",
-                "Pragma": "no-cache",
-                "Expires": "0",
-            },
-        )
-    except ValueError as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
-    except Exception as exc:
-        logger.exception("Analysis failed")
-        raise HTTPException(status_code=500, detail=str(exc)) from exc
 
 
 @app.get("/", include_in_schema=False)
