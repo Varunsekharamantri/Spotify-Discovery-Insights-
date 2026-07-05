@@ -498,6 +498,9 @@
       <div class="side-card-title">✓ Data Credibility</div>
       <div class="side-card-sub">4,225 reviews from 5 verified sources</div>
       <div id="source-bars" style="margin-top:14px"></div>
+      <button id="live-fetch-btn" style="margin-top:14px;width:100%;padding:9px 12px;background:rgba(29,185,84,0.12);border:1px solid rgba(29,185,84,0.35);border-radius:8px;color:var(--accent);font-size:12px;font-weight:700;cursor:pointer;letter-spacing:.3px;transition:background .2s" onmouseover="this.style.background='rgba(29,185,84,0.2)'" onmouseout="this.style.background='rgba(29,185,84,0.12)'" title="Scrape a few reviews live from App Store, Play Store & Reddit to prove the pipeline runs in real time">🔄 Run Live Scrape</button>
+      <div style="font-size:10px;color:var(--muted);margin-top:6px;text-align:center">Proves scraping runs live — not stored</div>
+      <div id="live-fetch-result" style="margin-top:10px"></div>
     </div>
 
     <!-- Overall Pain Points (What's Broken) -->
@@ -1022,7 +1025,7 @@
   document.getElementById("live-fetch-btn").addEventListener("click", async () => {
     const btn = document.getElementById("live-fetch-btn");
     const result = document.getElementById("live-fetch-result");
-    btn.textContent = "⏳ Fetching from App Store…";
+    btn.textContent = "⏳ Scraping live…";
     btn.disabled = true;
     result.innerHTML = "";
 
@@ -1071,7 +1074,7 @@
     } catch(e) {
       result.innerHTML = `<p style="color:var(--red);font-size:12px">Fetch failed: ${e.message}</p>`;
     } finally {
-      btn.textContent = "▶ RUN LIVE APP STORE FETCH";
+      btn.textContent = "🔄 Run Live Scrape";
       btn.disabled = false;
     }
   });
