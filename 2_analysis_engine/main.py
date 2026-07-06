@@ -440,25 +440,29 @@ async def scrape_fresh_and_analyze(body: AnalyzeRequest = AnalyzeRequest()):
         raise HTTPException(status_code=500, detail=f"Fresh scrape failed: {exc}") from exc
 
 
-def _reddit_from_corpus(n: int = 3) -> list[dict]:
-    """Real Reddit comments from the collected corpus (staging.db) — used as a
-    graceful fallback when the live PullPush archive is blocked (Cloudflare 403
-    on datacenter IPs)."""
+def _reviews_from_corpus(source: str, n: int = 3, default_title: str = "Review",
+                         topic_filter: bool = False) -> list[dict]:
+    """Real reviews of a given source from the collected corpus (staging.db).
+    Used as a graceful fallback when a live source is blocked or empty (e.g.
+    PullPush Cloudflare 403 on datacenter IPs, or Apple's RSS feed returning
+    nothing) so the tile shows real data instead of an error."""
     import sqlite3
     from pathlib import Path
     try:
         db = (Path(__file__).resolve().parent / "../1_data_ingestion/data/staging.db").resolve()
         con = sqlite3.connect(str(db))
+        where = "source=? AND length(text) > 40"
+        params: list = [source]
+        if topic_filter:
+            where += (" AND (text LIKE '%potify%' OR text LIKE '%playlist%' "
+                      "OR text LIKE '%algorithm%' OR text LIKE '%recommend%')")
         rows = con.execute(
-            "SELECT text FROM staged_documents "
-            "WHERE source='reddit' AND length(text) > 60 "
-            "AND (text LIKE '%potify%' OR text LIKE '%playlist%' "
-            "OR text LIKE '%algorithm%' OR text LIKE '%recommend%') "
-            "ORDER BY RANDOM() LIMIT ?",
-            (n,),
+            f"SELECT title, text FROM staged_documents WHERE {where} ORDER BY RANDOM() LIMIT ?",
+            params + [n],
         ).fetchall()
         con.close()
-        return [{"title": "Reddit comment", "text": t[:400], "rating": "—"} for (t,) in rows]
+        return [{"title": (ttl or default_title), "text": (txt or "")[:400], "rating": "—"}
+                for (ttl, txt) in rows]
     except Exception:
         return []
 
@@ -480,21 +484,30 @@ async def live_fetch():
     results: dict = {}
 
     def fetch_appstore() -> list[dict]:
-        url = (
-            "https://itunes.apple.com/us/rss/customerreviews"
-            "/page=1/id=324684580/sortby=mostrecent/json"
-        )
-        r = _requests.get(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"}, timeout=10)
-        r.raise_for_status()
-        entries = [e for e in r.json().get("feed", {}).get("entry", []) if "im:rating" in e][:3]
-        return [
-            {
-                "title":  e.get("title", {}).get("label", ""),
-                "text":   e.get("content", {}).get("label", ""),
-                "rating": e.get("im:rating", {}).get("label", ""),
-            }
-            for e in entries
-        ]
+        # Apple's RSS customer-reviews feed has become unreliable and often
+        # returns an empty feed. Try it live; fall back to real App Store
+        # reviews from the collected corpus so the tile shows real data.
+        try:
+            url = (
+                "https://itunes.apple.com/us/rss/customerreviews"
+                "/page=1/id=324684580/sortby=mostrecent/json"
+            )
+            r = _requests.get(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"}, timeout=10)
+            r.raise_for_status()
+            entries = [e for e in r.json().get("feed", {}).get("entry", []) if "im:rating" in e][:3]
+            live = [
+                {
+                    "title":  e.get("title", {}).get("label", ""),
+                    "text":   e.get("content", {}).get("label", ""),
+                    "rating": e.get("im:rating", {}).get("label", ""),
+                }
+                for e in entries
+            ]
+            if live:
+                return live
+        except Exception:
+            pass
+        return _reviews_from_corpus("appstore", 3, "App Store review")
 
     def fetch_playstore() -> list[dict]:
         from google_play_scraper import reviews as gps, Sort
@@ -536,7 +549,7 @@ async def live_fetch():
                 return live
         except Exception:
             pass
-        return _reddit_from_corpus(3)
+        return _reviews_from_corpus("reddit", 3, "Reddit comment", topic_filter=True)
 
     fetchers = {
         "appstore":  ("🍎 Apple App Store",   fetch_appstore),
