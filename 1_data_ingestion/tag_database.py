@@ -28,6 +28,9 @@ sys.path.append(str(Path(__file__).resolve().parent))
 from config import settings
 
 API_URL = "https://api.groq.com/openai/v1/chat/completions"
+# Groq retired llama-3.1-8b-instant on 2026-08-16 (console.groq.com/docs/deprecations).
+# Override with the GROQ_MODEL env var if this one is ever retired too.
+MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
 
 
 def get_api_key() -> str:
@@ -156,13 +159,15 @@ def call_groq_api(api_key: str, batch: list[dict], retries: int = 3) -> list[dic
     """
 
     payload = {
-        "model": "llama-3.1-8b-instant",
+        "model": MODEL,
         "messages": [
             {"role": "user", "content": prompt}
         ],
         "temperature": 0.1,
         "response_format": {"type": "json_object"}
     }
+    if MODEL.startswith("openai/gpt-oss"):
+        payload["reasoning_effort"] = "low"  # keep the token budget for the answer
 
     headers = {
         "Authorization": f"Bearer {api_key}",
